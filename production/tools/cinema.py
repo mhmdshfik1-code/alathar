@@ -173,7 +173,10 @@ class Cine:
                     self.clip('manuscript', rd, ov_hadith(f, h, lab, p), None, spoken(p), t0=.4, t1=rd * .55, stagger=.6)
         elif typ == 'history':
             r = self.hist[s['id']]; self.used_r.append(r)
-            wav, d = self.tts('رِوَايَةٌ تَارِيخِيَّةٌ. ' + r['text'])
+            # نفس قاعدة الأحاديث (2026-11-26): لو فحص النطق فشل، الرواية تتعرض مكتوبة في صمت
+            wav, d, rep = self.tts_checked('رِوَايَةٌ تَارِيخِيَّةٌ. ' + r['text']); self.pron[s['id']] = rep
+            if rep.get('decision') != 'audio':
+                wav, d = None, max(6.0, len(r['text']) / 12 + 2)
             inner = (f'<div class="panel" style="padding:44px 50px"><div class="tag" style="font-size:30px;margin-bottom:24px">رواية تاريخية — مش حديث</div>'
                      f'<div id="tx" class="hadith" style="font-size:{D._hfont(r["text"], "reel" if f=="reel" else "long")}px">{wspan(r["text"])}</div>'
                      f'<div class="sand" style="font-size:28px;margin-top:22px">{e(r["book"])} · ج{e(str(r["juz"]))} ص{e(str(r["page"]))}</div></div>')

@@ -93,7 +93,11 @@ class Job:
                     self._overlay_audio(len(self.frames) - len(parts), wav)
         elif typ == 'history':
             r = self.hist[s['id']]; self.used_r.append(r)
-            wav, d = self.tts('رِوَايَةٌ تَارِيخِيَّةٌ. ' + r['text'], f'r_{s["id"]}')
+            txt = 'رِوَايَةٌ تَارِيخِيَّةٌ. ' + r['text']
+            wav, d = self.tts(txt, f'r_{s["id"]}')
+            rep = check_audio(wav, txt); self.pron[s['id']] = rep
+            if rep.get('decision') != 'audio':   # مكتوبة في صمت (نفس قاعدة الأحاديث)
+                wav, d = None, max(5.0, len(r['text']) / 12)
             self.frame(D.history_card(f, r), d + 1.0, wav, caption='رواية تاريخية — مش حديث: ' + r['text'])
         elif typ == 'ayah':
             a = s; self.used_a.append(a)
