@@ -199,6 +199,9 @@ def main():
     for p in eps:
         ep = json.load(open(p, encoding='utf-8'))
         rv = review(ep, bank, by_id, hist, rules)
+        if ep.get('id') != p.stem:
+            rv['aqeedah'].append(f"id جوه الملف ({ep.get('id')}) لازم يساوي اسم الملف ({p.stem}) — علشان النشر يلاقي الملفات")
+            rv['pass'] = False
         report['episodes'][p.name] = rv
         if rv['pass']:
             continue

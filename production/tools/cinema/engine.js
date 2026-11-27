@@ -69,8 +69,8 @@ window.frame=function(t){const d=cfg.dur;const z=1+.06*ease(t/d)*(cfg.zoom??1);X
  X.globalAlpha=.05;X.drawImage(grain,-(t*977%W/2),-(t*631%H/2),W*1.5,H*1.5);X.globalAlpha=1;
  const tx=document.getElementById('tx');if(tx)revealWords(tx,t,cfg.t0??.15,cfg.t1??d*.8,cfg.stagger??.55);
  // ترجمة متعددة جوه نفس المشهد: كل مجموعة ليها وقت ظهور واختفاء
- document.querySelectorAll('.capg').forEach(g=>{const a=+g.dataset.a,b=+g.dataset.b;const vis=t>=a-0.01&&t<b;g.style.display=vis?'block':'none';if(vis)revealWords(g,t,a+.05,a+Math.max(.4,(b-a)*.75),.35);});
+ document.querySelectorAll('.capg').forEach(g=>{const a=+g.dataset.a,b=+g.dataset.b;const vis=t>=a-0.01&&t<b;g.style.display=vis?'block':'none';const r=+(g.dataset.r||b);if(vis)revealWords(g,t,a+.05,a+Math.max(.4,(Math.min(r,b)-a)*.75),.35);});
  document.querySelectorAll('.fade').forEach(e=>{e.style.opacity=ease((t-(+e.dataset.at||0))/.8).toFixed(3);});
  // fade للمشهد كله
- const fi=cfg.fin??.35,fo=cfg.fout??.35;const f=Math.min(fi>0?ease(t/fi):1,fo>0?ease((d-t)/fo):1);document.getElementById('cut').style.opacity=(1-f).toFixed(3);};
+ const fi=cfg.fin??.35,fo=cfg.fout??.35;const f=Math.min(fi>0?ease(t/fi):1,fo>0?ease((d-t)/fo):1);document.getElementById('cut').style.opacity=((1-f)*(cfg.black?1:.82)).toFixed(3);};
 })();

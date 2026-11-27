@@ -1,0 +1,34 @@
+# يتأكد إن البوستات اللي اتنشرت ظاهرة للعامة (من غير تسجيل دخول)
+name: فحص الظهور للعامة
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: فحص
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, urllib.request, urllib.parse, re
+          st = json.load(open('vault/published.json'))
+          UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36', 'Accept-Language': 'en'}
+          def get(u):
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30); return r.status, r.read().decode('utf-8', 'replace')
+              except urllib.error.HTTPError as e: return e.code, ''
+              except Exception as e: return 0, str(e)
+          for plat, items in st.items():
+              if plat == 'drive': continue
+              for k, v in items.items():
+                  u = v['url']
+                  if plat == 'youtube':
+                      c, b = get('https://www.youtube.com/oembed?format=json&url=' + urllib.parse.quote(u)); ok = c == 200
+                  elif plat == 'facebook':
+                      c, b = get('https://www.facebook.com/plugins/' + ('video' if '/reel/' in u else 'post') + '.php?href=' + urllib.parse.quote(u))
+                      ok = c == 200 and not re.search(r"isn.t available|not available|غير متوفر", b)
+                  else:
+                      c, b = get(u + 'embed/'); ok = c == 200 and 'qanatalathar' in b
+                  print(f"- {plat} {k}: {'✅ عام' if ok else '❌ مش ظاهر'} (HTTP {c}, {len(b)} حرف) {u}")
+          PY

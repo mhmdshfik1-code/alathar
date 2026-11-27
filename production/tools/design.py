@@ -79,7 +79,9 @@ def narration(fmt, caption, bg=None):
     return page(fmt, sym + f'<div class="cap" style="bottom:{bottom}px;padding:0 {pad}px;font-size:{size}px"><span>{e(caption)}</span></div>' + chrome(fmt), bg)
 
 def takhrij_line(h):
-    return f'{h["book"]} · رقم {h["number"]} · الراوي: {h["narrator"]}'
+    # الراوي في البنك منقول بصيغة «عن فلان» (مجرور)، فبنكتبه «عن أبي هريرة» مش «الراوي: أبي هريرة»
+    who = f'عَنْ {h["narrator"]}' if lead(h) else f'الراوي: {h["narrator"]}'
+    return f'{h["book"]} · رقم {h["number"]} · {who}'
 
 def grade_line(h):
     return f'الحكم: {h["grade"]} — {h["graded_by"]}'
