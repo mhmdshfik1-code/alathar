@@ -44,10 +44,16 @@ def main():
         pool = [i for i in items if i['id'] in done][:4]
     if not pool:
         print('مفيش محتوى جاهز للستوري'); return
-    kind, item, n = candidates(pool)[slot % SLOTS]
+    cands = candidates([i for i in pool if not i['id'].startswith('Q-')] or pool)
+    qs = [i for i in pool if i['id'].startswith('Q-') and i['day'] == today]
+    if qs:  # «سؤال اليوم»: السؤال في خانة 4 (الضهر) والإجابة في خانة 5 بعدها بـ 3 ساعات
+        cands[4], cands[5] = ('q', qs[0], 'q'), ('q', qs[0], 'a')
+    kind, item, n = cands[slot % SLOTS]
     P.fetch(item['tag'], item['assets'], item['dir'])
     if kind == 'reel':
         path = item['dir'] / f"{item['id']}.mp4"
+    elif kind == 'q':
+        path = to_story_jpg(item['dir'] / f"{item['id']}-{n}.png", tmp / f"{item['id']}-{n}-story.jpg")
     else:
         path = to_story_jpg(item['dir'] / f"{item['id']}-{n}.png", tmp / f"{item['id']}-{n}-story.jpg")
     label = f"{item['id']}{'' if n is None else f' شريحة {n}'}"

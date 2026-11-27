@@ -101,8 +101,10 @@ def episode_script(ep, by_id, hist):
 
 def as_episode(c):
     """الكاروسيل ({"format":"carousel","hadith_id","hook","lesson"}) بيتراجع كأنه حلقة قصيرة بنفس القواعد."""
-    segs = [{'type': 'bismillah'}, {'type': 'narration', 'text': c.get('hook', '')},
-            {'type': 'hadith', 'id': c.get('hadith_id')}, {'type': 'narration', 'text': c.get('lesson', '')},
+    # كل نص بيظهر للناس بيتراجع: الهوك والدرس + (التأمل، والكلمة ومعناها، ونداء الكابشن) + سؤال/إجابة ستوري «سؤال اليوم»
+    extra = ' '.join(str(c.get(k, '')) for k in ('reflect', 'word', 'meaning', 'cta', 'question', 'answer') if c.get(k))
+    segs = [{'type': 'bismillah'}, {'type': 'narration', 'text': c.get('hook', '') or c.get('question', '')},
+            {'type': 'hadith', 'id': c.get('hadith_id')}, {'type': 'narration', 'text': (c.get('lesson', '') + ' ' + extra).strip()},
             {'type': 'closing'}]
     segs += [{'type': 'title', 'scenes': [sc]} for sc in (c.get('scenes') or [])]
     segs.append(segs.pop(4))  # closing آخر حاجة
@@ -110,7 +112,7 @@ def as_episode(c):
 
 
 def review(ep, bank, by_id, hist, rules):
-    if ep.get('format') == 'carousel':
+    if ep.get('format') in ('carousel', 'question'):
         ep = as_episode(ep)
         if not (by_id.get(ep.get('hadith_id')) or {}).get('sharh', {}).get('excerpt'):
             return {'hadith': ['الكاروسيل لحديث مالوش شرح معتمد في البنك'], 'aqeedah': [], 'legal': [], 'warnings': [], 'pass': False}
