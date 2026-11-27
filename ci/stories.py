@@ -46,6 +46,7 @@ def main():
     if not a.dry:
         report = []
         pub_failed = P.publish_meta(items, [i for i in items if i['day'] == today], st, report, today)
+        pub_failed = P.rolling_reels(items, st, report) or pub_failed  # الريل الجاي في الدور على كل منصة
         print('\n'.join(report) or 'مفيش بوست ميعاده جه دلوقتي'); P.save(st)
     else:
         pub_failed = False
