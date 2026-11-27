@@ -27,8 +27,13 @@ jobs:
                       c, b = get('https://www.youtube.com/oembed?format=json&url=' + urllib.parse.quote(u)); ok = c == 200
                   elif plat == 'facebook':
                       c, b = get('https://www.facebook.com/plugins/' + ('video' if '/reel/' in u else 'post') + '.php?href=' + urllib.parse.quote(u))
+                      if c != 200:  # صيغة لينك البوست مش مدعومة في الـ plugin — نجرب الصفحة نفسها
+                          c, b = get(u)
                       ok = c == 200 and not re.search(r"isn.t available|not available|غير متوفر", b)
+                      print(f"  og:title = {(re.findall(r'og:title\" content=\"([^\"]*)', b) or ['—'])[0][:80]}")
                   else:
-                      c, b = get(u + 'embed/'); ok = c == 200 and 'qanatalathar' in b
+                      sc = u.rstrip('/').split('/')[-1]
+                      c, b = get(u + 'embed/captioned/'); ok = c == 200 and sc in b and not re.search(r'isn.t available|not available', b)
+                      print(f"  ig: shortcode في الصفحة={sc in b}, اسم الحساب={'qanatalathar' in b.lower()}")
                   print(f"- {plat} {k}: {'✅ عام' if ok else '❌ مش ظاهر'} (HTTP {c}, {len(b)} حرف) {u}")
           PY
