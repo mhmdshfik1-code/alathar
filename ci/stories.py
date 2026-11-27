@@ -42,6 +42,13 @@ def main():
     if not pool:  # مفيش جدول النهارده: آخر محتوى اتنشر فعلاً
         done = set(st.get('instagram', {})) | set(st.get('facebook', {}))
         pool = [i for i in items if i['id'] in done][:4]
+    # النشر اللي ميعاده جه على فيسبوك وإنستجرام (الريلز موزعة على اليوم: P.REEL_TIMES)
+    if not a.dry:
+        report = []
+        pub_failed = P.publish_meta(items, [i for i in items if i['day'] == today], st, report, today)
+        print('\n'.join(report) or 'مفيش بوست ميعاده جه دلوقتي'); P.save(st)
+    else:
+        pub_failed = False
     if not pool:
         print('مفيش محتوى جاهز للستوري'); return
     cands = candidates([i for i in pool if not i['id'].startswith('Q-')] or pool)
@@ -77,7 +84,7 @@ def main():
         if d < (now - dt.timedelta(days=14)).strftime('%Y-%m-%d'):
             del st['stories'][d]
     P.save(st)
-    if failed:
+    if failed or pub_failed:
         sys.exit(1)
 
 
