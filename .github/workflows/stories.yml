@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: الستوري
-        run: python3 ci/stories.py ${{ inputs.slot && format('--slot {0}', inputs.slot) || '' }} ${{ inputs.dry && '--dry' || '' }} | tee -a "$GITHUB_STEP_SUMMARY"
+        run: set -o pipefail; python3 ci/stories.py ${{ inputs.slot && format('--slot {0}', inputs.slot) || '' }} ${{ inputs.dry && '--dry' || '' }} | tee -a "$GITHUB_STEP_SUMMARY"
       - name: حفظ الحالة
         if: always() && !inputs.dry
         run: |
