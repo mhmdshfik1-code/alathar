@@ -208,8 +208,8 @@ class Cine:
             inner = ('<div id="tx" class="big hl" style="font-size:110px"><span class="w">وَاللَّهُ</span> <span class="w">أَعْلَمُ</span></div>'
                      '<div class="rule fade" data-at="1" style="width:420px;margin:30px 0"></div>'
                      f'<div class="sand fade" data-at="1.3" style="font-size:30px;line-height:1.8">{"<br>".join(e(x) for x in src)}</div>'
-                     '<div class="sand fade" data-at="1.8" style="font-size:26px;margin-top:22px">التخريج الكامل في ملف PDF في الوصف</div>')
-            self.clip('dawn_dunes', max(5.0, d + 3.5), ov_center(f, inner), wav, 'والله أعلم', t0=.2, t1=1.0)
+                     '<div class="fade" data-at="1.8" style="font-size:30px;margin-top:22px;color:#efe6d2">التخريج الكامل في الوصف</div>')
+            self.clip('dawn_dunes', max(5.0, d + 3.5), ov_center(f, inner), wav, 'وَاللَّهُ أَعْلَمُ', t0=.2, t1=1.0)
         else:
             raise SystemExit(f'نوع مقطع مش معروف: {typ}')
 

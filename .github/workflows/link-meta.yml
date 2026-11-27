@@ -1,0 +1,28 @@
+# ربط فيسبوك + إنستجرام «الأثر» — مرة واحدة (أو لما التوكن يتغيّر).
+# محتاج في Secrets: ATHAR_VAULT_KEY + META_TOKEN (توكن من تطبيق Meta «Athar Publisher»). بعد الربط التوكن بيتحفظ مشفّر في vault/meta.enc.
+name: ربط Meta (مرة واحدة)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/link-meta.yml']
+permissions:
+  contents: write
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ATHAR_VAULT_KEY: ${{ secrets.ATHAR_VAULT_KEY }}
+      META_TOKEN: ${{ secrets.META_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: الربط
+        run: |
+          [ -n "$META_TOKEN" ] || { echo "META_TOKEN لسه مش متضاف"; exit 0; }
+          python3 ci/meta.py link | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 ci/meta.py whoami | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: حفظ مشفّر
+        run: |
+          [ -f vault/meta.enc ] || exit 0
+          git config user.name "athar-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vault/meta.enc && git commit -qm "ربط Meta (توكن مشفّر)" && git pull -q --rebase && git push -q

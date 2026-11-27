@@ -58,11 +58,11 @@ def carousel(c, out_dir):
     fs = 46 if len(ex) < 160 else 40 if len(ex) < 300 else 34
     slides.append(f'<div class="c" style="padding:0 70px"><div class="panel" style="padding:44px 48px"><div class="tag" style="font-size:30px;margin-bottom:26px">الشرح</div><div class="hadith" style="font-size:{fs}px">{e(ex)}</div><div class="sand" style="font-size:28px;margin-top:22px">{e(s.get("book",""))} · {e(s.get("author",""))} · ج{e(str(s.get("juz","")))} ص{e(str(s.get("page","")))}</div></div></div>')
     slides.append(f'<div class="c" style="padding:0 90px"><div class="big" style="font-size:68px;line-height:1.5">{e(c["lesson"])}</div></div>')
-    slides.append(f'<div class="c" style="padding:0 90px">{D.mark(w=200)}<div class="big hl" style="font-size:110px;margin-top:20px">احْفَظْهُ</div><div class="big" style="font-size:46px;line-height:1.7">وَانْشُرْهُ لِمَنْ تُحِبُّ</div><div class="sand" style="font-size:28px;margin-top:20px">تاريخ التحقق: {e(h.get("verified_on",""))} · المصدر في الوصف</div><div class="gold" style="font-family:Amiri;font-size:44px;margin-top:36px">وَاللَّهُ أَعْلَمُ</div></div>')
+    slides.append(f'<div class="c" style="padding:0 90px">{D.mark(w=200)}<div class="big hl" style="font-size:110px;margin-top:20px">احْفَظْهُ</div><div class="big" style="font-size:46px;line-height:1.7">وَانْشُرْهُ لِمَنْ تُحِبُّ</div><div style="font-size:30px;margin-top:20px;color:#efe6d2;background:rgba(11,14,19,.55);padding:6px 18px;border-radius:10px;display:inline-block">تاريخ التحقق: {e(h.get("verified_on",""))} · المصدر في الوصف</div><div class="gold" style="font-family:Amiri;font-size:44px;margin-top:36px">وَاللَّهُ أَعْلَمُ</div></div>')
     if len(slides) < 7 and c.get('word'):  # معنى كلمة غريبة في الحديث (من الشرح المعتمد)
         slides.insert(3, f'<div class="c" style="padding:0 90px"><div class="tag" style="font-size:30px;margin-bottom:30px">مَعْنَى الْكَلِمَةِ</div><div class="big hl" style="font-size:120px">{e(c["word"])}</div><div class="big" style="font-size:58px;margin-top:26px">{e(c.get("meaning",""))}</div><div class="sand" style="font-size:26px;margin-top:26px">{e(s.get("book",""))}</div></div>')
     if len(slides) < 7 and c.get('reflect'):  # سطر تأمل من معنى الشرح (مش اقتباس)
-        slides.insert(-2, f'<div class="c" style="padding:0 90px"><div class="big" style="font-size:76px;line-height:1.55">{e(c["reflect"])}</div></div>')
+        slides.insert(-2, f'<div class="c" style="padding:0 90px"><div class="big" style="font-size:76px;line-height:1.55;white-space:pre-line">{e(c["reflect"])}</div></div>')
     while len(slides) < 7:
         slides.insert(-2, '<div class="c" style="padding:0 90px"><div class="big hl" style="font-size:88px">الصَّحِيحُ فَقَطْ</div><div class="sand" style="font-size:38px;margin-top:20px">بالنص والتخريج والحكم واسم المحدّث</div></div>')
     out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True); credits = []
@@ -71,7 +71,7 @@ def carousel(c, out_dir):
         still(name, kw, 1080, 1350, SHOW + sl + AI + BR(52), out / f'{c["id"]}-{i+1}.png', seed=11 + i)
     src = h.get('dorar_url') or h['source_url']
     cap = (f'{c["hook"]}\n\n{D.takhrij_line(h)}\n{D.grade_line(h)}\nالمصدر: {src}\nتاريخ التحقق: {h.get("verified_on","")}\n'
-           + (('صور: ' + ' · '.join(r[0] for r in credits) + '\n') if credits else '') + f'\n{D.AI_LABEL}\nوالله أعلم\n\n#الأثر #حديث_صحيح ' + c.get('tag', '#أشراط_الساعة'))
+           + (('صور: ' + ' · '.join(r[0] for r in credits) + '\n') if credits else '') + ((c['cta'] + '\n') if c.get('cta') else '') + f'\n{D.AI_LABEL}\nوالله أعلم\n\n#الأثر #حديث_صحيح ' + c.get('tag', '#أشراط_الساعة'))
     (out / f'{c["id"]}-caption.txt').write_text(cap); print(out)
 
 if __name__ == '__main__':

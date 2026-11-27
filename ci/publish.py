@@ -119,6 +119,28 @@ def main():
             save(st)
     else:
         report.append('يوتيوب/درايف لسه مش مربوطين — مفيش رفع')
+    # ===== 3) فيسبوك وإنستجرام: نفس القاعدة (أول بوست فوراً، وبعدين الجدول) =====
+    if (ROOT / 'vault' / 'meta.enc').exists() and os.environ.get('ATHAR_VAULT_KEY'):
+        import meta
+        for plat in sorted(meta.linked_kinds()):
+            done = st.setdefault(plat, {})
+            queue = todays if done else [i for i in items if i['id'].startswith(('R-', 'C-'))][:1]
+            for i in queue:
+                if i['id'] in done or not i['id'].startswith(('R-', 'C-')):
+                    continue
+                fetch(i['tag'], i['assets'], i['dir'])
+                ep = json.loads((i['dir'] / f"{i['id']}.json").read_text(encoding='utf-8'))
+                capf = i['dir'] / f"{i['id']}-caption.txt"
+                cap = capf.read_text(encoding='utf-8') if capf.exists() else caption(ep)
+                if i['id'].startswith('R-'):
+                    mp4 = i['dir'] / f"{i['id']}.mp4"
+                    url = (meta.ig_reel if plat == 'instagram' else meta.fb_reel)(mp4, cap)
+                else:
+                    pngs = sorted(i['dir'].glob(f"{i['id']}-[0-9].png"))
+                    url = (meta.ig_carousel if plat == 'instagram' else meta.fb_carousel)(pngs, cap)
+                done[i['id']] = {'url': url, 'at': dt.datetime.now(KW).isoformat(timespec='minutes'), 'first': not done}
+                report.append(f"{'📸' if plat == 'instagram' else '📘'} {plat} {i['id']}: {url}" + (' (أول بوست)' if done[i['id']]['first'] else ''))
+                save(st)
     save(st)
     msg = '\n'.join(report) or 'مفيش حاجة للنهارده'
     print(msg)

@@ -29,7 +29,7 @@ def hadith_ids(ep):
 
 def caption(ep, pdf_url=None, credits=None, extra=None):
     B = bank(); hs = [B[i] for i in hadith_ids(ep) if i in B]
-    title = ep.get('title') or ep.get('hook') or ''
+    title = ep.get('hook') or ep.get('title') or ''
     lines = [title, '']
     if ep.get('format') == 'carousel' and ep.get('lesson'):
         lines += [ep['lesson'], '']
