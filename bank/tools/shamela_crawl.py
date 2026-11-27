@@ -99,7 +99,10 @@ EXTRA4 = [('bukhari', 1681, 3653, 3694, 'S7', 'الخلفاء الراشدين')
           ('muslim', 711, 2381, 2399, 'S7', 'الخلفاء الراشدين')]
 EXTRA5 = [('bukhari', 1681, 3695, 3707, 'S7', 'الخلفاء الراشدين'),   # فضائل عثمان وعلي (2026-11-27)
           ('muslim', 711, 2401, 2404, 'S7', 'الخلفاء الراشدين')]
+EXTRA6 = [('muslim', 711, 2896, 2925, 'S3', 'الملاحم الكبرى وفتح القسطنطينية'),   # 2026-11-27 توسيع الملاحم
+          ('bukhari', 1681, 2924, 2933, 'S3', 'الملاحم الكبرى وفتح القسطنطينية')]
 if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[2] == 'extra6': RANGES[:] = EXTRA6
     if len(sys.argv) > 2 and sys.argv[2] == 'extra5': RANGES[:] = EXTRA5
     if len(sys.argv) > 2 and sys.argv[2] == 'extra4': RANGES[:] = EXTRA4
     if len(sys.argv) > 2 and sys.argv[2] == 'extra3': RANGES[:] = EXTRA3
