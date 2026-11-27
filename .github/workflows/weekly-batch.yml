@@ -47,11 +47,11 @@ jobs:
       pass: ${{ steps.rv.outputs.pass }}
       count: ${{ steps.rv.outputs.count }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: ربط المسار (/mnt/project-files = الريبو)
         run: sudo mkdir -p /mnt && sudo ln -sfn "$GITHUB_WORKSPACE" /mnt/project-files
       - name: فحص أدوات المراجعة نفسها
-        run: bash ci/selftest.sh
+        run: pip install -q beautifulsoup4 && bash ci/selftest.sh
       - name: المراجعات التلاتة
         id: rv
         run: |
@@ -81,7 +81,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: ربط المسار
         run: sudo mkdir -p /mnt && sudo ln -sfn "$GITHUB_WORKSPACE" /mnt/project-files
       - uses: actions/setup-python@v5
@@ -103,7 +103,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
           python -m venv ~/athar-venv && . ~/athar-venv/bin/activate
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -q piper-tts faster-whisper transformers safetensors edge-tts numpy
+          pip install -q beautifulsoup4 piper-tts faster-whisper transformers safetensors edge-tts numpy
           mkdir -p production/models
           M=production/models
           [ -f $M/kareem.onnx ] || curl -sfL -o $M/kareem.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx
