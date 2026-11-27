@@ -182,7 +182,7 @@ class Cine:
                     seg_d = d * len(p) / tot; piece = str(self.tmp / f'hs{len(self.clips)}.wav')
                     sh('ffmpeg', '-y', '-i', wav, '-ss', f'{t0:.3f}', '-t', f'{seg_d:.3f}', piece); t0 += seg_d
                     self.sub_split(spoken((D.lead(h) if k == 0 else '') + p), seg_d + 1.4, 0.15)
-                    self.clip('manuscript', seg_d + 1.4, ov_hadith(f, h, lab, p), piece, None, t0=.3, t1=seg_d * .95, stagger=.4)
+                    self.clip('manuscript', seg_d + 1.4, ov_hadith(f, h, lab, p), piece, None, t0=.3, t1=seg_d * .95, stagger=.4, fin=.2, fout=.15)
                 else:  # مكتوب في صمت (قرار محمد 2026-11-26): وقت قراية ~12 حرف/ثانية
                     rd = max(6.0, len(p) / 12 + 2)
                     self.sub_split(spoken((D.lead(h) if k == 0 else '') + p), rd, 0.4)

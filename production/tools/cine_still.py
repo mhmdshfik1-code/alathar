@@ -49,7 +49,7 @@ def carousel(c, out_dir):
                 f'<div class="rule" style="width:70%;margin:26px auto 16px"></div><div class="sand" style="font-size:28px;line-height:1.7">{e(D.takhrij_line(h))}<br><span class="gold">{e(D.grade_line(h))}</span></div></div></div>')
     slides = [f'<div class="c" style="padding:0 80px"><div class="gold" style="font-family:Amiri;font-size:44px;margin-bottom:56px">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="big" style="font-size:92px;line-height:1.35">{e(c["hook"])}</div><div class="sand" style="font-size:32px;margin-top:60px">اسحب ←</div></div>']
     slides += [card(p, f'{i+1}/{len(parts)}' if len(parts) > 1 else '', i == 0) for i, p in enumerate(parts)]
-    slides.append(f'<div class="c" style="padding:0 90px"><div class="tag" style="font-size:30px;margin-bottom:30px">التخريج</div><div class="big" style="font-size:52px;line-height:1.9">{e(h["book"])}<br>رقم {e(str(h["number"]))}<br><span class="sand" style="font-size:36px">الراوي: {e(h["narrator"])}</span></div><div class="rule" style="width:60%;margin:30px 0"></div><div class="gold" style="font-family:Amiri;font-size:46px">{e(D.grade_line(h))}</div></div>')
+    slides.append(f'<div class="c" style="padding:0 90px"><div class="tag" style="font-size:30px;margin-bottom:30px">التخريج</div><div class="big" style="font-size:52px;line-height:1.9">{e(h["book"])}<br>رقم {e(str(h["number"]))}<br><span class="sand" style="font-size:36px">{e(("عَنْ " if D.lead(h) else "الراوي: ") + h["narrator"])}</span></div><div class="rule" style="width:60%;margin:30px 0"></div><div class="gold" style="font-family:Amiri;font-size:46px">{e(D.grade_line(h))}</div></div>')
     ex = s['excerpt']
     if len(ex) > 420:
         cut = max(ex.rfind(ch, 0, 420) for ch in '.؟!'); ex = ex[:cut + 1 if cut > 150 else 420] + ' … (مختصر، والنص كامل في ملف PDF)'
@@ -61,6 +61,8 @@ def carousel(c, out_dir):
     slides.append(f'<div class="c" style="padding:0 90px">{D.mark(w=200)}<div class="big hl" style="font-size:110px;margin-top:20px">احْفَظْهُ</div><div class="big" style="font-size:46px;line-height:1.7">وَانْشُرْهُ لِمَنْ تُحِبُّ</div><div class="sand" style="font-size:28px;margin-top:20px">تاريخ التحقق: {e(h.get("verified_on",""))} · المصدر في الوصف</div><div class="gold" style="font-family:Amiri;font-size:44px;margin-top:36px">وَاللَّهُ أَعْلَمُ</div></div>')
     if len(slides) < 7 and c.get('word'):  # معنى كلمة غريبة في الحديث (من الشرح المعتمد)
         slides.insert(3, f'<div class="c" style="padding:0 90px"><div class="tag" style="font-size:30px;margin-bottom:30px">مَعْنَى الْكَلِمَةِ</div><div class="big hl" style="font-size:120px">{e(c["word"])}</div><div class="big" style="font-size:58px;margin-top:26px">{e(c.get("meaning",""))}</div><div class="sand" style="font-size:26px;margin-top:26px">{e(s.get("book",""))}</div></div>')
+    if len(slides) < 7 and c.get('reflect'):  # سطر تأمل من معنى الشرح (مش اقتباس)
+        slides.insert(-2, f'<div class="c" style="padding:0 90px"><div class="big" style="font-size:76px;line-height:1.55">{e(c["reflect"])}</div></div>')
     while len(slides) < 7:
         slides.insert(-2, '<div class="c" style="padding:0 90px"><div class="big hl" style="font-size:88px">الصَّحِيحُ فَقَطْ</div><div class="sand" style="font-size:38px;margin-top:20px">بالنص والتخريج والحكم واسم المحدّث</div></div>')
     out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True); credits = []
@@ -69,7 +71,7 @@ def carousel(c, out_dir):
         still(name, kw, 1080, 1350, SHOW + sl + AI + BR(52), out / f'{c["id"]}-{i+1}.png', seed=11 + i)
     src = h.get('dorar_url') or h['source_url']
     cap = (f'{c["hook"]}\n\n{D.takhrij_line(h)}\n{D.grade_line(h)}\nالمصدر: {src}\nتاريخ التحقق: {h.get("verified_on","")}\n'
-           + (('صور: ' + ' · '.join(r[0] for r in credits) + '\n') if credits else '') + f'\n{D.AI_LABEL}\n#الأثر')
+           + (('صور: ' + ' · '.join(r[0] for r in credits) + '\n') if credits else '') + f'\n{D.AI_LABEL}\nوالله أعلم\n\n#الأثر #حديث_صحيح ' + c.get('tag', '#أشراط_الساعة'))
     (out / f'{c["id"]}-caption.txt').write_text(cap); print(out)
 
 if __name__ == '__main__':

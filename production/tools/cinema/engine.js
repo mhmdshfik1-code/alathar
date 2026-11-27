@@ -72,5 +72,5 @@ window.frame=function(t){const d=cfg.dur;const z=1+.06*ease(t/d)*(cfg.zoom??1);X
  document.querySelectorAll('.capg').forEach(g=>{const a=+g.dataset.a,b=+g.dataset.b;const vis=t>=a-0.01&&t<b;g.style.display=vis?'block':'none';if(vis)revealWords(g,t,a+.05,a+Math.max(.4,(b-a)*.75),.35);});
  document.querySelectorAll('.fade').forEach(e=>{e.style.opacity=ease((t-(+e.dataset.at||0))/.8).toFixed(3);});
  // fade للمشهد كله
- const fi=cfg.fin??.35,fo=cfg.fout??.35;const f=Math.min(fi>0?ease(t/fi):1,fo>0?ease((d-t)/fo):1);document.getElementById('cut').style.opacity=(1-f).toFixed(3);};
+ const fi=cfg.fin??.35,fo=cfg.fout??.35;const f=Math.min(fi>0?ease(t/fi):1,fo>0?ease((d-t)/fo):1);document.getElementById('cut').style.opacity=((1-f)*(cfg.black?1:.82)).toFixed(3);};
 })();

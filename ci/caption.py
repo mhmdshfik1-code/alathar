@@ -45,7 +45,7 @@ def caption(ep, pdf_url=None, credits=None, extra=None):
     if extra:
         lines += ['', extra]
     tag = TAGS.get(ep.get('series', ''), '#الأثر')
-    lines += ['', AI, 'والله أعلم', '', f'#الأثر {tag} #حديث_صحيح']
+    lines += ['', AI, 'والله أعلم', '', ' '.join(dict.fromkeys(['#الأثر', tag, '#حديث_صحيح']))]
     return '\n'.join(lines).strip()
 
 
