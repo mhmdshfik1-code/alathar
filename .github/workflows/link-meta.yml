@@ -4,7 +4,7 @@ name: ربط Meta (مرة واحدة)
 on:
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/link-meta.yml']
+    paths: ['.github/workflows/link-meta.yml', 'vault/meta.enc']
 permissions:
   contents: write
 jobs:
@@ -18,7 +18,8 @@ jobs:
       - uses: actions/checkout@v5
       - name: الربط
         run: |
-          [ -n "$META_TOKEN" ] || { echo "META_TOKEN لسه مش متضاف"; exit 0; }
+          python3 ci/meta.py check | tee -a "$GITHUB_STEP_SUMMARY"
+          [ -n "$META_TOKEN" ] || { echo "META_TOKEN لسه مش متضاف" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
           python3 ci/meta.py link | tee -a "$GITHUB_STEP_SUMMARY"
           python3 ci/meta.py whoami | tee -a "$GITHUB_STEP_SUMMARY"
       - name: حفظ مشفّر

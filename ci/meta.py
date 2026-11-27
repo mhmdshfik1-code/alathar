@@ -159,5 +159,10 @@ def fb_carousel(pngs, msg):
     return call('GET', pid, {'fields': 'permalink_url', 'access_token': tok}).get('permalink_url') or pid
 
 
+def check():
+    v = vault(); call('GET', 'oauth/access_token', {'client_id': v['app_id'], 'client_secret': v['app_secret'], 'grant_type': 'client_credentials'})
+    print('بيانات تطبيق Meta سليمة:', v['app_id'])
+
+
 if __name__ == '__main__':
-    {'link': link, 'whoami': whoami}[sys.argv[1]]()
+    {'link': link, 'whoami': whoami, 'check': check}[sys.argv[1]]()

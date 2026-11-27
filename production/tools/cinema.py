@@ -42,7 +42,8 @@ def ov_caption(fmt, text, hl):
 
 def ov_caption_multi(fmt, groups, hl):
     style = ('padding:0 80px 560px;justify-content:flex-end', 84) if fmt == 'reel' else ('padding:0 220px;justify-content:flex-end;padding-bottom:120px', 66)
-    gs = ''.join(f'<div class="capg big" data-a="{a:.3f}" data-b="{b:.3f}" style="display:none;font-size:{style[1]}px;line-height:1.55">{wspan(x, hl)}</div>' for a, b, x in groups)
+    # آخر جزء بيفضل ظاهر لآخر المقطع (data-b=999)، بس الكلمات بتظهر جوه وقته الحقيقي (data-r) — قبل كده كانت بتستنى 999 ثانية
+    gs = ''.join(f'<div class="capg big" data-a="{a:.3f}" data-b="{(999 if k == len(groups) - 1 else b):.3f}" data-r="{b:.3f}" style="display:none;font-size:{style[1]}px;line-height:1.55">{wspan(x, hl)}</div>' for k, (a, b, x) in enumerate(groups))
     return f'<div class="c" style="{style[0]}">{gs}</div>' + chrome(fmt)
 
 def ov_hadith(fmt, h, part, text):
@@ -126,7 +127,7 @@ class Cine:
             a, b = bounds[i], bounds[i + 1]; last = i == len(sents) - 1
             sub = chunks(sent, 11 if f == 'long' else 7); tot = sum(len(x) for x in sub); acc = 0.0; groups = []
             for x in sub:
-                e2 = acc + (b - a) * len(x) / tot; groups.append((acc, e2 if x is not sub[-1] else 999, x)); acc = e2
+                e2 = acc + (b - a) * len(x) / tot; groups.append((acc, e2, x)); acc = e2
             piece = str(self.tmp / f'ns{len(self.clips)}.wav')
             sh('ffmpeg', '-y', '-i', wav, '-ss', f'{a:.4f}', '-t', f'{b - a:.4f}', piece)
             sc = scenes[i] if i < len(scenes) else self.next_scene(); name, kw = self.scene_kw(sc)
