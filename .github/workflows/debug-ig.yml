@@ -13,7 +13,12 @@ jobs:
       META_TOKEN: ${{ secrets.META_TOKEN }}
     steps:
       - uses: actions/checkout@v5
-      - run: gh release download batch-2026-W48-28 -p R-2026-11-28-1.mp4 -D /tmp
+      - run: |
+          gh release download batch-2026-W48-28 -p R-2026-11-28-1.mp4 -D /tmp
+          for t in $(gh release list --json tagName -q '.[].tagName'); do gh release download $t -p R-LAUNCH-1.mp4 -D /tmp 2>/dev/null && break; done
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          ffmpeg -v error -y -i /tmp/R-2026-11-28-1.mp4 -c:v libx264 -b:v 5M -maxrate 6M -bufsize 10M -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart /tmp/small.mp4
+          ls -la /tmp/*.mp4
       - run: |
           python3 - <<'PY'
           import os, sys; sys.path.insert(0, 'ci'); import meta
@@ -25,11 +30,10 @@ jobs:
                   d = meta.call('GET', 'debug_token', {'input_token': t, 'access_token': app})['data']
                   print(k, 'type', d.get('type'), 'valid', d.get('is_valid'), 'app', d.get('app_id'), 'scopes', d.get('scopes'), 'gscopes', [(g['scope'], g.get('target_ids')) for g in d.get('granular_scopes', [])])
               except SystemExit as e: print(k, 'debug ERR', str(e)[:300])
-          ig = v['ig_id']
-          for k, t in toks.items():
+          ig = v['ig_id']; t = toks['vault_user']
+          for f in ['/tmp/R-LAUNCH-1.mp4', '/tmp/small.mp4']:
               try:
                   c = meta.call('POST', f'{ig}/media', data={'media_type': 'REELS', 'upload_type': 'resumable', 'caption': 'x', 'access_token': v['page_token']})
-                  print(k, 'container', c)
-                  r = meta._rupload(c['uri'], '/tmp/R-2026-11-28-1.mp4', t); print(k, 'rupload OK', r)
-              except SystemExit as e: print(k, 'ERR', str(e)[:400])
+                  r = meta._rupload(c['uri'], f, t); print('page', f, 'rupload OK', r)
+              except SystemExit as e: print('page', f, 'ERR', str(e)[:400])
           PY
