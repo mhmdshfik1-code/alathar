@@ -1,1 +1,32 @@
-{}
+{
+ "drive": {
+  "2026-11-27": "https://drive.google.com/drive/folders/1kqSYZVgy3CLYgDPgxTpLkgOx8aUsBlOF"
+ },
+ "youtube": {
+  "R-LAUNCH-1": {
+   "url": "https://youtu.be/ba7am4cEieU",
+   "at": "2026-11-27T21:06+03:00",
+   "privacy": "public",
+   "first": true
+  }
+ },
+ "facebook": {
+  "C-LAUNCH-1": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122095985451569627",
+   "at": "2026-11-27T21:06+03:00",
+   "first": true
+  },
+  "R-LAUNCH-1": {
+   "url": "https://www.facebook.com/reel/903300056186964",
+   "at": "2026-11-27T21:06+03:00",
+   "first": false
+  }
+ },
+ "instagram": {
+  "C-LAUNCH-1": {
+   "url": "https://www.instagram.com/p/DgQSVqwDb9E/",
+   "at": "2026-11-27T21:07+03:00",
+   "first": true
+  }
+ }
+}
