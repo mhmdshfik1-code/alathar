@@ -158,7 +158,7 @@ class Cine:
     def seg(self, s):
         typ, f = s['type'], self.fmt
         if typ == 'bismillah':
-            self.clip('stars', 3.2 if f == 'long' else 1.3, ov_center(f, '<div id="tx" class="big hl" style="font-size:104px"><span class="w">بِسْمِ</span> <span class="w">اللَّهِ</span> <span class="w">الرَّحْمَٰنِ</span> <span class="w">الرَّحِيمِ</span></div>'), t0=.2, t1=1.4)
+            self.clip('stars', 3.2 if f == 'long' else 2.3, ov_center(f, '<div id="tx" class="big hl" style="font-size:104px"><span class="w">بِسْمِ</span> <span class="w">اللَّهِ</span> <span class="w">الرَّحْمَٰنِ</span> <span class="w">الرَّحِيمِ</span></div>'), t0=.2, t1=1.4 if f == 'long' else .9)
         elif typ == 'title':
             inner = (f'<div class="tag fade" data-at=".2" style="font-size:32px;margin-bottom:34px">{e(self.ep.get("series",""))}'
                      f'{(" · " + e(self.ep["ep_label"])) if self.ep.get("ep_label") else ""}</div>'

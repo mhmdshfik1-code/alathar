@@ -4,7 +4,7 @@ name: ربط Meta (مرة واحدة)
 on:
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/link-meta.yml', 'vault/meta.enc']
+    paths: ['.github/workflows/link-meta.yml']
 permissions:
   contents: write
 jobs:
@@ -26,4 +26,4 @@ jobs:
         run: |
           [ -f vault/meta.enc ] || exit 0
           git config user.name "athar-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add vault/meta.enc && git commit -qm "ربط Meta (توكن مشفّر)" && git pull -q --rebase && git push -q
+          git add vault/meta.enc; git diff --cached --quiet && exit 0; git commit -qm "ربط Meta (توكن مشفّر)" && git pull -q --rebase && git push -q
