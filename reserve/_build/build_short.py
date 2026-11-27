@@ -4,6 +4,16 @@
 """
 import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+BANK = {h['id']: h for h in json.load(open(ROOT / 'bank' / 'hadith.json', encoding='utf-8'))}
+
+
+def reel_caption(title, series, hid):
+    h = BANK[hid]
+    return '\n'.join([title, f'{series} · من «الأثر»', '',
+        f"• {h['book']} رقم {h['number']} — {h['grade']} ({h['graded_by']}) — المصدر: {h['source_url']} — تاريخ التحقق: {h['verified_on']}",
+        '', 'التخريج الكامل والشرح بالجزء والصفحة في ملف PDF المرفق.',
+        'الأسئلة الشرعية: قطاع الإفتاء بوزارة الأوقاف والشؤون الإسلامية.',
+        '🤖 الصوت والرسومات معمولة بالذكاء الاصطناعي، والنصوص من المصادر المذكورة.', 'والله أعلم.'])
 
 REELS = [
  ('RSV-R01', 'اليوم الآخر', 'مَكَانُكَ الَّذِي يَنْتَظِرُكَ', 'H0102',
@@ -49,6 +59,7 @@ def main():
                            {'type': 'narration', 'text': after, 'scenes': ['manuscript', 'geometric', 'dawn_dunes', 'stars']},
                            {'type': 'closing'}]}
         (out / f'{rid}.json').write_text(json.dumps(ep, ensure_ascii=False, indent=1), encoding='utf-8')
+        (out / f'{rid}.caption.txt').write_text(reel_caption(title, series, hid), encoding='utf-8')
     for cid, hid, hook, lesson in CAROUSELS:
         c = {'id': cid, 'format': 'carousel', 'hadith_id': hid, 'hook': hook, 'lesson': lesson, 'evergreen': True, 'reserve': True}
         (out / f'{cid}.json').write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding='utf-8')
