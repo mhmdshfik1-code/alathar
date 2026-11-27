@@ -108,7 +108,14 @@ class Cine:
         # وقفات آخر الجمل من الصوت نفسه
         r = subprocess.run(['ffmpeg', '-i', wav, '-af', 'silencedetect=noise=-38dB:d=0.18', '-f', 'null', '-'], capture_output=True, text=True).stderr
         sil = [(float(a), float(b)) for a, b in zip(re.findall(r'silence_start: ([\d.]+)', r), re.findall(r'silence_end: ([\d.]+)', r)) if float(a) > 0.2 and float(b) < d - 0.2]
-        cuts = sorted(sorted(sil, key=lambda x: x[1] - x[0], reverse=True)[:len(sents) - 1])
+        # 2026-11-27: الوقفة الأقرب لمكان آخر الجملة المتوقع (بنسبة الحروف)، مش الأطول — علشان وقفة الفاصلة ماتتاخدش مكان آخر الجملة
+        tot_c = sum(len(x) for x in sents); exp, acc = [], 0
+        for x in sents[:-1]: acc += len(x); exp.append(d * acc / tot_c)
+        cuts, pool = [], list(sil)
+        for t in exp:
+            if not pool: break
+            best = min(pool, key=lambda x: abs((x[0] + x[1]) / 2 - t) - 0.15 * (x[1] - x[0])); pool.remove(best); cuts.append(best)
+        cuts = sorted(cuts)
         bounds = [0.0] + [(a + b) / 2 for a, b in cuts] + [d]
         if len(bounds) != len(sents) + 1:  # احتياطي: تقسيم بنسبة الحروف
             tot = sum(len(x) for x in sents); acc = 0; bounds = [0.0]
@@ -143,7 +150,7 @@ class Cine:
     def seg(self, s):
         typ, f = s['type'], self.fmt
         if typ == 'bismillah':
-            self.clip('stars', 3.2, ov_center(f, '<div id="tx" class="big hl" style="font-size:104px"><span class="w">بِسْمِ</span> <span class="w">اللَّهِ</span> <span class="w">الرَّحْمَٰنِ</span> <span class="w">الرَّحِيمِ</span></div>'), t0=.2, t1=1.4)
+            self.clip('stars', 3.2 if f == 'long' else 2.0, ov_center(f, '<div id="tx" class="big hl" style="font-size:104px"><span class="w">بِسْمِ</span> <span class="w">اللَّهِ</span> <span class="w">الرَّحْمَٰنِ</span> <span class="w">الرَّحِيمِ</span></div>'), t0=.2, t1=1.4)
         elif typ == 'title':
             inner = (f'<div class="tag fade" data-at=".2" style="font-size:32px;margin-bottom:34px">{e(self.ep.get("series",""))}'
                      f'{(" · " + e(self.ep["ep_label"])) if self.ep.get("ep_label") else ""}</div>'
@@ -167,10 +174,10 @@ class Cine:
                 if rep['decision'] == 'audio':
                     seg_d = d * len(p) / tot; piece = str(self.tmp / f'hs{len(self.clips)}.wav')
                     sh('ffmpeg', '-y', '-i', wav, '-ss', f'{t0:.3f}', '-t', f'{seg_d:.3f}', piece); t0 += seg_d
-                    self.clip('manuscript', seg_d + 1.4, ov_hadith(f, h, lab, p), piece, spoken(p), t0=.3, t1=seg_d * .95, stagger=.4)
+                    self.clip('manuscript', seg_d + 1.4, ov_hadith(f, h, lab, p), piece, spoken((D.lead(h) if k == 0 else '') + p), t0=.3, t1=seg_d * .95, stagger=.4)
                 else:  # مكتوب في صمت (قرار محمد 2026-11-26): وقت قراية ~12 حرف/ثانية
                     rd = max(6.0, len(p) / 12 + 2)
-                    self.clip('manuscript', rd, ov_hadith(f, h, lab, p), None, spoken(p), t0=.4, t1=rd * .55, stagger=.6)
+                    self.clip('manuscript', rd, ov_hadith(f, h, lab, p), None, spoken((D.lead(h) if k == 0 else '') + p), t0=.4, t1=rd * .55, stagger=.6)
         elif typ == 'history':
             r = self.hist[s['id']]; self.used_r.append(r)
             wav, d = self.tts('رِوَايَةٌ تَارِيخِيَّةٌ. ' + r['text'])

@@ -47,12 +47,14 @@ def carousel(c, out_dir):
                 f'<div class="sand" style="font-size:28px;margin-bottom:20px">حديث صحيح{(" · " + lab) if lab else ""}</div>'
                 f'<div class="hadith" style="font-size:{fs}px">{("<span class=sand>" + lead + "</span> ") if (first and lead) else ""}{e(p)}</div>'
                 f'<div class="rule" style="width:70%;margin:26px auto 16px"></div><div class="sand" style="font-size:28px;line-height:1.7">{e(D.takhrij_line(h))}<br><span class="gold">{e(D.grade_line(h))}</span></div></div></div>')
-    slides = [f'<div class="c" style="padding:0 80px"><div class="big" style="font-size:92px;line-height:1.35">{e(c["hook"])}</div><div class="sand" style="font-size:32px;margin-top:60px">اسحب ←</div></div>']
+    slides = [f'<div class="c" style="padding:0 80px"><div class="gold" style="font-family:Amiri;font-size:44px;margin-bottom:56px">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="big" style="font-size:92px;line-height:1.35">{e(c["hook"])}</div><div class="sand" style="font-size:32px;margin-top:60px">اسحب ←</div></div>']
     slides += [card(p, f'{i+1}/{len(parts)}' if len(parts) > 1 else '', i == 0) for i, p in enumerate(parts)]
     slides.append(f'<div class="c" style="padding:0 90px"><div class="tag" style="font-size:30px;margin-bottom:30px">التخريج</div><div class="big" style="font-size:52px;line-height:1.9">{e(h["book"])}<br>رقم {e(str(h["number"]))}<br><span class="sand" style="font-size:36px">الراوي: {e(h["narrator"])}</span></div><div class="rule" style="width:60%;margin:30px 0"></div><div class="gold" style="font-family:Amiri;font-size:46px">{e(D.grade_line(h))}</div></div>')
     ex = s['excerpt']
     if len(ex) > 420:
         cut = max(ex.rfind(ch, 0, 420) for ch in '.؟!'); ex = ex[:cut + 1 if cut > 150 else 420] + ' … (مختصر، والنص كامل في ملف PDF)'
+    if not ex.rstrip().endswith(('.', '؟', '!', '»', ')', '…')):  # المقتطف واقف في نص جملة
+        cut = max(ex.rfind(ch) for ch in '.؟!،'); ex = (ex[:cut] if cut > len(ex) * 0.5 else ex.rstrip()) + ' …'
     fs = 46 if len(ex) < 160 else 40 if len(ex) < 300 else 34
     slides.append(f'<div class="c" style="padding:0 70px"><div class="panel" style="padding:44px 48px"><div class="tag" style="font-size:30px;margin-bottom:26px">الشرح</div><div class="hadith" style="font-size:{fs}px">{e(ex)}</div><div class="sand" style="font-size:28px;margin-top:22px">{e(s.get("book",""))} · {e(s.get("author",""))} · ج{e(str(s.get("juz","")))} ص{e(str(s.get("page","")))}</div></div></div>')
     slides.append(f'<div class="c" style="padding:0 90px"><div class="big" style="font-size:68px;line-height:1.5">{e(c["lesson"])}</div></div>')

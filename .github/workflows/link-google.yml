@@ -18,7 +18,9 @@ jobs:
         run: python3 ci/gapi.py link
       - name: تأكيد
         run: python3 ci/gapi.py whoami | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: صفحة سياسة الخصوصية (Google Doc)
+        run: python3 ci/gapi.py privacy | tee -a "$GITHUB_STEP_SUMMARY"
       - name: حفظ التوكن مشفّر
         run: |
           git config user.name "athar-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add vault/google.enc && git commit -qm "ربط جوجل (توكن مشفّر)" && git pull -q --rebase && git push -q
+          git add vault/google.enc vault/links.json && git commit -qm "ربط جوجل (توكن مشفّر)" && git pull -q --rebase && git push -q

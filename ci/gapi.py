@@ -142,6 +142,21 @@ def youtube_upload(path, title, description, privacy='private', publish_at=None,
                      meta, path)
 
 
+def privacy_doc():
+    """سياسة الخصوصية كـ Google Doc على درايف «الأثر» ومفتوحة للقراية (مطلوبة لنشر التطبيق في Google)."""
+    links = ROOT / 'vault' / 'links.json'; cur = json.loads(links.read_text()) if links.exists() else {}
+    if cur.get('privacy'):
+        print('PRIVACY', cur['privacy']); return cur['privacy']
+    root = drive_folder('الأثر — الحزم اليومية')
+    doc = resumable('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,webViewLink',
+                    {'name': 'Athar Publisher — Privacy Policy', 'mimeType': 'application/vnd.google-apps.document', 'parents': [root['id']]},
+                    ROOT / 'ci' / 'privacy.html')
+    api('POST', f"{DRIVE}/{doc['id']}/permissions", {'role': 'reader', 'type': 'anyone'})
+    url = f"https://docs.google.com/document/d/{doc['id']}/view"
+    cur['privacy'] = url; links.write_text(json.dumps(cur, indent=1))
+    print('PRIVACY', url); return url
+
+
 def whoami():
     r, _ = api('GET', 'https://www.googleapis.com/youtube/v3/channels?part=snippet,status&mine=true')
     for c in r.get('items', []):
@@ -156,5 +171,7 @@ if __name__ == '__main__':
         link(os.environ.get('GITHUB_STEP_SUMMARY'))
     elif cmd == 'whoami':
         whoami()
+    elif cmd == 'privacy':
+        privacy_doc()
     else:
         print(__doc__)
