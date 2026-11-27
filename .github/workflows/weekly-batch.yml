@@ -46,6 +46,7 @@ jobs:
     outputs:
       pass: ${{ steps.rv.outputs.pass }}
       count: ${{ steps.rv.outputs.count }}
+      tag: ${{ steps.rel.outputs.tag }}
     steps:
       - uses: actions/checkout@v5
       - name: ربط المسار (/mnt/project-files = الريبو)
@@ -71,6 +72,16 @@ jobs:
           set -e
           { echo '### المراجعات التلاتة'; echo '```'; cat review.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           if [ "$code" = "0" ]; then echo "pass=true" >> "$GITHUB_OUTPUT"; else echo "pass=false" >> "$GITHUB_OUTPUT"; exit 1; fi
+      - name: Release فاضي للأسبوع (الرندر بيرفع عليه)
+        id: rel
+        if: steps.rv.outputs.pass == 'true' && (inputs.render || 'all') != 'none'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="batch-$(date -u +%G-W%V)-${{ github.run_number }}"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          { echo "دفعة «الأثر» — عدّت المراجعات التلاتة (الأحاديث، العقيدة، القانون)."; echo; echo '```'; cat review.txt; echo '```'; } > notes.md
+          gh release create "$tag" "$BATCH/review.json" --title "$tag" --notes-file notes.md --prerelease --target "$GITHUB_SHA"
       - uses: actions/upload-artifact@v4
         if: always() && steps.rv.outputs.count != '0'
         with:
@@ -83,6 +94,10 @@ jobs:
     if: needs.reviews.outputs.pass == 'true' && (inputs.render || 'all') != 'none'
     runs-on: ubuntu-latest
     timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [long, 'reel,carousel']
     steps:
       - uses: actions/checkout@v5
       - name: ربط المسار
@@ -102,6 +117,7 @@ jobs:
             ~/.cache/ms-playwright
           key: athar-models-v1-${{ hashFiles('production/setup.sh') }}
       - name: تجهيز الأدوات
+        if: matrix.part != 'long' || (inputs.render || 'all') == 'all'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
           python -m venv ~/athar-venv && . ~/athar-venv/bin/activate
@@ -118,16 +134,16 @@ jobs:
       - name: المراجعات تاني (نفس الكود، علشان review.json)
         run: python3 ci/reviews.py "$BATCH" --reserve reserve
       - name: الرندر
+        if: matrix.part != 'long' || (inputs.render || 'all') == 'all'
         run: |
+          echo "الأنوية: $(nproc)"
           . ~/athar-venv/bin/activate
-          only=long,reel,carousel; [ "${{ inputs.render }}" = "reels" ] && only=reel,carousel
-          python ci/render_batch.py "$BATCH" out/ --only "$only" --limit "${{ inputs.limit || '0' }}"
-          cp "$BATCH/review.json" out/
-      - name: Release الأسبوع
+          python ci/render_batch.py "$BATCH" out/ --only "${{ matrix.part }}" --limit "${{ inputs.limit || '0' }}"
+          mv out/timing.json "out/timing-${{ matrix.part == 'long' && 'long' || 'reels' }}.json"
+      - name: رفع على Release الأسبوع
+        if: matrix.part != 'long' || (inputs.render || 'all') == 'all'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="batch-$(date -u +%G-W%V)-${{ github.run_number }}"
-          { echo "دفعة «الأثر» — عدّت المراجعات التلاتة."; echo; echo '```'; cat out/timing.json; echo '```'; } > notes.md
-          gh release create "$tag" out/* --title "$tag" --notes-file notes.md --prerelease
-          echo "### اتعمل Release: $tag" >> "$GITHUB_STEP_SUMMARY"
+          gh release upload "${{ needs.reviews.outputs.tag }}" out/* --clobber
+          { echo "### ${{ matrix.part }} اترفع على ${{ needs.reviews.outputs.tag }}"; echo '```'; cat out/timing-*.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
