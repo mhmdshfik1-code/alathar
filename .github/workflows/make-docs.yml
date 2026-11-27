@@ -1,0 +1,21 @@
+# صفحات عامة للتطبيقات (سياسة الخصوصية + شروط الاستخدام) كـ Google Docs على درايف «الأثر»
+name: صفحات الخصوصية والشروط
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  docs:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ATHAR_VAULT_KEY: ${{ secrets.ATHAR_VAULT_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          python3 ci/gapi.py privacy | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 ci/gapi.py terms | tee -a "$GITHUB_STEP_SUMMARY"
+          git config user.name "athar-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vault/links.json; git diff --cached --quiet && exit 0
+          git commit -qm "روابط الصفحات العامة" && git pull -q --rebase && git push -q
