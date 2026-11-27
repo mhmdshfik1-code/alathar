@@ -81,7 +81,7 @@ jobs:
           tag="batch-$(date -u +%G-W%V)-${{ github.run_number }}"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           { echo "دفعة «الأثر» — عدّت المراجعات التلاتة (الأحاديث، العقيدة، القانون)."; echo; echo '```'; cat review.txt; echo '```'; } > notes.md
-          gh release create "$tag" "$BATCH/review.json" --title "$tag" --notes-file notes.md --prerelease --target "$GITHUB_SHA"
+          gh release create "$tag" "$BATCH"/*.json --title "$tag" --notes-file notes.md --prerelease --target "$GITHUB_SHA"
       - uses: actions/upload-artifact@v4
         if: always() && steps.rv.outputs.count != '0'
         with:

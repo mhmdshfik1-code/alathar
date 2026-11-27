@@ -1,0 +1,43 @@
+# «Athar Publisher» — كل يوم 06:41 بتوقيت الكويت: حزمة اليوم على درايف «الأثر» + النشر على المنصات المربوطة.
+# بينشر بس اللي عدّى المراجعات التلاتة ومراجعة الجودة (≥ 8/10). أول بوست على أي منصة جديدة بينزل فوراً.
+name: النشر اليومي
+on:
+  schedule:
+    - cron: '41 3 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: اليوم (YYYY-MM-DD) — فاضي = النهارده
+        default: ''
+      dry:
+        description: تجربة من غير رفع
+        type: boolean
+        default: false
+  push:
+    paths:
+      - 'vault/google.enc'
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ATHAR_VAULT_KEY: ${{ secrets.ATHAR_VAULT_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: ربط المسار
+        run: sudo mkdir -p /mnt && sudo ln -sfn "$GITHUB_WORKSPACE" /mnt/project-files
+      - name: النشر
+        run: python3 ci/publish.py ${{ inputs.date && format('--date {0}', inputs.date) || '' }} ${{ inputs.dry && '--dry' || '' }}
+      - name: حفظ الحالة
+        if: always() && !inputs.dry
+        run: |
+          git config user.name "athar-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vault/published.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -qm "حالة النشر $(TZ=Asia/Kuwait date +%F)" && git pull -q --rebase && git push -q
