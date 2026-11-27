@@ -105,7 +105,10 @@ def ig_reel(mp4, cap):
     v = vault(); tok, ig = v['page_token'], v['ig_id']
     c = call('POST', f'{ig}/media', data={'media_type': 'REELS', 'upload_type': 'resumable', 'caption': cap,
                                            'share_to_feed': 'true', 'access_token': tok})
-    _rupload(c['uri'], mp4, tok)
+    try:  # إنستجرام بيطلب توكن المستخدم (مستخدم النظام) في الرفع، مش توكن الصفحة
+        _rupload(c['uri'], mp4, v.get('user_token') or tok)
+    except SystemExit:
+        _rupload(c['uri'], mp4, tok)
     return _ig_publish(c['id'], tok, ig)
 
 
