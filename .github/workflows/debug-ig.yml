@@ -1,0 +1,35 @@
+# تشخيص مؤقت: رفع فيديو إنستجرام (rupload) بكل توكن، من غير نشر.
+name: تشخيص رفع إنستجرام
+on:
+  workflow_dispatch:
+jobs:
+  dbg:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ATHAR_VAULT_KEY: ${{ secrets.ATHAR_VAULT_KEY }}
+      META_TOKEN: ${{ secrets.META_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: gh release download batch-2026-W48-28 -p R-2026-11-28-1.mp4 -D /tmp
+      - run: |
+          python3 - <<'PY'
+          import os, sys; sys.path.insert(0, 'ci'); import meta
+          v = meta.vault(); app = v['app_id'] + '|' + v['app_secret']
+          toks = {'vault_user': v.get('user_token'), 'secret': os.environ['META_TOKEN'].strip(), 'page': v['page_token']}
+          print('vault_user == secret:', toks['vault_user'] == toks['secret'])
+          for k, t in toks.items():
+              try:
+                  d = meta.call('GET', 'debug_token', {'input_token': t, 'access_token': app})['data']
+                  print(k, 'type', d.get('type'), 'valid', d.get('is_valid'), 'app', d.get('app_id'), 'scopes', d.get('scopes'), 'gscopes', [(g['scope'], g.get('target_ids')) for g in d.get('granular_scopes', [])])
+              except SystemExit as e: print(k, 'debug ERR', str(e)[:300])
+          ig = v['ig_id']
+          for k, t in toks.items():
+              try:
+                  c = meta.call('POST', f'{ig}/media', data={'media_type': 'REELS', 'upload_type': 'resumable', 'caption': 'x', 'access_token': v['page_token']})
+                  print(k, 'container', c)
+                  r = meta._rupload(c['uri'], '/tmp/R-2026-11-28-1.mp4', t); print(k, 'rupload OK', r)
+              except SystemExit as e: print(k, 'ERR', str(e)[:400])
+          PY
