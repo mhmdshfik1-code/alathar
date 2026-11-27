@@ -72,7 +72,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--date'); ap.add_argument('--dry', action='store_true')
     a = ap.parse_args()
     today = a.date or dt.datetime.now(KW).strftime('%Y-%m-%d')
-    tmp = pathlib.Path(tempfile.mkdtemp()); items = ready_items(tmp); st = state(); report = []
+    tmp = pathlib.Path(tempfile.mkdtemp()); items = ready_items(tmp); st = state(); report = []; failed = False
     todays = [i for i in items if i['day'] == today]
     print(f'{today}: {len(items)} جاهز، منهم {len(todays)} للنهارده')
     if a.dry:
@@ -97,7 +97,7 @@ def main():
             report.append(f"📦 حزمة {today}: {st['drive'][today]}")
         # ===== 2) يوتيوب: أول بوست فوراً، وبعدين الجدول =====
         yt = st.setdefault('youtube', {}) if L['youtube'] else {'_off': 1}
-        queue = [] if '_off' in yt else (todays if yt else [i for i in items if i['id'].startswith('R-')][:1])
+        queue = [] if '_off' in yt else ([] if yt else [i for i in items if i['id'].startswith('R-')][:1]) + todays
         for i in queue:
             if i['id'] in yt or not (i['id'].startswith('R-') or i['id'].startswith('L-')):
                 continue
@@ -124,7 +124,7 @@ def main():
         import meta
         for plat in sorted(meta.linked_kinds()):
             done = st.setdefault(plat, {})
-            queue = todays if done else [i for i in items if i['id'].startswith(('R-', 'C-'))][:1]
+            queue = ([] if done else [i for i in items if i['id'].startswith(('R-', 'C-'))][:1]) + todays
             for i in queue:
                 if i['id'] in done or not i['id'].startswith(('R-', 'C-')):
                     continue
@@ -132,18 +132,23 @@ def main():
                 ep = json.loads((i['dir'] / f"{i['id']}.json").read_text(encoding='utf-8'))
                 capf = i['dir'] / f"{i['id']}-caption.txt"
                 cap = capf.read_text(encoding='utf-8') if capf.exists() else caption(ep)
-                if i['id'].startswith('R-'):
-                    mp4 = i['dir'] / f"{i['id']}.mp4"
-                    url = (meta.ig_reel if plat == 'instagram' else meta.fb_reel)(mp4, cap)
-                else:
-                    pngs = sorted(i['dir'].glob(f"{i['id']}-[0-9].png"))
-                    url = (meta.ig_carousel if plat == 'instagram' else meta.fb_carousel)(pngs, cap)
+                try:
+                    if i['id'].startswith('R-'):
+                        mp4 = i['dir'] / f"{i['id']}.mp4"
+                        url = (meta.ig_reel if plat == 'instagram' else meta.fb_reel)(mp4, cap)
+                    else:
+                        pngs = sorted(i['dir'].glob(f"{i['id']}-[0-9].png"))
+                        url = (meta.ig_carousel if plat == 'instagram' else meta.fb_carousel)(pngs, cap)
+                except (SystemExit, Exception) as ex:
+                    report.append(f"❌ {plat} {i['id']}: {str(ex)[:300]}"); failed = True; continue
                 done[i['id']] = {'url': url, 'at': dt.datetime.now(KW).isoformat(timespec='minutes'), 'first': not done}
                 report.append(f"{'📸' if plat == 'instagram' else '📘'} {plat} {i['id']}: {url}" + (' (أول بوست)' if done[i['id']]['first'] else ''))
                 save(st)
     save(st)
     msg = '\n'.join(report) or 'مفيش حاجة للنهارده'
     print(msg)
+    if failed:
+        open(os.environ.get('GITHUB_STEP_SUMMARY', os.devnull), 'a').write('### النشر\n' + msg + '\n'); sys.exit(1)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('### النشر\n' + msg + '\n')
 
