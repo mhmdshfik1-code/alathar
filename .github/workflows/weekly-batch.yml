@@ -50,8 +50,11 @@ jobs:
       - uses: actions/checkout@v5
       - name: ربط المسار (/mnt/project-files = الريبو)
         run: sudo mkdir -p /mnt && sudo ln -sfn "$GITHUB_WORKSPACE" /mnt/project-files
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
       - name: فحص أدوات المراجعة نفسها
-        run: pip install -q beautifulsoup4 && bash ci/selftest.sh
+        run: python3 -m pip install -q beautifulsoup4 && bash ci/selftest.sh
       - name: المراجعات التلاتة
         id: rv
         run: |
@@ -84,7 +87,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: ربط المسار
         run: sudo mkdir -p /mnt && sudo ln -sfn "$GITHUB_WORKSPACE" /mnt/project-files
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v4
