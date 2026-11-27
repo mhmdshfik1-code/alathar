@@ -4,6 +4,7 @@ name: ربط Meta (مرة واحدة)
 on:
   workflow_dispatch:
   push:
+    branches: [claude/project-thread-bxftep]
     paths: ['.github/workflows/link-meta.yml']
 permissions:
   contents: write
