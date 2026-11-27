@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""جوجل لـ«Athar Publisher»: ربط مرة واحدة (Device flow) + درايف + يوتيوب. من غير أي مكتبة برّه بايثون.
+الأسرار: GOOGLE_CLIENT_ID و GOOGLE_CLIENT_SECRET في GitHub Secrets. والـ refresh token بيتحفظ مشفّر في vault/google.enc
+(مفتاح التشفير = GOOGLE_CLIENT_SECRET، يعني من غير السر ده الملف مالوش لازمة).
+  python3 ci/gapi.py link            ← يطلع كود وموقع الموافقة، ويستنى محمد يوافق، ويحفظ التوكن مشفّر
+  python3 ci/gapi.py whoami          ← يتأكد إن الربط شغال (اسم قناة يوتيوب)
+"""
+import json, os, sys, time, pathlib, subprocess, urllib.request, urllib.parse, urllib.error, mimetypes
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+VAULT = ROOT / 'vault' / 'google.enc'
+SCOPES = 'https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/drive.file'
+TOKEN_URL = 'https://oauth2.googleapis.com/token'
+
+
+def _post(url, data, headers=None):
+    req = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode(), headers=headers or {})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        return json.loads(e.read() or b'{}') | {'_status': e.code}
+
+
+def _cid():
+    return os.environ['GOOGLE_CLIENT_ID'], os.environ['GOOGLE_CLIENT_SECRET']
+
+
+def _crypt(data: bytes, decrypt=False) -> bytes:
+    a = ['openssl', 'enc', '-aes-256-cbc', '-pbkdf2', '-iter', '200000', '-salt', '-pass', 'env:GOOGLE_CLIENT_SECRET']
+    if decrypt:
+        a.append('-d')
+    return subprocess.run(a, input=data, capture_output=True, check=True).stdout
+
+
+def link(summary=None):
+    cid, sec = _cid()
+    d = _post('https://oauth2.googleapis.com/device/code', {'client_id': cid, 'scope': SCOPES})
+    if 'user_code' not in d:
+        raise SystemExit(f'Google رفض طلب الربط: {d}')
+    msg = f"افتح {d['verification_url']} واكتب الكود: {d['user_code']}"
+    print('LINK_CODE', d['user_code'], d['verification_url'], flush=True)
+    if summary:
+        open(summary, 'a').write(f'### {msg}\n')
+    end = time.time() + min(d.get('expires_in', 1800), 1700)
+    while time.time() < end:
+        time.sleep(max(5, d.get('interval', 5)))
+        t = _post(TOKEN_URL, {'client_id': cid, 'client_secret': sec, 'device_code': d['device_code'],
+                              'grant_type': 'urn:ietf:params:oauth:grant-type:device_code'})
+        if 'refresh_token' in t:
+            VAULT.parent.mkdir(exist_ok=True)
+            VAULT.write_bytes(_crypt(json.dumps({'refresh_token': t['refresh_token'], 'scope': t.get('scope', ''),
+                                                 'linked_at': time.strftime('%Y-%m-%d')}).encode()))
+            print('LINKED', t.get('scope', ''))
+            return
+        if t.get('error') not in ('authorization_pending', 'slow_down'):
+            raise SystemExit(f'الربط وقف: {t}')
+    raise SystemExit('الكود خلص وقته من غير موافقة')
+
+
+_tok = {}
+
+
+def access_token():
+    if _tok.get('exp', 0) > time.time() + 60:
+        return _tok['t']
+    cid, sec = _cid()
+    rt = json.loads(_crypt(VAULT.read_bytes(), decrypt=True))['refresh_token']
+    t = _post(TOKEN_URL, {'client_id': cid, 'client_secret': sec, 'refresh_token': rt, 'grant_type': 'refresh_token'})
+    if 'access_token' not in t:
+        raise SystemExit(f'التوكن مارجعش (محتاج ربط تاني؟): {t}')
+    _tok.update(t=t['access_token'], exp=time.time() + t.get('expires_in', 3600))
+    return _tok['t']
+
+
+def api(method, url, body=None, headers=None, raw=None):
+    h = {'Authorization': f'Bearer {access_token()}', **(headers or {})}
+    data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
+    if body is not None and raw is None:
+        h['Content-Type'] = 'application/json; charset=UTF-8'
+    req = urllib.request.Request(url, data=data, headers=h, method=method)
+    with urllib.request.urlopen(req, timeout=600) as r:
+        txt = r.read()
+        return (json.loads(txt) if txt else {}), r.headers
+
+
+def resumable(init_url, meta, path):
+    """رفع على أجزاء (8MB) علشان الملفات الكبيرة (الحلقة الطويلة ممكن توصل 1GB)."""
+    size = os.path.getsize(path); mime = mimetypes.guess_type(str(path))[0] or 'application/octet-stream'
+    _, hd = api('POST', init_url, meta, {'X-Upload-Content-Type': mime, 'X-Upload-Content-Length': str(size)})
+    loc = hd['Location']; chunk = 8 * 1024 * 1024; off = 0
+    with open(path, 'rb') as f:
+        while off < size:
+            buf = f.read(chunk); end = off + len(buf) - 1
+            req = urllib.request.Request(loc, data=buf, method='PUT', headers={
+                'Authorization': f'Bearer {access_token()}', 'Content-Length': str(len(buf)),
+                'Content-Range': f'bytes {off}-{end}/{size}'})
+            try:
+                with urllib.request.urlopen(req, timeout=600) as r:
+                    return json.loads(r.read())
+            except urllib.error.HTTPError as e:
+                if e.code != 308:
+                    raise SystemExit(f'الرفع وقع {e.code}: {e.read()[:300]}')
+            off = end + 1
+
+
+# ===== درايف =====
+DRIVE = 'https://www.googleapis.com/drive/v3/files'
+
+
+def drive_folder(name, parent=None):
+    q = f"name = '{name}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false"
+    if parent:
+        q += f" and '{parent}' in parents"
+    r, _ = api('GET', DRIVE + '?' + urllib.parse.urlencode({'q': q, 'fields': 'files(id,name,webViewLink)'}))
+    if r.get('files'):
+        return r['files'][0]
+    meta = {'name': name, 'mimeType': 'application/vnd.google-apps.folder', **({'parents': [parent]} if parent else {})}
+    r, _ = api('POST', DRIVE + '?fields=id,name,webViewLink', meta)
+    return r
+
+
+def drive_upload(path, parent):
+    path = pathlib.Path(path)
+    q = f"name = '{path.name}' and '{parent}' in parents and trashed = false"
+    r, _ = api('GET', DRIVE + '?' + urllib.parse.urlencode({'q': q, 'fields': 'files(id)'}))
+    if r.get('files'):
+        return r['files'][0]  # اترفع قبل كده (إعادة تشغيل) — مفيش تكرار
+    return resumable('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,name',
+                     {'name': path.name, 'parents': [parent]}, path)
+
+
+# ===== يوتيوب =====
+def youtube_upload(path, title, description, privacy='private', publish_at=None, tags=None, short=False):
+    status = {'privacyStatus': privacy, 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True}
+    if publish_at:
+        status.update(privacyStatus='private', publishAt=publish_at)
+    meta = {'snippet': {'title': title[:100], 'description': description[:4900], 'tags': tags or [],
+                        'categoryId': '27', 'defaultLanguage': 'ar', 'defaultAudioLanguage': 'ar'},
+            'status': status}
+    return resumable('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
+                     meta, path)
+
+
+def whoami():
+    r, _ = api('GET', 'https://www.googleapis.com/youtube/v3/channels?part=snippet,status&mine=true')
+    for c in r.get('items', []):
+        print('قناة:', c['snippet']['title'], c['id'], c['status'].get('longUploadsStatus'))
+    if not r.get('items'):
+        print('مفيش قناة على الحساب ده')
+
+
+if __name__ == '__main__':
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ''
+    if cmd == 'link':
+        link(os.environ.get('GITHUB_STEP_SUMMARY'))
+    elif cmd == 'whoami':
+        whoami()
+    else:
+        print(__doc__)

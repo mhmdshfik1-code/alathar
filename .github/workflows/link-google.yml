@@ -1,0 +1,24 @@
+# ربط يوتيوب + درايف «الأثر» (حساب qanatalathar) — مرة واحدة.
+# محتاج في Secrets: GOOGLE_CLIENT_ID و GOOGLE_CLIENT_SECRET. الكود بيظهر في Summary، ومحمد يكتبه في https://www.google.com/device
+name: ربط جوجل (مرة واحدة)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    env:
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: الربط (مستني موافقة محمد)
+        run: python3 ci/gapi.py link
+      - name: تأكيد
+        run: python3 ci/gapi.py whoami | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: حفظ التوكن مشفّر
+        run: |
+          git config user.name "athar-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vault/google.enc && git commit -qm "ربط جوجل (توكن مشفّر)" && git pull -q --rebase && git push -q

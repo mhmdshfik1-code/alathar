@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""كابشن كل منشور من البنك بس (بند 1.3): التخريج والحكم، وتاريخ التحقق، ورابط المصدر، وإفصاح الذكاء الاصطناعي، و«والله أعلم»."""
+import json, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+AI = '🤖 محتوى مُعدّ بمساعدة الذكاء الاصطناعي'
+TAGS = {'أشراط الساعة الصغرى': '#أشراط_الساعة', 'أشراط الساعة الكبرى': '#أشراط_الساعة', 'قصص الأمم السابقة': '#قصص_الأمم_السابقة',
+        'الملاحم الكبرى وفتح القسطنطينية': '#الملاحم', 'اليوم الآخر': '#اليوم_الآخر'}
+
+
+def bank():
+    return {r['id']: r for r in json.load(open(ROOT / 'bank' / 'hadith.json', encoding='utf-8'))}
+
+
+def hadith_ids(ep):
+    if ep.get('format') == 'carousel':
+        return [ep['hadith_id']]
+    return [s['id'] for s in ep.get('segments', []) if s.get('type') == 'hadith']
+
+
+def caption(ep, pdf_url=None, credits=None, extra=None):
+    B = bank(); hs = [B[i] for i in hadith_ids(ep) if i in B]
+    title = ep.get('title') or ep.get('hook') or ''
+    lines = [title, '']
+    if ep.get('format') == 'carousel' and ep.get('lesson'):
+        lines += [ep['lesson'], '']
+    for h in hs:
+        lines.append(f"📜 {h['book']} · رقم {h['number']} · الراوي: {h['narrator']} — الحكم: {h['grade']} ({h['graded_by']})")
+        lines.append(f"🔗 {h.get('dorar_url') or h['source_url']}")
+        lines.append(f"✅ تاريخ التحقق: {h['verified_on']}")
+    if pdf_url:
+        lines += ['', f'📄 التخريج الكامل (PDF): {pdf_url}']
+    if credits:
+        lines += ['', credits.strip()]
+    if extra:
+        lines += ['', extra]
+    tag = TAGS.get(ep.get('series', ''), '#الأثر')
+    lines += ['', AI, 'والله أعلم', '', f'#الأثر {tag} #حديث_صحيح']
+    return '\n'.join(lines).strip()
+
+
+if __name__ == '__main__':
+    import sys
+    print(caption(json.load(open(sys.argv[1], encoding='utf-8'))))
