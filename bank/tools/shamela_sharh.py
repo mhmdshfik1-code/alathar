@@ -3,7 +3,7 @@
 فيها رقم الحديث نفسه (فتح الباري: «N -»، النووي: «[N]»). المقتطف بيتنقل حرفياً من الصفحة،
 من أقرب «قوله» قبل الجملة. لو مفيش صفحة مؤكدة: الشرح = None والحديث مايدخلش البنك.
 الاستخدام: python3 -I shamela_sharh.py in.json out.json"""
-import json, re, sys, pathlib
+import json, os, re, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from arabic import norm
 from shamela_common import SHARH, DIG, search, page, nass_html, plain
@@ -78,6 +78,14 @@ def find(r):
             if hit['footnote']: continue
             if any(abs(x - n) <= 5 for x in numbers_on(which, page_text(book, hit['pid']))): starts.add(hit['pid'])
         if starts: break
+    near = False
+    if not starts:   # 2026-11-27: صفحة البحث نفسها مافيهاش رقم، بس الصفحة اللي جنبها فيها رقم الحديث (±2)
+        for ph in phrases(matn)[:4]:
+            for hit in search(book, ph)[:8]:
+                if hit['footnote']: continue
+                around = [x for q in range(hit['pid'] - 2, hit['pid'] + 2) for x in numbers_on(which, page_text(book, q))]
+                if any(abs(x - n) <= 2 for x in around): starts.add(max(1, hit['pid'] - 1)); near = True
+            if starts: break
     for p0 in sorted(starts):
         for pid in range(p0, p0 + 12):
             txt = page_text(book, pid)
@@ -87,7 +95,26 @@ def find(r):
                 if lemma_ok(lemma_of(seg), matn):
                     return {'book': title, 'author': author, 'juz': None, 'page': None, 'pid': pid,
                             'url': f'https://shamela.ws/book/{book}/{pid}', 'excerpt': seg, 'lemma': lemma_of(seg),
-                            'number_check': f'موضع الحديث رقم {n} (±5) في كتاب الشرح، والجملة المشروحة منقولة من نفس المتن ({pid - p0} صفحة بعد بداية الموضع)'}
+                            'number_check': (f'رقم الحديث {n} (±2) في صفحة جنب الموضع' if near else f'موضع الحديث رقم {n} (±5) في كتاب الشرح') + f'، والجملة المشروحة منقولة من نفس المتن ({pid - p0} صفحة بعد بداية الموضع)'}
+    if which == 'muslim' and os.environ.get('ATHAR_MUFHIM') == '1':
+        return find_mufhim(matn)
+    return None
+MUFHIM = (132524, 'المفهم لما أشكل من تلخيص كتاب مسلم', 'أبو العباس القرطبي')
+def find_mufhim(matn):
+    """احتياطي لمسلم لو النووي مالوش شرح مؤكد: نفس شرط المحتوى (الجملة المشروحة متتالية في متن حديثنا)."""
+    book, title, author = MUFHIM
+    for ph in phrases(matn)[:4]:
+        for hit in search(book, ph)[:6]:
+            if hit['footnote']: continue
+            for pid in (hit['pid'], hit['pid'] + 1):
+                for seg in comments(page_text(book, pid)):
+                    lem = lemma_of(seg)
+                    core = norm(re.sub(r'-[^-]*-', ' ', (lem or '').split(')')[0])).split()
+                    run = max([j for j in range(1, len(core) + 1) if ' '.join(core[:j]) in norm(matn)] or [0])
+                    if lemma_ok(lem, matn) and core and run / len(core) >= 0.8:   # المفهم مالوش رقم: الجملة المشروحة كلها لازم تبقى في المتن
+                        return {'book': title, 'author': author, 'juz': None, 'page': None, 'pid': pid,
+                                'url': f'https://shamela.ws/book/{book}/{pid}', 'excerpt': seg, 'lemma': lem,
+                                'number_check': 'المفهم مالوش ترقيم عبد الباقي: الصفحة جت من البحث بجملة من المتن، والجملة المشروحة منقولة متتالية من نفس المتن'}
     return None
 def fill_ref(s):
     """الجزء والصفحة من رأس الصفحة نفسها لو مش من نتيجة البحث."""
