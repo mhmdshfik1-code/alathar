@@ -23,6 +23,8 @@ def reasons(it):
     if not it['grades']: r.append('مفيش حكم للبرزنجي في الهامش')
     elif WEAK.search(ng): r.append('حكم البرزنجي فيه ضعف: ' + g[:120])
     elif not GOOD.search(ng): r.append('حكم البرزنجي مش صريح بالصحة: ' + g[:120])
+    if not r and (norm('اسناده حسن') in ng or ('حسن' in ng and not re.search(norm('اسناده صحيح') + '|^' + norm('صحيح'), ng))):
+        r.append('إسناده حسن: 🔒 قرار محمد 2026-11-27 صحيح بس في التاريخ زي الأحاديث')
     if ISRA.search(nt) or ISRA.search(ng): r.append('شبهة إسرائيليات')
     if TAIL.search(nt): r.append('إحالة على رواية تانية (نحوه/مثله)')
     if MAQDIS.search(nt): r.append('بيت المقدس: من الأحاديث الصحيحة بس')
@@ -125,8 +127,6 @@ def main():
             'juz': v, 'page': pg, 'tabari_ref': refs,
             'source_url': it['_tabari_urls'][0] if it['_tabari_urls'] else '', 'tabari_urls': it['_tabari_urls'],
             'grade': ' | '.join(it['grades']), 'grade_class': gclass,
-            'hold': gclass != 'صحيح',
-            'hold_reason': 'إسناده حسن: مستني قرار محمد في «الحسن في التاريخ»، ممنوع في أي دفعة نشر لحد ما يرد' if gclass != 'صحيح' else '',
             'graded_by': 'محمد بن طاهر البرزنجي — صحيح وضعيف تاريخ الطبري، قسم «صحيح تاريخ الطبري»',
             'graded_num': it['num'], 'graded_juz': juz, 'graded_page': pnum,
             'graded_url': f'https://shamela.ws/book/{BARZANJI}/{pid}',
@@ -138,7 +138,7 @@ def main():
     hist = json.loads((ROOT / 'history.json').read_text())
     hist['items'] = items
     hist['_source'] = ('2026-11-27: الروايات من قسم «صحيح تاريخ الطبري» للبرزنجي (الشاملة 145435) وحكمه في الهامش، '
-                       'ومطابقة نصها مع تاريخ الطبري الأصلي (الشاملة 9783). المقبول بس: حكم صريح بالصحة/الحسن من غير أي لفظ ضعف.')
+                       'ومطابقة نصها مع تاريخ الطبري الأصلي (الشاملة 9783). المقبول بس: حكم صريح بالصحة من غير أي لفظ ضعف (🔒 قرار محمد 2026-11-27: صحيح بس، الحسن برّه).')
     (ROOT / 'history.json').write_text(json.dumps(hist, ensure_ascii=False, indent=1))
     (ROOT / 'excluded_history.json').write_text(json.dumps(
         [{'num': it['num'], 'part': it['part'], 'event': it['event'], 'reasons': r, 'graded_url': f'https://shamela.ws/book/{BARZANJI}/{it["pages"][0][0]}'} for it, r in bad],
