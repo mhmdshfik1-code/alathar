@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """جوجل لـ«Athar Publisher»: ربط مرة واحدة (Device flow) + درايف + يوتيوب. من غير أي مكتبة برّه بايثون.
-الأسرار: GOOGLE_CLIENT_ID و GOOGLE_CLIENT_SECRET في GitHub Secrets. والـ refresh token بيتحفظ مشفّر في vault/google.enc
-(مفتاح التشفير = GOOGLE_CLIENT_SECRET، يعني من غير السر ده الملف مالوش لازمة).
-  python3 ci/gapi.py link            ← يطلع كود وموقع الموافقة، ويستنى محمد يوافق، ويحفظ التوكن مشفّر
+السر الوحيد في GitHub Secrets: ATHAR_VAULT_KEY. وvault/google.enc فيه (client_id, client_secret, refresh_token) مشفّرين بيه
+(AES-256 + PBKDF2). من غير السر ده الملف مالوش لازمة.
+  python3 ci/gapi.py link youtube|drive ← يطلع كود وموقع الموافقة، ويستنى محمد يوافق، ويحفظ التوكن مشفّر
   python3 ci/gapi.py whoami          ← يتأكد إن الربط شغال (اسم قناة يوتيوب)
 """
 import json, os, sys, time, pathlib, subprocess, urllib.request, urllib.parse, urllib.error, mimetypes
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VAULT = ROOT / 'vault' / 'google.enc'
-SCOPES = 'https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/drive.file'
+# جوجل مابتسمحش بيوتيوب ودرايف في نفس كود الـ Device flow، فكل واحد ليه توكن
+SCOPES = {'youtube': 'https://www.googleapis.com/auth/youtube', 'drive': 'https://www.googleapis.com/auth/drive.file'}
 TOKEN_URL = 'https://oauth2.googleapis.com/token'
 
 
@@ -22,20 +23,30 @@ def _post(url, data, headers=None):
         return json.loads(e.read() or b'{}') | {'_status': e.code}
 
 
+def _vault():
+    return json.loads(_crypt(VAULT.read_bytes(), decrypt=True)) if VAULT.exists() else {}
+
+
 def _cid():
-    return os.environ['GOOGLE_CLIENT_ID'], os.environ['GOOGLE_CLIENT_SECRET']
+    v = _vault()
+    return v.get('client_id') or os.environ['GOOGLE_CLIENT_ID'], v.get('client_secret') or os.environ['GOOGLE_CLIENT_SECRET']
+
+
+def save_vault(data):
+    VAULT.parent.mkdir(exist_ok=True)
+    VAULT.write_bytes(_crypt(json.dumps(data).encode()))
 
 
 def _crypt(data: bytes, decrypt=False) -> bytes:
-    a = ['openssl', 'enc', '-aes-256-cbc', '-pbkdf2', '-iter', '200000', '-salt', '-pass', 'env:GOOGLE_CLIENT_SECRET']
+    a = ['openssl', 'enc', '-aes-256-cbc', '-pbkdf2', '-iter', '200000', '-salt', '-pass', 'env:ATHAR_VAULT_KEY']
     if decrypt:
         a.append('-d')
     return subprocess.run(a, input=data, capture_output=True, check=True).stdout
 
 
-def link(summary=None):
+def link(kind, summary=None):
     cid, sec = _cid()
-    d = _post('https://oauth2.googleapis.com/device/code', {'client_id': cid, 'scope': SCOPES})
+    d = _post('https://oauth2.googleapis.com/device/code', {'client_id': cid, 'scope': SCOPES[kind]})
     if 'user_code' not in d:
         raise SystemExit(f'Google رفض طلب الربط: {d}')
     msg = f"افتح {d['verification_url']} واكتب الكود: {d['user_code']}"
@@ -48,9 +59,9 @@ def link(summary=None):
         t = _post(TOKEN_URL, {'client_id': cid, 'client_secret': sec, 'device_code': d['device_code'],
                               'grant_type': 'urn:ietf:params:oauth:grant-type:device_code'})
         if 'refresh_token' in t:
-            VAULT.parent.mkdir(exist_ok=True)
-            VAULT.write_bytes(_crypt(json.dumps({'refresh_token': t['refresh_token'], 'scope': t.get('scope', ''),
-                                                 'linked_at': time.strftime('%Y-%m-%d')}).encode()))
+            v = _vault(); v.update(client_id=cid, client_secret=sec)
+            v.setdefault('tokens', {})[kind] = {'refresh_token': t['refresh_token'], 'linked_at': time.strftime('%Y-%m-%d')}
+            save_vault(v)
             print('LINKED', t.get('scope', ''))
             return
         if t.get('error') not in ('authorization_pending', 'slow_down'):
@@ -61,20 +72,25 @@ def link(summary=None):
 _tok = {}
 
 
-def access_token():
-    if _tok.get('exp', 0) > time.time() + 60:
-        return _tok['t']
+def access_token(kind='drive'):
+    c = _tok.setdefault(kind, {})
+    if c.get('exp', 0) > time.time() + 60:
+        return c['t']
     cid, sec = _cid()
-    rt = json.loads(_crypt(VAULT.read_bytes(), decrypt=True))['refresh_token']
+    rt = _vault()['tokens'][kind]['refresh_token']
     t = _post(TOKEN_URL, {'client_id': cid, 'client_secret': sec, 'refresh_token': rt, 'grant_type': 'refresh_token'})
     if 'access_token' not in t:
         raise SystemExit(f'التوكن مارجعش (محتاج ربط تاني؟): {t}')
-    _tok.update(t=t['access_token'], exp=time.time() + t.get('expires_in', 3600))
-    return _tok['t']
+    c.update(t=t['access_token'], exp=time.time() + t.get('expires_in', 3600))
+    return c['t']
+
+
+def _kind(url):
+    return 'youtube' if 'youtube' in url else 'drive'
 
 
 def api(method, url, body=None, headers=None, raw=None):
-    h = {'Authorization': f'Bearer {access_token()}', **(headers or {})}
+    h = {'Authorization': f'Bearer {access_token(_kind(url))}', **(headers or {})}
     data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
     if body is not None and raw is None:
         h['Content-Type'] = 'application/json; charset=UTF-8'
@@ -93,7 +109,7 @@ def resumable(init_url, meta, path):
         while off < size:
             buf = f.read(chunk); end = off + len(buf) - 1
             req = urllib.request.Request(loc, data=buf, method='PUT', headers={
-                'Authorization': f'Bearer {access_token()}', 'Content-Length': str(len(buf)),
+                'Authorization': f'Bearer {access_token(_kind(init_url))}', 'Content-Length': str(len(buf)),
                 'Content-Range': f'bytes {off}-{end}/{size}'})
             try:
                 with urllib.request.urlopen(req, timeout=600) as r:
@@ -128,6 +144,13 @@ def drive_upload(path, parent):
         return r['files'][0]  # اترفع قبل كده (إعادة تشغيل) — مفيش تكرار
     return resumable('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,name',
                      {'name': path.name, 'parents': [parent]}, path)
+
+
+def drive_public_link(path, parent):
+    """يرفع الملف (لو مش مرفوع) ويفتحه للقراية بالرابط — لـ PDF التخريجات (هدية المتابع، بند 1.3)."""
+    f = drive_upload(path, parent)
+    api('POST', f"{DRIVE}/{f['id']}/permissions", {'role': 'reader', 'type': 'anyone'})
+    return f"https://drive.google.com/file/d/{f['id']}/view"
 
 
 # ===== يوتيوب =====
@@ -168,10 +191,17 @@ def whoami():
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'link':
-        link(os.environ.get('GITHUB_STEP_SUMMARY'))
+        link(sys.argv[2], os.environ.get('GITHUB_STEP_SUMMARY'))
     elif cmd == 'whoami':
         whoami()
     elif cmd == 'privacy':
         privacy_doc()
     else:
         print(__doc__)
+
+
+def linked_kinds():
+    try:
+        return set((_vault().get('tokens') or {}).keys())
+    except Exception:
+        return set()

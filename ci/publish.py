@@ -61,7 +61,11 @@ def save(st):
 
 
 def linked():
-    return {'youtube': (ROOT / 'vault' / 'google.enc').exists() and bool(os.environ.get('GOOGLE_CLIENT_SECRET'))}
+    if not ((ROOT / 'vault' / 'google.enc').exists() and os.environ.get('ATHAR_VAULT_KEY')):
+        return {'youtube': False, 'drive': False}
+    import gapi
+    k = gapi.linked_kinds()
+    return {'youtube': 'youtube' in k, 'drive': 'drive' in k}
 
 
 def main():
@@ -76,10 +80,10 @@ def main():
             print(' -', i['id'], i['assets'])
         return
     L = linked()
-    if L['youtube']:
+    if L['youtube'] or L['drive']:
         import gapi
         # ===== 1) الحزمة اليومية على درايف «الأثر» =====
-        if todays:
+        if todays and L['drive']:
             root = gapi.drive_folder('الأثر — الحزم اليومية'); day = gapi.drive_folder(today, root['id'])
             for i in todays:
                 files = fetch(i['tag'], i['assets'], i['dir'])
@@ -92,8 +96,8 @@ def main():
             st.setdefault('drive', {})[today] = day.get('webViewLink') or f"https://drive.google.com/drive/folders/{day['id']}"
             report.append(f"📦 حزمة {today}: {st['drive'][today]}")
         # ===== 2) يوتيوب: أول بوست فوراً، وبعدين الجدول =====
-        yt = st.setdefault('youtube', {})
-        queue = todays if yt else [i for i in items if i['id'].startswith('R-')][:1]
+        yt = st.setdefault('youtube', {}) if L['youtube'] else {'_off': 1}
+        queue = [] if '_off' in yt else (todays if yt else [i for i in items if i['id'].startswith('R-')][:1])
         for i in queue:
             if i['id'] in yt or not (i['id'].startswith('R-') or i['id'].startswith('L-')):
                 continue
@@ -102,7 +106,11 @@ def main():
             mp4 = i['dir'] / f"{i['id']}.mp4"
             cred = i['dir'] / f"{i['id']}.credits.txt"
             title = ep['title'] + (' #Shorts' if ep['format'] == 'reel' else f" | {ep.get('series','')} {ep.get('ep_label','')}")
-            v = gapi.youtube_upload(mp4, title, caption(ep, credits=cred.read_text(encoding='utf-8') if cred.exists() else None),
+            pdf, pdf_url = i['dir'] / f"{i['id']}-takhrij.pdf", None
+            if L['drive'] and pdf.exists():
+                pdir = gapi.drive_folder('PDF التخريجات', gapi.drive_folder('الأثر — الحزم اليومية')['id'])
+                pdf_url = gapi.drive_public_link(pdf, pdir['id'])
+            v = gapi.youtube_upload(mp4, title, caption(ep, pdf_url=pdf_url, credits=cred.read_text(encoding='utf-8') if cred.exists() else None),
                                     privacy='public', short=ep['format'] == 'reel')
             srt = i['dir'] / f"{i['id']}.srt"
             yt[i['id']] = {'url': f"https://youtu.be/{v['id']}", 'at': dt.datetime.now(KW).isoformat(timespec='minutes'),

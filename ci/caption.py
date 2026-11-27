@@ -8,6 +8,15 @@ TAGS = {'أشراط الساعة الصغرى': '#أشراط_الساعة', 'أ�
         'الملاحم الكبرى وفتح القسطنطينية': '#الملاحم', 'اليوم الآخر': '#اليوم_الآخر'}
 
 
+def is_gen(h):
+    import sys as _s; _s.path.insert(0, str(ROOT / 'production' / 'tools')); _s.path.insert(0, str(ROOT / 'identity' / 'brand'))
+    try:
+        import design
+        return bool(design.lead(h))
+    except Exception:
+        return h['narrator'].startswith(('أَبِي', 'أَبِى'))
+
+
 def bank():
     return {r['id']: r for r in json.load(open(ROOT / 'bank' / 'hadith.json', encoding='utf-8'))}
 
@@ -25,7 +34,8 @@ def caption(ep, pdf_url=None, credits=None, extra=None):
     if ep.get('format') == 'carousel' and ep.get('lesson'):
         lines += [ep['lesson'], '']
     for h in hs:
-        lines.append(f"📜 {h['book']} · رقم {h['number']} · الراوي: {h['narrator']} — الحكم: {h['grade']} ({h['graded_by']})")
+        who = f"عَنْ {h['narrator']}" if is_gen(h) else f"الراوي: {h['narrator']}"
+        lines.append(f"📜 {h['book']} · رقم {h['number']} · {who} — الحكم: {h['grade']} ({h['graded_by']})")
         lines.append(f"🔗 {h.get('dorar_url') or h['source_url']}")
         lines.append(f"✅ تاريخ التحقق: {h['verified_on']}")
     if pdf_url:

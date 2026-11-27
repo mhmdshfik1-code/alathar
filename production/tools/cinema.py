@@ -132,7 +132,7 @@ class Cine:
             sc = scenes[i] if i < len(scenes) else self.next_scene(); name, kw = self.scene_kw(sc)
             for ga, gb, x in groups: self.srt.append((self.t + ga, self.t + min(gb, b - a), x))
             self.clip(name, (b - a) + (0.35 if last else 0), ov_caption_multi(f, groups, s.get('hl', ())), piece, None,
-                      fin=.35 if i == 0 else .15, fout=.35 if last else .15, adelay=0, **kw)
+                      fin=.2 if i == 0 else .15, fout=.25 if last else .15, adelay=0, **kw)
 
     def tts_checked(self, text, tries=3):
         """Piper بيطلع نطق مختلف شوية كل مرة، فبنجرب لحد 3 مرات وناخد أول نسخة تعدّي الفحص."""
@@ -140,6 +140,13 @@ class Cine:
             wav, d = self.tts(text); rep = check_audio(wav, text); rep['attempts'] = k + 1
             if rep['pass']: break
         return wav, d, rep
+
+    def sub_split(self, text, dur, lead=0.0):
+        """ترجمة الحديث على أجزاء قصيرة (2–4 ثواني) بنسبة الحروف، بدل سطر واحد طول المقطع."""
+        sub = chunks(text, 11 if self.fmt == 'long' else 7); tot = sum(len(x) for x in sub) or 1; acc = lead
+        span = max(0.5, dur - lead - 0.3)
+        for x in sub:
+            e2 = acc + span * len(x) / tot; self.srt.append((self.t + acc, self.t + e2, x)); acc = e2
 
     def next_scene(self):
         s = CYCLE[self.k % len(CYCLE)]; self.k += 1; return s
@@ -150,7 +157,7 @@ class Cine:
     def seg(self, s):
         typ, f = s['type'], self.fmt
         if typ == 'bismillah':
-            self.clip('stars', 3.2 if f == 'long' else 2.0, ov_center(f, '<div id="tx" class="big hl" style="font-size:104px"><span class="w">بِسْمِ</span> <span class="w">اللَّهِ</span> <span class="w">الرَّحْمَٰنِ</span> <span class="w">الرَّحِيمِ</span></div>'), t0=.2, t1=1.4)
+            self.clip('stars', 3.2 if f == 'long' else 1.3, ov_center(f, '<div id="tx" class="big hl" style="font-size:104px"><span class="w">بِسْمِ</span> <span class="w">اللَّهِ</span> <span class="w">الرَّحْمَٰنِ</span> <span class="w">الرَّحِيمِ</span></div>'), t0=.2, t1=1.4)
         elif typ == 'title':
             inner = (f'<div class="tag fade" data-at=".2" style="font-size:32px;margin-bottom:34px">{e(self.ep.get("series",""))}'
                      f'{(" · " + e(self.ep["ep_label"])) if self.ep.get("ep_label") else ""}</div>'
@@ -174,10 +181,12 @@ class Cine:
                 if rep['decision'] == 'audio':
                     seg_d = d * len(p) / tot; piece = str(self.tmp / f'hs{len(self.clips)}.wav')
                     sh('ffmpeg', '-y', '-i', wav, '-ss', f'{t0:.3f}', '-t', f'{seg_d:.3f}', piece); t0 += seg_d
-                    self.clip('manuscript', seg_d + 1.4, ov_hadith(f, h, lab, p), piece, spoken((D.lead(h) if k == 0 else '') + p), t0=.3, t1=seg_d * .95, stagger=.4)
+                    self.sub_split(spoken((D.lead(h) if k == 0 else '') + p), seg_d + 1.4, 0.15)
+                    self.clip('manuscript', seg_d + 1.4, ov_hadith(f, h, lab, p), piece, None, t0=.3, t1=seg_d * .95, stagger=.4)
                 else:  # مكتوب في صمت (قرار محمد 2026-11-26): وقت قراية ~12 حرف/ثانية
                     rd = max(6.0, len(p) / 12 + 2)
-                    self.clip('manuscript', rd, ov_hadith(f, h, lab, p), None, spoken((D.lead(h) if k == 0 else '') + p), t0=.4, t1=rd * .55, stagger=.6)
+                    self.sub_split(spoken((D.lead(h) if k == 0 else '') + p), rd, 0.4)
+                    self.clip('manuscript', rd, ov_hadith(f, h, lab, p), None, None, t0=.4, t1=rd * .55, stagger=.6)
         elif typ == 'history':
             r = self.hist[s['id']]; self.used_r.append(r)
             wav, d = self.tts('رِوَايَةٌ تَارِيخِيَّةٌ. ' + r['text'])

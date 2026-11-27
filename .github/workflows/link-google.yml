@@ -1,8 +1,14 @@
 # ربط يوتيوب + درايف «الأثر» (حساب qanatalathar) — مرة واحدة.
-# محتاج في Secrets: GOOGLE_CLIENT_ID و GOOGLE_CLIENT_SECRET. الكود بيظهر في Summary، ومحمد يكتبه في https://www.google.com/device
+# محتاج في Secrets: ATHAR_VAULT_KEY بس (بيانات العميل جوه vault/google.enc). الكود بيظهر في Summary، ومحمد يكتبه في https://www.google.com/device
 name: ربط جوجل (مرة واحدة)
 on:
   workflow_dispatch:
+    inputs:
+      kind:
+        description: youtube أو drive
+        type: choice
+        options: [youtube, drive]
+        default: youtube
 permissions:
   contents: write
 jobs:
@@ -10,12 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 32
     env:
-      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
-      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      ATHAR_VAULT_KEY: ${{ secrets.ATHAR_VAULT_KEY }}
     steps:
       - uses: actions/checkout@v5
       - name: الربط (مستني موافقة محمد)
-        run: python3 ci/gapi.py link
+        run: python3 ci/gapi.py link ${{ inputs.kind }}
       - name: تأكيد
         run: python3 ci/gapi.py whoami | tee -a "$GITHUB_STEP_SUMMARY"
       - name: صفحة سياسة الخصوصية (Google Doc)

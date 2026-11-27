@@ -27,8 +27,7 @@ jobs:
     timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
-      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
-      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      ATHAR_VAULT_KEY: ${{ secrets.ATHAR_VAULT_KEY }}
     steps:
       - uses: actions/checkout@v5
       - name: ربط المسار

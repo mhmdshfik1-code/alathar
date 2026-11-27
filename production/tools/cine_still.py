@@ -58,9 +58,11 @@ def carousel(c, out_dir):
     fs = 46 if len(ex) < 160 else 40 if len(ex) < 300 else 34
     slides.append(f'<div class="c" style="padding:0 70px"><div class="panel" style="padding:44px 48px"><div class="tag" style="font-size:30px;margin-bottom:26px">الشرح</div><div class="hadith" style="font-size:{fs}px">{e(ex)}</div><div class="sand" style="font-size:28px;margin-top:22px">{e(s.get("book",""))} · {e(s.get("author",""))} · ج{e(str(s.get("juz","")))} ص{e(str(s.get("page","")))}</div></div></div>')
     slides.append(f'<div class="c" style="padding:0 90px"><div class="big" style="font-size:68px;line-height:1.5">{e(c["lesson"])}</div></div>')
-    slides.append(f'<div class="c" style="padding:0 90px">{D.mark(w=200)}<div class="big hl" style="font-size:110px;margin-top:20px">احفظه</div><div class="big" style="font-size:46px;line-height:1.7">وانشره لمن تحب</div><div class="sand" style="font-size:28px;margin-top:20px">تاريخ التحقق: {e(h.get("verified_on",""))} · المصدر في الوصف</div><div class="gold" style="font-family:Amiri;font-size:44px;margin-top:36px">وَاللَّهُ أَعْلَمُ</div></div>')
+    slides.append(f'<div class="c" style="padding:0 90px">{D.mark(w=200)}<div class="big hl" style="font-size:110px;margin-top:20px">احْفَظْهُ</div><div class="big" style="font-size:46px;line-height:1.7">وَانْشُرْهُ لِمَنْ تُحِبُّ</div><div class="sand" style="font-size:28px;margin-top:20px">تاريخ التحقق: {e(h.get("verified_on",""))} · المصدر في الوصف</div><div class="gold" style="font-family:Amiri;font-size:44px;margin-top:36px">وَاللَّهُ أَعْلَمُ</div></div>')
+    if len(slides) < 7 and c.get('word'):  # معنى كلمة غريبة في الحديث (من الشرح المعتمد)
+        slides.insert(3, f'<div class="c" style="padding:0 90px"><div class="tag" style="font-size:30px;margin-bottom:30px">مَعْنَى الْكَلِمَةِ</div><div class="big hl" style="font-size:120px">{e(c["word"])}</div><div class="big" style="font-size:58px;margin-top:26px">{e(c.get("meaning",""))}</div><div class="sand" style="font-size:26px;margin-top:26px">{e(s.get("book",""))}</div></div>')
     while len(slides) < 7:
-        slides.insert(-2, '<div class="c" style="padding:0 90px"><div class="big hl" style="font-size:88px">الصحيح فقط</div><div class="sand" style="font-size:38px;margin-top:20px">بالنص والتخريج والحكم واسم المحدّث</div></div>')
+        slides.insert(-2, '<div class="c" style="padding:0 90px"><div class="big hl" style="font-size:88px">الصَّحِيحُ فَقَطْ</div><div class="sand" style="font-size:38px;margin-top:20px">بالنص والتخريج والحكم واسم المحدّث</div></div>')
     out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True); credits = []
     for i, sl in enumerate(slides[:7]):
         name, kw, cr = resolve(sc[i] if i < len(sc) else 'geometric'); credits += cr
