@@ -8,13 +8,10 @@ on:
   schedule:
     - cron: '17 3 * * 4'
   push:
+    # بيشتغل بس لما الكاتب الأسبوعي يحط دفعة في batch/next (من أي فرع، والأرشفة بتدمجها في الأساسي).
+    # تغييرات الأدوات/الاحتياطي/البنك بتتفحص بالتشغيل اليدوي أو الخميس — مش مع كل push.
     paths:
-      - 'batch/**'
-      - 'reserve/**'
-      - 'bank/hadith.json'
-      - 'rules/**'
-      - 'ci/**'
-      - '.github/workflows/weekly-batch.yml'
+      - 'batch/next/**'
   workflow_dispatch:
     inputs:
       batch:

@@ -9,6 +9,8 @@ STOP = set(norm(w) for w in 'لا تقوم الساعة حتى قال رسول �
 REFER = re.compile(r'تقدم شرحه|سيأتي شرحه|تَقَدَّمَ شَرْحُهُ|سَيَأْتِي شَرْحُهُ|تقدم الكلام عليه|تَقَدَّمَ الْكَلَامُ عَلَيْهِ')
 DOUBLE = re.compile(r"[\u064B-\u0650\u0652]{2,}")   # حركتين على نفس الحرف (الشدة مش محسوبة)
 FITNA_SAHABA = re.compile(r'(?<!\S)(?:و|ف|ب|ل)?(?:' + '|'.join(norm(w) for w in ['عثمان', 'علي بن أبي طالب', 'معاوية', 'عمار', 'الجمل', 'صفين', 'الحسن بن علي', 'طلحة', 'الزبير', 'الخوارج', 'الحرورية', 'يزيد', 'الجن', 'السحر', 'إبليس', 'الساحر']) + r')(?!\S)')
+# 2026-11-27 (قرار: فضائل عثمان وعلي بس): في سلسلة الخلفاء الراشدين الاسمين مسموحين، والباقي برّه زي ما هو
+FITNA_RASHIDUN = re.compile(r'(?<!\S)(?:و|ف|ب|ل)?(?:' + '|'.join(norm(w) for w in ['معاوية', 'عمار', 'الجمل', 'صفين', 'الحسن بن علي', 'طلحة', 'الزبير', 'الخوارج', 'الحرورية', 'يزيد', 'الجن', 'السحر', 'إبليس', 'الساحر', 'فتنة', 'الفتنة', 'قتل', 'يقتل', 'مقتول', 'الدار', 'حصر', 'بلوى', 'البلوى']) + r')(?!\S)')
 CUE = re.compile('|'.join(norm(w) for w in ['رسول الله', 'النبي', 'صلى الله عليه وسلم']))
 SAY = re.compile('|'.join(norm(w) for w in ['قال', 'فقال', 'يقول', 'وقال', 'قالوا', 'سمعت', 'يخطب', 'يحدث', 'يدعو', 'دعا']))
 def marfu_ok(text):
@@ -25,7 +27,8 @@ def main(inp, outp, exclp):
         k = (r['book'], r['number'], norm(r['text']))
         if k in seen: continue
         seen.add(k)
-        if r.get('topic_source') == 'bab' and FITNA_SAHABA.search(norm(r['text'])):
+        fit = FITNA_RASHIDUN if r.get('series') == 'الخلفاء الراشدين' else FITNA_SAHABA
+        if r.get('topic_source') == 'bab' and fit.search(norm(r['text'])):
             excl.append({'reason': 'فيه أسماء من الفتنة بين الصحابة (متأجلة بقرار بند 4)', 'book': r['book'], 'number': r['number'], 'url': r['source_url']}); continue
         v = r.get('verified_by_2') or {}
         if v.get('result') != 'مطابق': excl.append({'reason': 'المراجعة التانية: ' + '; '.join(v.get('problems') or []), 'book': r['book'], 'number': r['number'], 'url': r['source_url']}); continue
