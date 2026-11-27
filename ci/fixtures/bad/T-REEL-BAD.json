@@ -1,0 +1,34 @@
+{
+ "id": "T-REEL-BAD",
+ "format": "reel",
+ "title": "علامة من علامات الساعة",
+ "series": "أشراط الساعة الصغرى",
+ "segments": [
+  {
+   "type": "bismillah"
+  },
+  {
+   "type": "title"
+  },
+  {
+   "type": "narration",
+   "text": "وَسَتَقُومُ السَّاعَةُ سَنَةَ 2030 كَمَا فِي السعودية. قال النبي ﷺ «لَا تَقُومُ السَّاعَةُ حَتَّى يَكْثُرَ الْهَرْجُ وَالْقَتْلُ فِي النَّاسِ»",
+   "scenes": [
+    "night_desert",
+    "hourglass"
+   ]
+  },
+  {
+   "type": "hadith",
+   "id": "H0001"
+  },
+  {
+   "type": "closing"
+  },
+  {
+   "type": "hadith",
+   "id": "H9999"
+  }
+ ],
+ "music": "calm.mp3"
+}

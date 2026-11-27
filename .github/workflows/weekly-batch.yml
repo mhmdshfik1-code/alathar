@@ -1,0 +1,122 @@
+# الدفعة الأسبوعية لـ«الأثر» (ARCHITECTURE بند 9.1). كل خميس 06:17 بتوقيت الكويت (03:17 UTC).
+# 1) المراجعات التلاتة (الأحاديث، العقيدة، القانون) على batch/next، والحلقة اللي تقع تتبدل باحتياطي من reserve/.
+# 2) الرندر للي عدّى بس، والنتيجة Release باسم الأسبوع (فيديوهات + SRT + PDF + كاروسيل).
+# ممنوع أي سر في الملف ده. توكنات المنصات بتتحط في GitHub Secrets ومحمد هو اللي بيحطها.
+name: الدفعة الأسبوعية
+
+on:
+  schedule:
+    - cron: '17 3 * * 4'
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: فولدر الدفعة
+        default: batch/next
+      render:
+        description: الرندر (none = المراجعات بس)
+        type: choice
+        options: [all, reels, none]
+        default: all
+      limit:
+        description: أقصى عدد حلقات تترندر (0 = الكل)
+        default: '0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-batch
+  cancel-in-progress: false
+
+env:
+  BATCH: ${{ inputs.batch || 'batch/next' }}
+
+jobs:
+  reviews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      pass: ${{ steps.rv.outputs.pass }}
+      count: ${{ steps.rv.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: ربط المسار (/mnt/project-files = الريبو)
+        run: sudo mkdir -p /mnt && sudo ln -sfn "$GITHUB_WORKSPACE" /mnt/project-files
+      - name: فحص أدوات المراجعة نفسها
+        run: bash ci/selftest.sh
+      - name: المراجعات التلاتة
+        id: rv
+        run: |
+          n=$(ls "$BATCH"/*.json 2>/dev/null | grep -v -e review.json -e plan.json | wc -l || true)
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+          if [ "$n" = "0" ]; then
+            echo "pass=false" >> "$GITHUB_OUTPUT"
+            echo "### مفيش دفعة في $BATCH لسه — البنك والأدوات اتفحصوا وسليمين" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          set +e
+          python3 ci/reviews.py "$BATCH" --reserve reserve | tee review.txt
+          code=${PIPESTATUS[0]}
+          set -e
+          { echo '### المراجعات التلاتة'; echo '```'; cat review.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" = "0" ]; then echo "pass=true" >> "$GITHUB_OUTPUT"; else echo "pass=false" >> "$GITHUB_OUTPUT"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.rv.outputs.count != '0'
+        with:
+          name: review
+          path: ${{ env.BATCH }}/review.json
+          retention-days: 7
+
+  render:
+    needs: reviews
+    if: needs.reviews.outputs.pass == 'true' && (inputs.render || 'all') != 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: ربط المسار
+        run: sudo mkdir -p /mnt && sudo ln -sfn "$GITHUB_WORKSPACE" /mnt/project-files
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: كاش الموديلات (Whisper + DiaCTC + كريم)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            production/models
+            ~/.cache/ms-playwright
+          key: athar-models-v1-${{ hashFiles('production/setup.sh') }}
+      - name: تجهيز الأدوات
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+          python -m venv ~/athar-venv && . ~/athar-venv/bin/activate
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q piper-tts faster-whisper transformers safetensors edge-tts numpy
+          mkdir -p production/models
+          M=production/models
+          [ -f $M/kareem.onnx ] || curl -sfL -o $M/kareem.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx
+          [ -f $M/kareem.onnx.json ] || curl -sfL -o $M/kareem.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx.json
+          python -c "from faster_whisper import WhisperModel; WhisperModel('large-v3',device='cpu',compute_type='int8')"
+          python -c "from transformers import Wav2Vec2ForCTC; Wav2Vec2ForCTC.from_pretrained('rufaelfekadu/diactc-wav2vec2-clartts')"
+          npm i -g playwright@1 >/dev/null && npx -y playwright install --with-deps chromium >/dev/null
+          echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
+      - name: المراجعات تاني (نفس الكود، علشان review.json)
+        run: python3 ci/reviews.py "$BATCH" --reserve reserve
+      - name: الرندر
+        run: |
+          . ~/athar-venv/bin/activate
+          only=long,reel,carousel; [ "${{ inputs.render }}" = "reels" ] && only=reel,carousel
+          python ci/render_batch.py "$BATCH" out/ --only "$only" --limit "${{ inputs.limit || '0' }}"
+          cp "$BATCH/review.json" out/
+      - name: Release الأسبوع
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="batch-$(date -u +%G-W%V)-${{ github.run_number }}"
+          { echo "دفعة «الأثر» — عدّت المراجعات التلاتة."; echo; echo '```'; cat out/timing.json; echo '```'; } > notes.md
+          gh release create "$tag" out/* --title "$tag" --notes-file notes.md --prerelease
+          echo "### اتعمل Release: $tag" >> "$GITHUB_STEP_SUMMARY"

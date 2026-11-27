@@ -1,0 +1,23 @@
+{
+  "id": "S1E01",
+  "format": "long",
+  "title": "عنوان الحلقة",
+  "series": "أشراط الساعة الصغرى",
+  "ep_label": "الحلقة ١ من ١٠",
+  "thumbnail": {"title": "عنوان في سطر", "accent": "كلمة ذهبية"},
+  "segments": [
+    {"type": "bismillah"},
+    {"type": "title"},
+    {"type": "narration", "text": "سرد مشكول بالفصحى المبسطة، من غير أي حديث أو آية بالنص.", "bg": "/mnt/project-files/media/licensed/مثال-خريطة.jpg"},
+    {"type": "hadith", "id": "H0001"},
+    {"type": "history", "id": "R0001"},
+    {"type": "ayah", "surah_name": "اسم السورة", "ayah": 1, "text": "نص الآية بالرسم العثماني من مصحف رسمي", "reciter": "اسم القارئ", "license": "مجمع الملك فهد — ترخيص استخدام عام", "audio": "/mnt/project-files/media/recitations/ملف.mp3"},
+    {"type": "closing"}
+  ],
+  "_rules": [
+    "hadith/history: بالـ id بس. النص بييجي من البنك، ومفيش حقل نص للحديث هنا.",
+    "ayah: لازم ملف تلاوة حقيقي مسجّل في rules/licenses/recitations.csv. من غير ملف = الحلقة تتوقف.",
+    "bg: صور أماكن/خرايط/رموز مرخّصة ومسجّلة في rules/licenses/images.csv. مفيش بشر. الحرمين والأقصى صور حقيقية مرخّصة بس.",
+    "format: long (16:9، 8–15 دقيقة) أو reel (9:16، 45–75 ثانية). المدة بتتفحص وبيطلع تحذير."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+ "engine": "piper",
+ "_note": "اختيار محمد بيتسجل هنا. piper = كريم (مفتوح المصدر)، edge = حامد (ترخيص تجاري مش مضمون).",
+ "piper": {
+  "model": "/mnt/project-files/production/models/kareem.onnx",
+  "length_scale": 0.92,
+  "sentence_silence": 0.3
+ },
+ "edge": {
+  "voice": "ar-SA-HamedNeural",
+  "rate": "-12%",
+  "pitch": "-6Hz"
+ },
+ "_speed": "2026-11-26: محمد قال الصوت بطيء، فاتسرّع من 1.1 لـ 0.92 (أسرع ~20٪)",
+ "second_listener": false,
+ "_second": "مستني قرار محمد (2026-11-27): مستمع تاني DiaCTC للفروق الصغيرة"
+}
