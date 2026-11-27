@@ -114,6 +114,9 @@ def main():
         refs = '؛ '.join(f'ج{x[0]} ص{x[1]}' + (f'–{x[2]}' if len(x) > 2 else '') for x in it['tabari_refs'])
         v, pg = it['tabari_refs'][0][0], it['tabari_refs'][0][1]
         isnad, matn = split_isnad(it['text'])
+        g0 = norm(' '.join(it['grades']))
+        gclass = 'صحيح' if re.search(norm('اسناده صحيح') + '|^' + norm('صحيح'), g0) else ('حسن' if 'حسن' in g0 else 'صحيح')
+        if 'حسن' in g0 and norm('اسناده حسن') in g0: gclass = 'حسن'
         items.append({
             'id': f'R{i:04d}', 'label': 'رواية تاريخية — مش حديث',
             'event': it['event'] or it['part'], 'part': it['part'],
@@ -121,7 +124,9 @@ def main():
             'book': 'تاريخ الطبري', 'book_full': 'تاريخ الرسل والملوك (تاريخ الطبري) — ط دار المعارف 1387هـ',
             'juz': v, 'page': pg, 'tabari_ref': refs,
             'source_url': it['_tabari_urls'][0] if it['_tabari_urls'] else '', 'tabari_urls': it['_tabari_urls'],
-            'grade': ' | '.join(it['grades']),
+            'grade': ' | '.join(it['grades']), 'grade_class': gclass,
+            'hold': gclass != 'صحيح',
+            'hold_reason': 'إسناده حسن: مستني قرار محمد في «الحسن في التاريخ»، ممنوع في أي دفعة نشر لحد ما يرد' if gclass != 'صحيح' else '',
             'graded_by': 'محمد بن طاهر البرزنجي — صحيح وضعيف تاريخ الطبري، قسم «صحيح تاريخ الطبري»',
             'graded_num': it['num'], 'graded_juz': juz, 'graded_page': pnum,
             'graded_url': f'https://shamela.ws/book/{BARZANJI}/{pid}',

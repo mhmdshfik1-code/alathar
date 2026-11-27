@@ -97,7 +97,10 @@ EXTRA3 = [('muslim', 711, 182, 220, 'S5', 'اليوم الآخر'),
           ('bukhari', 1681, 3641, 3648, 'S6', 'الفتن وأشراط الساعة (علامات النبوة)')]
 EXTRA4 = [('bukhari', 1681, 3653, 3694, 'S7', 'الخلفاء الراشدين'),   # فضائل أبي بكر وعمر (2026-11-27)
           ('muslim', 711, 2381, 2399, 'S7', 'الخلفاء الراشدين')]
+EXTRA5 = [('bukhari', 1681, 3695, 3707, 'S7', 'الخلفاء الراشدين'),   # فضائل عثمان وعلي (2026-11-27)
+          ('muslim', 711, 2401, 2404, 'S7', 'الخلفاء الراشدين')]
 if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[2] == 'extra5': RANGES[:] = EXTRA5
     if len(sys.argv) > 2 and sys.argv[2] == 'extra4': RANGES[:] = EXTRA4
     if len(sys.argv) > 2 and sys.argv[2] == 'extra3': RANGES[:] = EXTRA3
     if len(sys.argv) > 2 and sys.argv[2] == 'extra2': RANGES[:] = EXTRA2

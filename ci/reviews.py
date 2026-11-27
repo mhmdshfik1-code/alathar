@@ -134,6 +134,8 @@ def review(ep, bank, by_id, hist, rules):
         elif s.get('type') == 'history':
             if s.get('id') not in hist:
                 r['hadith'].append(f"{s.get('id')}: رواية مش موجودة في بنك الروايات التاريخية")
+            elif hist[s['id']].get('hold'):
+                r['hadith'].append(f"{s['id']}: الرواية موقوفة ({hist[s['id']].get('hold_reason') or 'hold'})")
     narr = '\n'.join((s.get('text') or '') for s in segs if s.get('type') == 'narration')
     narr_all = '\n'.join([narr, ep.get('title', ''), ep.get('caption', '')])
     r['hadith'] += [f'السرد: {e}' for e in match_check(bank, narr_all)]
