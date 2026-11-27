@@ -7,6 +7,14 @@ name: الدفعة الأسبوعية
 on:
   schedule:
     - cron: '17 3 * * 4'
+  push:
+    paths:
+      - 'batch/**'
+      - 'reserve/**'
+      - 'bank/hadith.json'
+      - 'rules/**'
+      - 'ci/**'
+      - '.github/workflows/weekly-batch.yml'
   workflow_dispatch:
     inputs:
       batch:
