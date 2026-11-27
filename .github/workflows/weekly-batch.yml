@@ -147,3 +147,28 @@ jobs:
         run: |
           gh release upload "${{ needs.reviews.outputs.tag }}" out/* --clobber
           { echo "### ${{ matrix.part }} اترفع على ${{ needs.reviews.outputs.tag }}"; echo '```'; cat out/timing-*.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  # الدفعة اللي اترندرت تتنقل لـ batch/archive/<tag>/ وتتدمج في الفرع الأساسي،
+  # علشان كاتب الأسبوع الجاي يلاقي ledger.json محدّث و batch/next فاضي.
+  archive:
+    needs: [reviews, render]
+    if: needs.reviews.outputs.pass == 'true' && github.event_name == 'push' && github.ref_name != github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: أرشفة الدفعة ودمجها في الفرع الأساسي
+        env:
+          TAG: ${{ needs.reviews.outputs.tag }}
+          DEF: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "athar-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p "batch/archive/$TAG"
+          find batch/next -maxdepth 1 -name '*.json' ! -name review.json -exec git mv {} "batch/archive/$TAG/" \;
+          git commit -qm "أرشفة $TAG بعد المراجعة والرندر" || true
+          git fetch -q origin "$DEF"
+          git merge -q --no-edit "origin/$DEF"
+          git push origin "HEAD:$DEF"
+          echo "### الدفعة اتأرشفت في batch/archive/$TAG واتدمجت في $DEF" >> "$GITHUB_STEP_SUMMARY"
