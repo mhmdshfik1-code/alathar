@@ -1,0 +1,36 @@
+# ستوري كل 3 ساعات على إنستجرام وفيسبوك (ستوري شغال طول الـ 24 ساعة) — من محتوى عدّى المراجعات بس.
+name: الستوريز
+on:
+  schedule:
+    - cron: '20 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: رقم الخانة (0-7) — فاضي = حسب الساعة
+        default: ''
+      dry:
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  story:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ATHAR_VAULT_KEY: ${{ secrets.ATHAR_VAULT_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: الستوري
+        run: python3 ci/stories.py ${{ inputs.slot && format('--slot {0}', inputs.slot) || '' }} ${{ inputs.dry && '--dry' || '' }} | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: حفظ الحالة
+        if: always() && !inputs.dry
+        run: |
+          git config user.name "athar-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vault/published.json; git diff --cached --quiet && exit 0
+          git commit -qm "ستوري $(TZ=Asia/Kuwait date '+%F %H:%M')" && git pull -q --rebase && git push -q
