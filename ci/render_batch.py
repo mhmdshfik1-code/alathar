@@ -33,9 +33,11 @@ def main():
         if a.limit and i >= a.limit:
             break
         ep = json.loads(p.read_text(encoding='utf-8')); fmt = ep.get('format')
-        if fmt not in want:
+        if fmt not in want and not (fmt == 'question' and 'carousel' in want):
             continue
-        if fmt == 'carousel':
+        if fmt == 'question':
+            timing[ep['id']] = run(TOOLS / 'cine_still.py', 'question', p.resolve(), out.resolve())
+        elif fmt == 'carousel':
             timing[ep['id']] = run(TOOLS / 'cine_still.py', 'carousel', p.resolve(), out.resolve())
         else:
             timing[ep['id']] = run(TOOLS / 'cinema.py', p.resolve(), out.resolve())

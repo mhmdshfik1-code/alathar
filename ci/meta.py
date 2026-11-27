@@ -126,7 +126,7 @@ def _multipart(fields, fname, path):
     for k, val in fields.items():
         out.append(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{val}\r\n'.encode())
     p = pathlib.Path(path)
-    out.append(f'--{b}\r\nContent-Disposition: form-data; name="{fname}"; filename="{p.name}"\r\nContent-Type: image/png\r\n\r\n'.encode())
+    out.append(f'--{b}\r\nContent-Disposition: form-data; name="{fname}"; filename="{p.name}"\r\nContent-Type: {"image/jpeg" if p.suffix == ".jpg" else "image/png"}\r\n\r\n'.encode())
     out += [p.read_bytes(), f'\r\n--{b}--\r\n'.encode()]
     return b''.join(out), f'multipart/form-data; boundary={b}'
 
@@ -166,6 +166,32 @@ def check():
     v = vault(); call('GET', 'oauth/access_token', {'client_id': v['app_id'], 'client_secret': v['app_secret'], 'grant_type': 'client_credentials'})
     print('بيانات تطبيق Meta سليمة:', v['app_id'])
 
+
+
+# ===== ستوريز (24 ساعة) =====
+def ig_story(path):
+    v = vault(); tok, ig = v['page_token'], v['ig_id']
+    if str(path).endswith('.mp4'):
+        c = call('POST', f'{ig}/media', data={'media_type': 'STORIES', 'upload_type': 'resumable', 'access_token': tok})
+        _rupload(c['uri'], path, v.get('user_token') or tok)
+    else:
+        _, src = _page_photo(path)
+        c = call('POST', f'{ig}/media', data={'media_type': 'STORIES', 'image_url': src, 'access_token': tok})
+    _ig_publish(c['id'], tok, ig)
+    return c['id']
+
+
+def fb_story(path):
+    v = vault(); tok, pg = v['page_token'], v['page_id']
+    if str(path).endswith('.mp4'):
+        s = call('POST', f'{pg}/video_stories', data={'upload_phase': 'start', 'access_token': tok})
+        _rupload(s['upload_url'], path, tok)
+        r = call('POST', f'{pg}/video_stories', data={'upload_phase': 'finish', 'video_id': s['video_id'], 'access_token': tok})
+    else:
+        data, ctype = _multipart({'published': 'false', 'access_token': tok}, 'source', path)
+        pid = call('POST', f'{pg}/photos', data=data, headers={'Content-Type': ctype})['id']
+        r = call('POST', f'{pg}/photo_stories', data={'photo_id': pid, 'access_token': tok})
+    return r.get('post_id') or r.get('id') or str(r)
 
 if __name__ == '__main__':
     {'link': link, 'whoami': whoami, 'check': check}[sys.argv[1]]()

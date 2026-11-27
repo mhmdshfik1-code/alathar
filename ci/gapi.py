@@ -165,19 +165,19 @@ def youtube_upload(path, title, description, privacy='private', publish_at=None,
                      meta, path)
 
 
-def privacy_doc():
-    """سياسة الخصوصية كـ Google Doc على درايف «الأثر» ومفتوحة للقراية (مطلوبة لنشر التطبيق في Google)."""
+def privacy_doc(key='privacy', title='Athar Publisher — Privacy Policy', src='privacy.html'):
+    """صفحة عامة كـ Google Doc على درايف «الأثر» (سياسة الخصوصية / شروط الاستخدام — مطلوبة لتطبيقات المنصات)."""
     links = ROOT / 'vault' / 'links.json'; cur = json.loads(links.read_text()) if links.exists() else {}
-    if cur.get('privacy'):
-        print('PRIVACY', cur['privacy']); return cur['privacy']
+    if cur.get(key):
+        print(key.upper(), cur[key]); return cur[key]
     root = drive_folder('الأثر — الحزم اليومية')
     doc = resumable('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,webViewLink',
-                    {'name': 'Athar Publisher — Privacy Policy', 'mimeType': 'application/vnd.google-apps.document', 'parents': [root['id']]},
-                    ROOT / 'ci' / 'privacy.html')
+                    {'name': title, 'mimeType': 'application/vnd.google-apps.document', 'parents': [root['id']]},
+                    ROOT / 'ci' / src)
     api('POST', f"{DRIVE}/{doc['id']}/permissions", {'role': 'reader', 'type': 'anyone'})
     url = f"https://docs.google.com/document/d/{doc['id']}/view"
-    cur['privacy'] = url; links.write_text(json.dumps(cur, indent=1))
-    print('PRIVACY', url); return url
+    cur[key] = url; links.write_text(json.dumps(cur, indent=1))
+    print(key.upper(), url); return url
 
 
 def whoami():
@@ -196,6 +196,8 @@ if __name__ == '__main__':
         whoami()
     elif cmd == 'privacy':
         privacy_doc()
+    elif cmd == 'terms':
+        privacy_doc('terms', 'Athar Publisher — Terms of Service', 'terms.html')
     else:
         print(__doc__)
 

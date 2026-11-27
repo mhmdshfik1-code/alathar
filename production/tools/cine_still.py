@@ -74,6 +74,24 @@ def carousel(c, out_dir):
            + (('صور: ' + ' · '.join(r[0] for r in credits) + '\n') if credits else '') + ((c['cta'] + '\n') if c.get('cta') else '') + f'\n{D.AI_LABEL}\nوالله أعلم\n\n#الأثر #حديث_صحيح ' + c.get('tag', '#أشراط_الساعة'))
     (out / f'{c["id"]}-caption.txt').write_text(cap); print(out)
 
+def question(c, out_dir):
+    """ستوري «سؤال اليوم»: صورتين 1080×1920 (السؤال، وبعده الإجابة). الإجابة من نص الحديث نفسه، والتخريج تحت."""
+    bank = {r['id']: r for r in json.load(open(c.get('bank', BANK)))}
+    h = bank[c['hadith_id']]
+    if (h.get('verified_by_2') or {}).get('result') != 'مطابق': raise SystemExit('المراجعة التانية مش «مطابق» — السؤال يتوقف')
+    out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
+    q = (f'<div class="c" style="padding:0 90px"><div class="tag" style="font-size:36px;margin-bottom:50px">سُؤَالُ الْيَوْمِ</div>'
+         f'<div class="big" style="font-size:88px;line-height:1.5">{e(c["question"])}</div>'
+         f'<div class="sand" style="font-size:36px;margin-top:70px">فَكِّرْ… وَالْإِجَابَةُ فِي الْقِصَّةِ التَّالِيَةِ</div></div>')
+    a = (f'<div class="c" style="padding:0 90px"><div class="tag" style="font-size:36px;margin-bottom:50px">الْإِجَابَةُ</div>'
+         f'<div class="big hl" style="font-size:80px;line-height:1.5">{e(c["answer"])}</div>'
+         f'<div class="rule" style="width:60%;margin:50px 0 30px"></div>'
+         f'<div style="font-size:32px;line-height:1.8;color:#efe6d2">{e(D.takhrij_line(h))}<br>{e(D.grade_line(h))}</div></div>')
+    for k, ov in (('q', q), ('a', a)):
+        name, kw, _ = resolve('night_desert' if k == 'q' else 'dawn_dunes')
+        still(name, kw, 1080, 1920, SHOW + ov + AI + BR(56), out / f'{c["id"]}-{k}.png', seed=31)
+    print(out)
+
 if __name__ == '__main__':
     a = sys.argv[1:]
-    {'thumb': lambda: thumb(json.load(open(a[1])), a[2]), 'carousel': lambda: carousel(json.load(open(a[1])), a[2])}[a[0]]()
+    {'thumb': lambda: thumb(json.load(open(a[1])), a[2]), 'carousel': lambda: carousel(json.load(open(a[1])), a[2]), 'question': lambda: question(json.load(open(a[1])), a[2])}[a[0]]()
