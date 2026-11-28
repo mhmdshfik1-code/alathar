@@ -1,6 +1,7 @@
 {
  "drive": {
-  "2026-11-27": "https://drive.google.com/drive/folders/1kqSYZVgy3CLYgDPgxTpLkgOx8aUsBlOF"
+  "2026-11-27": "https://drive.google.com/drive/folders/1kqSYZVgy3CLYgDPgxTpLkgOx8aUsBlOF",
+  "2026-11-28": "https://drive.google.com/drive/folders/1r-P2rUTSPvAKIE17AtInFTXRAiQ4_h3q"
  },
  "youtube": {
   "R-LAUNCH-1": {
@@ -21,6 +22,13 @@
    "at": "2026-11-28T03:41+03:00",
    "up": "2026-11-28T03:41+03:00",
    "privacy": "public",
+   "first": false
+  },
+  "L-S1-E01": {
+   "url": "https://youtu.be/MZQIWiyWVXY",
+   "at": "2026-11-28T18:20+03:00",
+   "up": "2026-11-28T07:00+03:00",
+   "privacy": "private",
    "first": false
   }
  },
