@@ -101,7 +101,22 @@ def _ig_publish(cid, tok, ig):
     return call('GET', mid, {'fields': 'permalink', 'access_token': tok}).get('permalink') or mid
 
 
+def _retry(fn, tries=3, wait=60):
+    """رفع الفيديو على إنستجرام (rupload) بيقع أحياناً بـ ProcessingFailedError وبعدها بيشتغل عادي (اتشاف 2026-11-28): نعيد بكونتينر جديد."""
+    for k in range(tries):
+        try:
+            return fn()
+        except SystemExit as e:
+            if k == tries - 1:
+                raise
+            print(f'إنستجرام: محاولة {k + 1} وقعت ({str(e)[:120]}) — هنعيد بعد {wait} ثانية'); time.sleep(wait)
+
+
 def ig_reel(mp4, cap):
+    return _retry(lambda: _ig_reel(mp4, cap))
+
+
+def _ig_reel(mp4, cap):
     v = vault(); tok, ig = v['page_token'], v['ig_id']
     c = call('POST', f'{ig}/media', data={'media_type': 'REELS', 'upload_type': 'resumable', 'caption': cap,
                                            'share_to_feed': 'true', 'access_token': tok})
@@ -170,6 +185,10 @@ def check():
 
 # ===== ستوريز (24 ساعة) =====
 def ig_story(path):
+    return _retry(lambda: _ig_story(path)) if str(path).endswith('.mp4') else _ig_story(path)
+
+
+def _ig_story(path):
     v = vault(); tok, ig = v['page_token'], v['ig_id']
     if str(path).endswith('.mp4'):
         c = call('POST', f'{ig}/media', data={'media_type': 'STORIES', 'upload_type': 'resumable', 'access_token': tok})

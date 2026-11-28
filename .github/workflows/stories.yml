@@ -1,5 +1,5 @@
-# ستوري كل 3 ساعات على إنستجرام وفيسبوك (ستوري شغال طول الـ 24 ساعة) — من محتوى عدّى المراجعات بس.
-name: الستوريز
+# كل 3 ساعات: البوستات اللي ميعادها جه على فيسبوك وإنستجرام + ستوري (ستوري شغال طول الـ 24 ساعة) — من محتوى عدّى المراجعات بس.
+name: الستوريز + النشر في مواعيده
 on:
   schedule:
     - cron: '20 */3 * * *'
@@ -20,7 +20,7 @@ jobs:
   story:
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     env:
       GH_TOKEN: ${{ github.token }}
       ATHAR_VAULT_KEY: ${{ secrets.ATHAR_VAULT_KEY }}

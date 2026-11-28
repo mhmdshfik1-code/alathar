@@ -5,7 +5,7 @@
 - أول ما منصة تتربط ومالهاش ولا بوست: أول ريل جاهز ينزل فوراً (قرار محمد 2026-11-27)، وبعدها الجدول.
 - الحالة في vault/published.json (اللي اتنشر فين ولينكه) — الـ workflow بيعمله commit.
 """
-import argparse, datetime as dt, json, os, pathlib, subprocess, sys, tempfile
+import argparse, datetime as dt, json, os, pathlib, re, subprocess, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from caption import caption
 
@@ -13,6 +13,23 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 STATE = ROOT / 'vault' / 'published.json'
 KW = dt.timezone(dt.timedelta(hours=3))
 MIN_Q = 8
+# مواعيد النشر في اليوم (الكويت) — نفس مواعيد تشغيل الستوريز (كل 3 ساعات :20)، علشان النشر يتوزع على اليوم مش مرة واحدة
+REEL_TIMES = ['09:20', '12:20', '18:20', '21:20', '15:20', '06:20']  # الريل 1، 2، 3، 4 (والزيادة لو فيه)
+CAROUSEL_TIME = '15:20'
+LONG_TIME = '18:20'
+
+
+def due_at(i, day):
+    """ميعاد نشر المحتوى ده (datetime بتوقيت الكويت)."""
+    eid = i['id']
+    if eid.startswith('R-'):
+        m = re.search(r'-(\d+)$', eid); k = int(m.group(1)) - 1 if m else 0
+        t = REEL_TIMES[min(k, len(REEL_TIMES) - 1)]
+    elif eid.startswith('L-'):
+        t = LONG_TIME
+    else:
+        t = CAROUSEL_TIME
+    return dt.datetime.strptime(f'{day} {t}', '%Y-%m-%d %H:%M').replace(tzinfo=KW)
 REPO = os.environ.get('GITHUB_REPOSITORY', 'mhmdshfik1-code/alathar')
 
 
@@ -68,6 +85,109 @@ def linked():
     return {'youtube': 'youtube' in k, 'drive': 'drive' in k}
 
 
+# ===== الريلز بالدور (قرار محمد 2026-11-27: «كتّر ريلز على قد ما تقدر ومتحكمش نفسك بتواريخ») =====
+# كل تشغيل (كل 3 ساعات مع الستوريز) بينزل الريل الجاي في الدور على كل منصة، بشرط:
+#   - مسافة MIN_GAP على الأقل من آخر ريل على نفس المنصة
+#   - يوتيوب: كوتا 10,000 وحدة/يوم (توقيت المحيط الهادي)، والرفع بـ 1,600 ← 6 رفعات في اليوم بالكتير (ريلز + حلقات طويلة)
+#   - يفضل RESERVE ريلز جاهزة على الأقل مااتنشرتش (احتياطي لو حاجة وقعت)
+YT_DAILY_UPLOADS = 6
+REELS_PER_DAY = 5  # البنك: 150 حديث يصلح لريل ÷ 28 يوم من غير تكرار = 5.36 في اليوم (محسوبة 2026-11-27)
+MIN_GAP = dt.timedelta(minutes=120)
+RESERVE = 2
+PT = dt.timezone(dt.timedelta(hours=-8))  # يوم كوتا يوتيوب (PST؛ في الصيف PDT ساعة فرق، فبنحسبها على الأحوط)
+
+
+def _t(x):
+    return dt.datetime.fromisoformat(x)
+
+
+def yt_quota_left(st):
+    today_pt = dt.datetime.now(PT).date()
+    used = sum(1 for v in st.get('youtube', {}).values()
+               if isinstance(v, dict) and _t(v.get('up') or v['at']).astimezone(PT).date() == today_pt)
+    return YT_DAILY_UPLOADS - used
+
+
+def yt_upload(i, st, report, L, when=None):
+    import gapi
+    yt = st.setdefault('youtube', {})
+    fetch(i['tag'], i['assets'], i['dir'])
+    ep = json.loads((i['dir'] / f"{i['id']}.json").read_text(encoding='utf-8'))
+    mp4 = i['dir'] / f"{i['id']}.mp4"
+    cred = i['dir'] / f"{i['id']}.credits.txt"
+    title = ep['title'] + (' #Shorts' if ep['format'] == 'reel' else f" | {ep.get('series','')} {ep.get('ep_label','')}")
+    pdf, pdf_url = i['dir'] / f"{i['id']}-takhrij.pdf", None
+    if L.get('drive') and pdf.exists():
+        pdir = gapi.drive_folder('PDF التخريجات', gapi.drive_folder('الأثر — الحزم اليومية')['id'])
+        pdf_url = gapi.drive_public_link(pdf, pdir['id'])
+    v = gapi.youtube_upload(mp4, title, caption(ep, pdf_url=pdf_url, credits=cred.read_text(encoding='utf-8') if cred.exists() else None),
+                            privacy='public', short=ep['format'] == 'reel',
+                            publish_at=when.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ') if when else None)
+    now = dt.datetime.now(KW).isoformat(timespec='minutes')
+    yt[i['id']] = {'url': f"https://youtu.be/{v['id']}", 'at': (when.isoformat(timespec='minutes') if when else now), 'up': now,
+                   'privacy': (v.get('status') or {}).get('privacyStatus'), 'first': not yt}
+    report.append(f"▶️ يوتيوب {i['id']}: {yt[i['id']]['url']}" + (' (أول بوست)' if yt[i['id']]['first'] else ''))
+    save(st)
+
+
+def _long_hold(items, st, now):
+    """رفعة محجوزة في كوتا يوتيوب لو فيه حلقة طويلة جاية (النهارده/بكره) أو متأخرة لسه مااترفعتش."""
+    lim = (now + dt.timedelta(days=1)).strftime('%Y-%m-%d')
+    return int(any(i['id'].startswith('L-') and i['day'] and i['day'] <= lim and i['id'] not in st.get('youtube', {}) for i in items))
+
+
+def reel_queue(items):
+    """كل الريلز الجاهزة بالترتيب (يوم الجدول ثم الرقم)، من غير ما نتقيد بالتاريخ."""
+    rs = {i['id']: i for i in items if i['id'].startswith('R-')}
+    return sorted(rs.values(), key=lambda i: (i['day'] or '9999', i['id']))
+
+
+def rolling_reels(items, st, report, now=None):
+    """ريل واحد بالكتير لكل منصة في التشغيل. بيرجّع True لو فيه فشل."""
+    now = now or dt.datetime.now(KW); failed = False
+    q = reel_queue(items)
+    plats = []
+    if (ROOT / 'vault' / 'google.enc').exists() and os.environ.get('ATHAR_VAULT_KEY') and linked()['youtube']:
+        plats.append('youtube')
+    if (ROOT / 'vault' / 'meta.enc').exists() and os.environ.get('ATHAR_VAULT_KEY'):
+        import meta
+        plats += sorted(meta.linked_kinds())
+    for plat in plats:
+        done = st.setdefault(plat, {})
+        left = [i for i in q if i['id'] not in done]
+        reels = [v for k, v in done.items() if k.startswith('R-') and isinstance(v, dict)]
+        last = max((_t(v.get('up') or v['at']) for v in reels), default=None)
+        today_n = sum(1 for v in reels if _t(v.get('up') or v['at']).astimezone(KW).date() == now.date())
+        why = None
+        if len(left) <= RESERVE:
+            why = f'فاضل {len(left)} بس (الاحتياطي {RESERVE})'
+        elif last and now - last < MIN_GAP:
+            why = f'آخر ريل من {int((now - last).total_seconds() // 60)} دقيقة'
+        elif today_n >= REELS_PER_DAY:
+            why = f'{today_n} ريلز النهارده (الحد {REELS_PER_DAY})'
+        elif plat == 'youtube' and yt_quota_left(st) <= _long_hold(items, st, now):
+            why = 'كوتا يوتيوب النهارده خلصت (أو محجوزة للحلقة الطويلة)'
+        if why:
+            report.append(f'⏸️ ريل {plat}: {why}'); continue
+        i = left[0]
+        try:
+            if plat == 'youtube':
+                yt_upload(i, st, report, linked())
+                continue
+            import meta
+            fetch(i['tag'], i['assets'], i['dir'])
+            ep = json.loads((i['dir'] / f"{i['id']}.json").read_text(encoding='utf-8'))
+            capf = i['dir'] / f"{i['id']}-caption.txt"
+            cap = capf.read_text(encoding='utf-8') if capf.exists() else caption(ep)
+            url = (meta.ig_reel if plat == 'instagram' else meta.fb_reel)(i['dir'] / f"{i['id']}.mp4", cap)
+            t = dt.datetime.now(KW).isoformat(timespec='minutes')
+            done[i['id']] = {'url': url, 'at': t, 'up': t, 'first': not done}
+            report.append(f"{'📸' if plat == 'instagram' else '📘'} {plat} {i['id']}: {url}"); save(st)
+        except (SystemExit, Exception) as ex:
+            report.append(f"❌ ريل {plat} {i['id']}: {str(ex)[:300]}"); failed = True
+    return failed
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--date'); ap.add_argument('--dry', action='store_true')
     a = ap.parse_args()
@@ -97,53 +217,23 @@ def main():
             report.append(f"📦 حزمة {today}: {st['drive'][today]}")
         # ===== 2) يوتيوب: أول بوست فوراً، وبعدين الجدول =====
         yt = st.setdefault('youtube', {}) if L['youtube'] else {'_off': 1}
-        queue = [] if '_off' in yt else ([] if yt else [i for i in items if i['id'].startswith('R-')][:1]) + todays
+        late = [i for i in items if i['id'].startswith('L-') and i['day'] and i['day'] < today and i['id'] not in yt]  # حلقة اتأجلت (كوتا)
+        queue = [] if '_off' in yt else ([] if yt else [i for i in items if i['id'].startswith('R-')][:1]) + late + todays
         for i in queue:
             if i['id'] in yt or not (i['id'].startswith('R-') or i['id'].startswith('L-')):
                 continue
-            files = fetch(i['tag'], i['assets'], i['dir'])
-            ep = json.loads((i['dir'] / f"{i['id']}.json").read_text(encoding='utf-8'))
-            mp4 = i['dir'] / f"{i['id']}.mp4"
-            cred = i['dir'] / f"{i['id']}.credits.txt"
-            title = ep['title'] + (' #Shorts' if ep['format'] == 'reel' else f" | {ep.get('series','')} {ep.get('ep_label','')}")
-            pdf, pdf_url = i['dir'] / f"{i['id']}-takhrij.pdf", None
-            if L['drive'] and pdf.exists():
-                pdir = gapi.drive_folder('PDF التخريجات', gapi.drive_folder('الأثر — الحزم اليومية')['id'])
-                pdf_url = gapi.drive_public_link(pdf, pdir['id'])
-            v = gapi.youtube_upload(mp4, title, caption(ep, pdf_url=pdf_url, credits=cred.read_text(encoding='utf-8') if cred.exists() else None),
-                                    privacy='public', short=ep['format'] == 'reel')
-            srt = i['dir'] / f"{i['id']}.srt"
-            yt[i['id']] = {'url': f"https://youtu.be/{v['id']}", 'at': dt.datetime.now(KW).isoformat(timespec='minutes'),
-                           'privacy': (v.get('status') or {}).get('privacyStatus'), 'first': not yt}
-            report.append(f"▶️ يوتيوب {i['id']}: {yt[i['id']]['url']}" + (' (أول بوست)' if yt[i['id']]['first'] else ''))
-            save(st)
+            if i['id'].startswith('R-') and yt:
+                continue  # الريلز بقت بالدور (rolling_reels) مش بالتاريخ
+            when = due_at(i, today) if (yt and i['day'] == today) else None
+            if when and when <= dt.datetime.now(KW) + dt.timedelta(minutes=15):
+                when = None  # ميعاده عدّى: ينزل دلوقتي
+            if yt_quota_left(st) <= 0:
+                report.append(f"⏸️ يوتيوب {i['id']}: كوتا النهارده خلصت، هيتنشر بكره"); continue
+            yt_upload(i, st, report, L, when)
     else:
         report.append('يوتيوب/درايف لسه مش مربوطين — مفيش رفع')
-    # ===== 3) فيسبوك وإنستجرام: نفس القاعدة (أول بوست فوراً، وبعدين الجدول) =====
-    if (ROOT / 'vault' / 'meta.enc').exists() and os.environ.get('ATHAR_VAULT_KEY'):
-        import meta
-        for plat in sorted(meta.linked_kinds()):
-            done = st.setdefault(plat, {})
-            queue = ([] if done else [i for i in items if i['id'].startswith(('R-', 'C-'))][:1]) + todays
-            for i in queue:
-                if i['id'] in done or not i['id'].startswith(('R-', 'C-')):
-                    continue
-                fetch(i['tag'], i['assets'], i['dir'])
-                ep = json.loads((i['dir'] / f"{i['id']}.json").read_text(encoding='utf-8'))
-                capf = i['dir'] / f"{i['id']}-caption.txt"
-                cap = capf.read_text(encoding='utf-8') if capf.exists() else caption(ep)
-                try:
-                    if i['id'].startswith('R-'):
-                        mp4 = i['dir'] / f"{i['id']}.mp4"
-                        url = (meta.ig_reel if plat == 'instagram' else meta.fb_reel)(mp4, cap)
-                    else:
-                        pngs = sorted(i['dir'].glob(f"{i['id']}-[0-9].png"))
-                        url = (meta.ig_carousel if plat == 'instagram' else meta.fb_carousel)(pngs, cap)
-                except (SystemExit, Exception) as ex:
-                    report.append(f"❌ {plat} {i['id']}: {str(ex)[:300]}"); failed = True; continue
-                done[i['id']] = {'url': url, 'at': dt.datetime.now(KW).isoformat(timespec='minutes'), 'first': not done}
-                report.append(f"{'📸' if plat == 'instagram' else '📘'} {plat} {i['id']}: {url}" + (' (أول بوست)' if done[i['id']]['first'] else ''))
-                save(st)
+    # ===== 3) فيسبوك وإنستجرام: أول بوست فوراً، والباقي في مواعيده (تشغيل الستوريز كل 3 ساعات بينشر اللي ميعاده جه)
+    failed = publish_meta(items, todays, st, report, today) or failed
     save(st)
     msg = '\n'.join(report) or 'مفيش حاجة للنهارده'
     print(msg)
@@ -151,6 +241,37 @@ def main():
         open(os.environ.get('GITHUB_STEP_SUMMARY', os.devnull), 'a').write('### النشر\n' + msg + '\n'); sys.exit(1)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('### النشر\n' + msg + '\n')
+
+
+def publish_meta(items, todays, st, report, today, now=None):
+    """فيسبوك وإنستجرام: أول بوست على منصة جديدة فوراً، وبعدها كل محتوى في ميعاده (due_at). بيرجّع True لو فيه فشل."""
+    if not ((ROOT / 'vault' / 'meta.enc').exists() and os.environ.get('ATHAR_VAULT_KEY')):
+        return False
+    import meta
+    now = now or dt.datetime.now(KW); failed = False
+    for plat in sorted(meta.linked_kinds()):
+        done = st.setdefault(plat, {})
+        queue = ([] if done else [i for i in items if i['id'].startswith(('R-', 'C-'))][:1]) + \
+                [i for i in todays if not i['id'].startswith('R-') and due_at(i, today) <= now + dt.timedelta(minutes=10)]
+        for i in queue:
+            if i['id'] in done or not i['id'].startswith(('R-', 'C-')):
+                continue
+            fetch(i['tag'], i['assets'], i['dir'])
+            ep = json.loads((i['dir'] / f"{i['id']}.json").read_text(encoding='utf-8'))
+            capf = i['dir'] / f"{i['id']}-caption.txt"
+            cap = capf.read_text(encoding='utf-8') if capf.exists() else caption(ep)
+            try:
+                if i['id'].startswith('R-'):
+                    url = (meta.ig_reel if plat == 'instagram' else meta.fb_reel)(i['dir'] / f"{i['id']}.mp4", cap)
+                else:
+                    pngs = sorted(i['dir'].glob(f"{i['id']}-[0-9].png"))
+                    url = (meta.ig_carousel if plat == 'instagram' else meta.fb_carousel)(pngs, cap)
+            except (SystemExit, Exception) as ex:
+                report.append(f"❌ {plat} {i['id']}: {str(ex)[:300]}"); failed = True; continue
+            done[i['id']] = {'url': url, 'at': dt.datetime.now(KW).isoformat(timespec='minutes'), 'first': not done}
+            report.append(f"{'📸' if plat == 'instagram' else '📘'} {plat} {i['id']}: {url}" + (' (أول بوست)' if done[i['id']]['first'] else ''))
+            save(st)
+    return failed
 
 
 if __name__ == '__main__':

@@ -42,12 +42,26 @@ def main():
     if not pool:  # مفيش جدول النهارده: آخر محتوى اتنشر فعلاً
         done = set(st.get('instagram', {})) | set(st.get('facebook', {}))
         pool = [i for i in items if i['id'] in done][:4]
+    # النشر اللي ميعاده جه على فيسبوك وإنستجرام (الريلز موزعة على اليوم: P.REEL_TIMES)
+    if not a.dry:
+        report = []
+        pub_failed = P.publish_meta(items, [i for i in items if i['day'] == today], st, report, today)
+        pub_failed = P.rolling_reels(items, st, report) or pub_failed  # الريل الجاي في الدور على كل منصة
+        print('\n'.join(report) or 'مفيش بوست ميعاده جه دلوقتي'); P.save(st)
+    else:
+        pub_failed = False
     if not pool:
         print('مفيش محتوى جاهز للستوري'); return
-    kind, item, n = candidates(pool)[slot % SLOTS]
+    cands = candidates([i for i in pool if not i['id'].startswith('Q-')] or pool)
+    qs = [i for i in pool if i['id'].startswith('Q-') and i['day'] == today]
+    if qs:  # «سؤال اليوم»: السؤال في خانة 4 (الضهر) والإجابة في خانة 5 بعدها بـ 3 ساعات
+        cands[4], cands[5] = ('q', qs[0], 'q'), ('q', qs[0], 'a')
+    kind, item, n = cands[slot % SLOTS]
     P.fetch(item['tag'], item['assets'], item['dir'])
     if kind == 'reel':
         path = item['dir'] / f"{item['id']}.mp4"
+    elif kind == 'q':
+        path = to_story_jpg(item['dir'] / f"{item['id']}-{n}.png", tmp / f"{item['id']}-{n}-story.jpg")
     else:
         path = to_story_jpg(item['dir'] / f"{item['id']}-{n}.png", tmp / f"{item['id']}-{n}-story.jpg")
     label = f"{item['id']}{'' if n is None else f' شريحة {n}'}"
@@ -71,7 +85,7 @@ def main():
         if d < (now - dt.timedelta(days=14)).strftime('%Y-%m-%d'):
             del st['stories'][d]
     P.save(st)
-    if failed:
+    if failed or pub_failed:
         sys.exit(1)
 
 
