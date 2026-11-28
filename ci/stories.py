@@ -18,6 +18,11 @@ def to_story_jpg(png, out):
     return out
 
 
+def dur(path):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(path)], capture_output=True, text=True)
+    return float(r.stdout.strip() or 0)
+
+
 def candidates(items):
     """ترتيب ثابت لليوم: ريل، شريحة الهوك، الحديث، ريل تاني (لو فيه)، الشرح، الدرس، احفظه…"""
     reels = [i for i in items if i['id'].startswith('R-')]
@@ -65,6 +70,13 @@ def main():
     else:
         path = to_story_jpg(item['dir'] / f"{item['id']}-{n}.png", tmp / f"{item['id']}-{n}-story.jpg")
     label = f"{item['id']}{'' if n is None else f' شريحة {n}'}"
+    alt, alt_label = None, None  # ستوري الفيديو على إنستجرام حدّه 60 ثانية: الريل الأطول ← شريحة بداله
+    if kind == 'reel' and dur(path) > 59.5:
+        sl = next((c for c in cands if c[0] == 'slide'), None)
+        if sl:
+            P.fetch(sl[1]['tag'], sl[1]['assets'], sl[1]['dir'])
+            alt = to_story_jpg(sl[1]['dir'] / f"{sl[1]['id']}-{sl[2]}.png", tmp / f"{sl[1]['id']}-{sl[2]}-story.jpg")
+            alt_label = f"{sl[1]['id']} شريحة {sl[2]}"
     print(f'{today} خانة {slot}: {label}')
     if a.dry:
         return
@@ -75,9 +87,10 @@ def main():
         if plat in day.get(key, {}):
             continue
         try:
-            sid = (meta.ig_story if plat == 'instagram' else meta.fb_story)(path)
-            day.setdefault(key, {})[plat] = {'what': label, 'id': sid, 'at': dt.datetime.now(P.KW).isoformat(timespec='minutes')}
-            print(f'✅ ستوري {plat}: {label}')
+            use, what = (alt, alt_label) if (plat == 'instagram' and alt) else (path, label)
+            sid = (meta.ig_story if plat == 'instagram' else meta.fb_story)(use)
+            day.setdefault(key, {})[plat] = {'what': what, 'id': sid, 'at': dt.datetime.now(P.KW).isoformat(timespec='minutes')}
+            print(f'✅ ستوري {plat}: {what}')
         except (SystemExit, Exception) as ex:
             print(f'❌ ستوري {plat}: {str(ex)[:300]}'); failed = True
         P.save(st)
