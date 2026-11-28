@@ -8,6 +8,20 @@
    "at": "2026-11-27T21:06+03:00",
    "privacy": "public",
    "first": true
+  },
+  "R-2026-11-28-1": {
+   "url": "https://youtu.be/5ZdETcnjAbw",
+   "at": "2026-11-28T00:39+03:00",
+   "up": "2026-11-28T00:39+03:00",
+   "privacy": "public",
+   "first": false
+  },
+  "R-2026-11-28-2": {
+   "url": "https://youtu.be/XglKVFvtU0M",
+   "at": "2026-11-28T03:41+03:00",
+   "up": "2026-11-28T03:41+03:00",
+   "privacy": "public",
+   "first": false
   }
  },
  "facebook": {
@@ -20,6 +34,18 @@
    "url": "https://www.facebook.com/reel/903300056186964",
    "at": "2026-11-27T21:06+03:00",
    "first": false
+  },
+  "R-2026-11-28-1": {
+   "url": "https://www.facebook.com/reel/1730280625554099",
+   "at": "2026-11-28T00:39+03:00",
+   "up": "2026-11-28T00:39+03:00",
+   "first": false
+  },
+  "R-2026-11-28-2": {
+   "url": "https://www.facebook.com/reel/1706450234473855",
+   "at": "2026-11-28T03:41+03:00",
+   "up": "2026-11-28T03:41+03:00",
+   "first": false
   }
  },
  "instagram": {
@@ -31,6 +57,18 @@
   "R-LAUNCH-1": {
    "url": "https://www.instagram.com/reel/DgQSwlOgKu0/",
    "at": "2026-11-27T21:11+03:00",
+   "first": false
+  },
+  "R-2026-11-28-1": {
+   "url": "https://www.instagram.com/reel/DgQs5cnpbtn/",
+   "at": "2026-11-28T01:00+03:00",
+   "up": "2026-11-28T01:00+03:00",
+   "first": false
+  },
+  "R-2026-11-28-2": {
+   "url": "https://www.instagram.com/reel/DgQ_gNDvetu/",
+   "at": "2026-11-28T03:42+03:00",
+   "up": "2026-11-28T03:42+03:00",
    "first": false
   }
  },
@@ -46,6 +84,27 @@
      "what": "C-LAUNCH-1 شريحة 1",
      "id": "18135814795675838",
      "at": "2026-11-27T21:22+03:00"
+    }
+   }
+  },
+  "2026-11-28": {
+   "0": {
+    "facebook": {
+     "what": "R-2026-11-28-1",
+     "id": "1134787696199437",
+     "at": "2026-11-28T00:41+03:00"
+    }
+   },
+   "1": {
+    "facebook": {
+     "what": "C-2026-11-28 شريحة 2",
+     "id": "1526236186015542",
+     "at": "2026-11-28T01:00+03:00"
+    },
+    "instagram": {
+     "what": "C-2026-11-28 شريحة 2",
+     "id": "18135844423675838",
+     "at": "2026-11-28T01:00+03:00"
     }
    }
   }

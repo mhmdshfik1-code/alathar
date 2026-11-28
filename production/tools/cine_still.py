@@ -52,7 +52,7 @@ def carousel(c, out_dir):
     slides.append(f'<div class="c" style="padding:0 90px"><div class="tag" style="font-size:30px;margin-bottom:30px">التخريج</div><div class="big" style="font-size:52px;line-height:1.9">{e(h["book"])}<br>رقم {e(str(h["number"]))}<br><span class="sand" style="font-size:36px">{e(("عَنْ " if D.lead(h) else "الراوي: ") + h["narrator"])}</span></div><div class="rule" style="width:60%;margin:30px 0"></div><div class="gold" style="font-family:Amiri;font-size:46px">{e(D.grade_line(h))}</div></div>')
     ex = s['excerpt']
     if len(ex) > 420:
-        cut = max(ex.rfind(ch, 0, 420) for ch in '.؟!'); ex = ex[:cut + 1 if cut > 150 else 420] + ' … (مختصر، والنص كامل في ملف PDF)'
+        cut = max(ex.rfind(ch, 0, 420) for ch in '.؟!'); cut = cut + 1 if cut > 150 else max(ex.rfind(ch, 0, 420) for ch in '،؛ '); ex = ex[:cut].rstrip(' ،؛') + ' … (مختصر، والنص كامل في ملف PDF)'
     if not ex.rstrip().endswith(('.', '؟', '!', '»', ')', '…')):  # المقتطف واقف في نص جملة
         cut = max(ex.rfind(ch) for ch in '.؟!،'); ex = (ex[:cut] if cut > len(ex) * 0.5 else ex.rstrip()) + ' …'
     fs = 46 if len(ex) < 160 else 40 if len(ex) < 300 else 34
