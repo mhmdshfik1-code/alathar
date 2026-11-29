@@ -1,5 +1,5 @@
 # إعادة رندر كاروسيلات معيّنة في Release موجود (بعد تصليح في الأدوات) — من غير ما نعيد الدفعة كلها.
-name: إعادة رندر كاروسيل
+name: إعادة رندر (كاروسيل/ريل/طويلة)
 on:
   workflow_dispatch:
     inputs:
@@ -15,7 +15,7 @@ jobs:
   rerender:
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 150
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -56,7 +56,11 @@ jobs:
           mkdir -p in out
           for id in ${{ inputs.ids }}; do
             gh release download "${{ inputs.tag }}" -p "$id.json" -D in --clobber
-            python production/tools/cine_still.py carousel "in/$id.json" out/
+            case "$id" in
+              C-*) python production/tools/cine_still.py carousel "in/$id.json" out/ ;;
+              R-*) python production/tools/cinema.py "in/$id.json" out/ && python production/tools/cine_still.py cover "in/$id.json" out/ ;;
+              L-*) python production/tools/cinema.py "in/$id.json" out/ && python production/tools/cine_still.py thumb "in/$id.json" out/ ;;
+            esac
           done
           ls out
           gh release upload "${{ inputs.tag }}" out/* --clobber
