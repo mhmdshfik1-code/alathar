@@ -1,0 +1,22 @@
+# إعدادات تطبيق Meta «Athar Publisher» العامة (روابط الخصوصية والشروط وحذف البيانات) — علشان تحويله لـ Live.
+name: إعدادات تطبيق Meta
+on:
+  workflow_dispatch:
+jobs:
+  settings:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ATHAR_VAULT_KEY: ${{ secrets.ATHAR_VAULT_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, sys; sys.path.insert(0, 'ci'); import meta
+          v = meta.vault(); app = v['app_id'] + '|' + v['app_secret']; L = json.load(open('vault/links.json'))
+          d = {'privacy_policy_url': L['privacy'], 'terms_of_service_url': L['terms'], 'user_data_deletion_url': L['deletion'], 'access_token': app}
+          try: print('- set:', meta.call('POST', v['app_id'], data=d))
+          except SystemExit as e: print('- ❌ set:', str(e)[:400])
+          print('- now:', json.dumps(meta.call('GET', v['app_id'], {'fields': 'name,privacy_policy_url,terms_of_service_url,user_data_deletion_url,category,app_domains,contact_email,icon_url', 'access_token': app}), ensure_ascii=False))
+          PY
