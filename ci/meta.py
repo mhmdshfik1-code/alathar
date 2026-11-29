@@ -112,8 +112,21 @@ def _retry(fn, tries=3, wait=60):
             print(f'إنستجرام: محاولة {k + 1} وقعت ({str(e)[:120]}) — هنعيد بعد {wait} ثانية'); time.sleep(wait)
 
 
+def _small(mp4):
+    """نسخة أخف للرفع (الملفات الأكبر من ~110MB إنستجرام بيرفضها كتير). نفس الصورة والصوت، والجودة بتفضل أعلى من اللي إنستجرام بيعرضه."""
+    out = pathlib.Path(str(mp4).replace('.mp4', '.ig.mp4'))
+    if not out.exists():
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(mp4), '-c:v', 'libx264', '-preset', 'veryfast', '-b:v', '6M', '-maxrate', '8M',
+                        '-bufsize', '12M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', str(out)], check=True)
+    return out
+
+
 def ig_reel(mp4, cap):
-    return _retry(lambda: _ig_reel(mp4, cap))
+    try:
+        return _retry(lambda: _ig_reel(mp4, cap), tries=2)
+    except SystemExit as e:
+        print('إنستجرام رفض الملف الأصلي مرتين، هنرفع نسخة أخف:', str(e)[:120])
+        return _retry(lambda: _ig_reel(_small(mp4), cap), tries=2)
 
 
 def _ig_reel(mp4, cap):
