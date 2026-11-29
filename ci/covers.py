@@ -48,6 +48,28 @@ def apply(items, st):
     P.save(st); print('\n'.join(out) or 'مفيش حاجة تتعدل')
 
 
+def igreset(st):
+    """قرار محمد 2026-11-29 (كارت): الريلز القديمة على إنستجرام (كافر أسود، 0 مشاهدات) تتمسح وتتنشر تاني بالكافر بالدور.
+    بيمسح الفيديوهات بس (مش الكاروسيل)، وبيشيلها من الحالة علشان rolling_reels يعيد نشرها."""
+    import meta
+    v = meta.vault(); tok = v['page_token']; ig = st.setdefault('instagram', {})
+    media = meta.call('GET', f"{v['ig_id']}/media", {'fields': 'id,permalink,media_type', 'limit': 50, 'access_token': tok}).get('data', [])
+    by_url = {x['permalink'].rstrip('/'): x for x in media}
+    gone = st.setdefault('instagram_deleted', {})
+    for eid, rec in list(ig.items()):
+        if not eid.startswith('R-') or not isinstance(rec, dict) or rec.get('cover'):
+            continue
+        m = by_url.get(rec['url'].rstrip('/'))
+        if not m or m['media_type'] != 'VIDEO':
+            print('⚠️ مش لاقيه في إنستجرام:', eid, rec['url']); continue
+        try:
+            meta.call('DELETE', m['id'], {'access_token': tok})
+        except SystemExit as e:
+            print('❌ مسح', eid, str(e)[:300]); continue
+        gone[eid] = rec; del ig[eid]; P.save(st); print('🗑️ اتمسح', eid, rec['url'])
+    print(f'اتمسح {len(gone)}')
+
+
 def stats(st):
     res = {}
     import gapi, meta
@@ -86,7 +108,7 @@ if __name__ == '__main__':
     for c in cmd:
         print(f'===== {c} =====', flush=True)
         try:
-            render(items) if c == 'render' else apply(items, st) if c == 'apply' else stats(st)
+            render(items) if c == 'render' else apply(items, st) if c == 'apply' else igreset(st) if c == 'igreset' else stats(st)
         except (SystemExit, Exception) as e:
             print(f'❌ {c}: {str(e)[:400]}')
             if c == 'render':

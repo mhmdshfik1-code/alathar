@@ -207,7 +207,7 @@ def rolling_reels(items, st, report, now=None):
             cap = capf.read_text(encoding='utf-8') if capf.exists() else caption(ep)
             url = (meta.ig_reel if plat == 'instagram' else meta.fb_reel)(i['dir'] / f"{i['id']}.mp4", cap, cover=cov)
             t = dt.datetime.now(KW).isoformat(timespec='minutes')
-            done[i['id']] = {'url': url, 'at': t, 'up': t, 'first': not done}
+            done[i['id']] = {'url': url, 'at': t, 'up': t, 'first': not done, 'cover': True}
             report.append(f"{'📸' if plat == 'instagram' else '📘'} {plat} {i['id']}: {url}"); save(st)
         except (SystemExit, Exception) as ex:
             report.append(f"❌ ريل {plat} {i['id']}: {str(ex)[:300]}"); failed = True
