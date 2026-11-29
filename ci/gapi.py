@@ -165,6 +165,17 @@ def youtube_upload(path, title, description, privacy='private', publish_at=None,
                      meta, path)
 
 
+def youtube_thumb(video_id, jpg):
+    """كافر الفيديو (thumbnails.set — 50 وحدة كوتا، لحد 2MB). القناة متوثقة فمسموح."""
+    return api('POST', f'https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}&uploadType=media',
+               raw=pathlib.Path(jpg).read_bytes(), headers={'Content-Type': 'image/jpeg'})[0]
+
+
+def youtube_stats(ids):
+    r, _ = api('GET', 'https://www.googleapis.com/youtube/v3/videos?part=statistics,status,snippet&id=' + ','.join(ids))
+    return {x['id']: {**x['statistics'], 'privacy': x['status']['privacyStatus'], 'thumbs': list(x['snippet'].get('thumbnails', {}))} for x in r.get('items', [])}
+
+
 def privacy_doc(key='privacy', title='Athar Publisher — Privacy Policy', src='privacy.html'):
     """صفحة عامة كـ Google Doc على درايف «الأثر» (سياسة الخصوصية / شروط الاستخدام — مطلوبة لتطبيقات المنصات)."""
     links = ROOT / 'vault' / 'links.json'; cur = json.loads(links.read_text()) if links.exists() else {}

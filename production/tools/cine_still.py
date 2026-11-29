@@ -32,6 +32,23 @@ def thumb(ep, out_dir):
           f'<div style="position:absolute;bottom:30px;width:100%;text-align:center" class="sand"><span style="font-size:30px">{e(ep.get("series",""))}</span></div>')
     out = pathlib.Path(out_dir) / f'{ep["id"]}-thumb.png'; still(name, kw, 1280, 720, ov, out); print(out); return out
 
+def cover(ep, out_dir):
+    """كافر الريل 1080×1920 (🔒 طلب محمد 2026-11-29: كافر احترافي لكل ريل). العنوان كبير في النص (منطقة قص الجريد 3:4)،
+    وتحته أول جملة من الهوك، ومن غير أي نص جديد (كله من ملف الحلقة اللي عدّى المراجعات)."""
+    t = ep.get('thumbnail', {}); name, kw, cr = resolve(t.get('scene', 'manuscript'))
+    hook = re.split(r'(?<=[.؟!])\s', (ep.get('hook') or '').strip())[0] if ep.get('hook') else ''
+    hook = re.sub(r'\s*رَوَاهُ\s+\S+\.?$', '', hook)
+    tl = t.get('title', ep['title']); fs = 150 if len(tl) <= 16 else 124 if len(tl) <= 24 else 104
+    ov = SHOW + (f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(11,14,19,.30),rgba(11,14,19,.78) 70%)"></div>'
+          f'<div style="position:absolute;top:300px;width:100%;display:flex;justify-content:center;align-items:center;gap:16px">{D.mark(w=84)}<span class="gold" style="font-family:Amiri;font-weight:700;font-size:58px">الأثر</span></div>'
+          f'<div class="c" style="padding:0 80px"><div class="tag" style="font-size:34px;margin-bottom:40px;background:rgba(11,14,19,.65)">{e(ep.get("series","حديث صحيح"))}</div>'
+          f'<div class="big" style="font-size:{fs}px;line-height:1.3;text-shadow:0 4px 28px rgba(0,0,0,.85)">{e(tl)}</div>'
+          + (f'<div class="rule" style="width:46%;margin:44px auto 34px"></div><div style="font-size:52px;line-height:1.6;color:#f3ead6;text-shadow:0 3px 18px rgba(0,0,0,.9)">{e(hook)}</div>' if hook else '') +
+          f'</div><div style="position:absolute;bottom:330px;width:100%;text-align:center"><span class="gold" style="font-size:36px;background:rgba(11,14,19,.6);padding:8px 26px;border-radius:12px">حديث صحيح · بالتخريج</span></div>' + AI)
+    out = pathlib.Path(out_dir) / f'{ep["id"]}-cover.jpg'; png = out.with_suffix('.png')
+    still(name, kw, 1080, 1920, ov, png)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(png), '-q:v', '2', str(out)], check=True); print(out); return out
+
 def carousel(c, out_dir):
     bank = {r['id']: r for r in json.load(open(c.get('bank', BANK)))}
     h = bank[c['hadith_id']]; s = h.get('sharh') or {}
@@ -94,4 +111,4 @@ def question(c, out_dir):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    {'thumb': lambda: thumb(json.load(open(a[1])), a[2]), 'carousel': lambda: carousel(json.load(open(a[1])), a[2]), 'question': lambda: question(json.load(open(a[1])), a[2])}[a[0]]()
+    {'thumb': lambda: thumb(json.load(open(a[1])), a[2]), 'cover': lambda: cover(json.load(open(a[1])), a[2]), 'carousel': lambda: carousel(json.load(open(a[1])), a[2]), 'question': lambda: question(json.load(open(a[1])), a[2])}[a[0]]()

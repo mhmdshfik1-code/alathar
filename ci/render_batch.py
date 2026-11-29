@@ -41,6 +41,8 @@ def main():
             timing[ep['id']] = run(TOOLS / 'cine_still.py', 'carousel', p.resolve(), out.resolve())
         else:
             timing[ep['id']] = run(TOOLS / 'cinema.py', p.resolve(), out.resolve())
+            if fmt == 'reel':  # 🔒 كافر احترافي لكل ريل (طلب محمد 2026-11-29)
+                run(TOOLS / 'cine_still.py', 'cover', p.resolve(), out.resolve())
             if fmt == 'long':
                 timing[ep['id'] + '-thumb'] = run(TOOLS / 'cine_still.py', 'thumb', p.resolve(), out.resolve())
         print(f'⏱ {ep["id"]}: {timing[ep["id"]]} ثانية', flush=True)

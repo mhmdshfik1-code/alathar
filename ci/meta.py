@@ -121,18 +121,21 @@ def _small(mp4):
     return out
 
 
-def ig_reel(mp4, cap):
+def ig_reel(mp4, cap, cover=None):
+    cu = _page_photo(cover)[1] if cover else None  # كافر الريل: لينك JPEG عام (cover_url)
     try:
-        return _retry(lambda: _ig_reel(mp4, cap), tries=2)
+        return _retry(lambda: _ig_reel(mp4, cap, cu), tries=2)
     except SystemExit as e:
         print('إنستجرام رفض الملف الأصلي مرتين، هنرفع نسخة أخف:', str(e)[:120])
-        return _retry(lambda: _ig_reel(_small(mp4), cap), tries=2)
+        return _retry(lambda: _ig_reel(_small(mp4), cap, cu), tries=2)
 
 
-def _ig_reel(mp4, cap):
+def _ig_reel(mp4, cap, cover_url=None):
     v = vault(); tok, ig = v['page_token'], v['ig_id']
-    c = call('POST', f'{ig}/media', data={'media_type': 'REELS', 'upload_type': 'resumable', 'caption': cap,
-                                           'share_to_feed': 'true', 'access_token': tok})
+    d = {'media_type': 'REELS', 'upload_type': 'resumable', 'caption': cap, 'share_to_feed': 'true', 'access_token': tok}
+    if cover_url:
+        d['cover_url'] = cover_url
+    c = call('POST', f'{ig}/media', data=d)
     try:  # إنستجرام بيطلب توكن المستخدم (مستخدم النظام) في الرفع، مش توكن الصفحة
         _rupload(c['uri'], mp4, v.get('user_token') or tok)
     except SystemExit:
@@ -170,12 +173,24 @@ def ig_carousel(pngs, cap):
     return _ig_publish(c['id'], tok, ig)
 
 
-def fb_reel(mp4, desc):
+def fb_thumb(video_id, img):
+    """كافر فيديو/ريل فيسبوك (POST /{video}/thumbnails، is_preferred)."""
+    tok = vault()['page_token']
+    data, ctype = _multipart({'is_preferred': 'true', 'access_token': tok}, 'source', img)
+    return call('POST', f'{video_id}/thumbnails', data=data, headers={'Content-Type': ctype})
+
+
+def fb_reel(mp4, desc, cover=None):
     v = vault(); tok, pg = v['page_token'], v['page_id']
     s = call('POST', f'{pg}/video_reels', data={'upload_phase': 'start', 'access_token': tok})
     _rupload(s['upload_url'], mp4, tok)
     call('POST', f'{pg}/video_reels', data={'upload_phase': 'finish', 'video_id': s['video_id'], 'video_state': 'PUBLISHED',
                                              'description': desc, 'access_token': tok})
+    if cover:
+        try:
+            fb_thumb(s['video_id'], cover)
+        except SystemExit as e:
+            print('⚠️ كافر فيسبوك:', str(e)[:200])
     return f"https://www.facebook.com/reel/{s['video_id']}"
 
 

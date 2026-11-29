@@ -108,6 +108,26 @@ def yt_quota_left(st):
     return YT_DAILY_UPLOADS - used
 
 
+def cover_of(i):
+    """🔒 طلب محمد 2026-11-29: كافر احترافي لكل ريل وفيديو. الريل ← {id}-cover.jpg، الطويلة ← {id}-thumb.png (بتتحول JPG لحد 2MB بتاع يوتيوب)."""
+    for n in (f"{i['id']}-cover.jpg", f"{i['id']}-thumb.png"):
+        if n in i['assets']:
+            f = fetch(i['tag'], [n], i['dir'])[0]
+            if f.suffix == '.png':
+                j = f.with_suffix('.jpg')
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-q:v', '3', str(j)], check=True); f = j
+            return f
+    return None
+
+
+def yt_thumb(vid, img, report, eid):
+    import gapi
+    try:
+        gapi.youtube_thumb(vid, img); return True
+    except (SystemExit, Exception) as ex:
+        report.append(f"⚠️ كافر يوتيوب {eid}: {str(ex)[:200]}"); return False
+
+
 def yt_upload(i, st, report, L, when=None):
     import gapi
     yt = st.setdefault('youtube', {})
@@ -126,6 +146,9 @@ def yt_upload(i, st, report, L, when=None):
     now = dt.datetime.now(KW).isoformat(timespec='minutes')
     yt[i['id']] = {'url': f"https://youtu.be/{v['id']}", 'at': (when.isoformat(timespec='minutes') if when else now), 'up': now,
                    'privacy': (v.get('status') or {}).get('privacyStatus'), 'first': not yt}
+    cov = cover_of(i)
+    if cov:
+        yt[i['id']]['thumb'] = yt_thumb(v['id'], cov, report, i['id'])
     report.append(f"▶️ يوتيوب {i['id']}: {yt[i['id']]['url']}" + (' (أول بوست)' if yt[i['id']]['first'] else ''))
     save(st)
 
@@ -170,6 +193,9 @@ def rolling_reels(items, st, report, now=None):
         if why:
             report.append(f'⏸️ ريل {plat}: {why}'); continue
         i = left[0]
+        cov = cover_of(i)
+        if not cov:
+            report.append(f"⏸️ ريل {plat} {i['id']}: مستني الكافر (covers.yml)"); continue
         try:
             if plat == 'youtube':
                 yt_upload(i, st, report, linked())
@@ -179,7 +205,7 @@ def rolling_reels(items, st, report, now=None):
             ep = json.loads((i['dir'] / f"{i['id']}.json").read_text(encoding='utf-8'))
             capf = i['dir'] / f"{i['id']}-caption.txt"
             cap = capf.read_text(encoding='utf-8') if capf.exists() else caption(ep)
-            url = (meta.ig_reel if plat == 'instagram' else meta.fb_reel)(i['dir'] / f"{i['id']}.mp4", cap)
+            url = (meta.ig_reel if plat == 'instagram' else meta.fb_reel)(i['dir'] / f"{i['id']}.mp4", cap, cover=cov)
             t = dt.datetime.now(KW).isoformat(timespec='minutes')
             done[i['id']] = {'url': url, 'at': t, 'up': t, 'first': not done}
             report.append(f"{'📸' if plat == 'instagram' else '📘'} {plat} {i['id']}: {url}"); save(st)
@@ -262,7 +288,7 @@ def publish_meta(items, todays, st, report, today, now=None):
             cap = capf.read_text(encoding='utf-8') if capf.exists() else caption(ep)
             try:
                 if i['id'].startswith('R-'):
-                    url = (meta.ig_reel if plat == 'instagram' else meta.fb_reel)(i['dir'] / f"{i['id']}.mp4", cap)
+                    url = (meta.ig_reel if plat == 'instagram' else meta.fb_reel)(i['dir'] / f"{i['id']}.mp4", cap, cover=cover_of(i))
                 else:
                     pngs = sorted(i['dir'].glob(f"{i['id']}-[0-9].png"))
                     url = (meta.ig_carousel if plat == 'instagram' else meta.fb_carousel)(pngs, cap)
