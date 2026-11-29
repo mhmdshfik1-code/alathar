@@ -198,6 +198,8 @@ if __name__ == '__main__':
         privacy_doc()
     elif cmd == 'terms':
         privacy_doc('terms', 'Athar Publisher — Terms of Service', 'terms.html')
+    elif cmd == 'deletion':
+        privacy_doc('deletion', 'Athar Publisher — Data Deletion Instructions', 'deletion.html')
     else:
         print(__doc__)
 

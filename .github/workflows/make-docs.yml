@@ -16,6 +16,7 @@ jobs:
       - run: |
           python3 ci/gapi.py privacy | tee -a "$GITHUB_STEP_SUMMARY"
           python3 ci/gapi.py terms | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 ci/gapi.py deletion | tee -a "$GITHUB_STEP_SUMMARY"
           git config user.name "athar-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add vault/links.json; git diff --cached --quiet && exit 0
           git commit -qm "روابط الصفحات العامة" && git pull -q --rebase && git push -q
