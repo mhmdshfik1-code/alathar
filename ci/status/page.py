@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""صفحة «حالة الأثر — لمجلس الإدارة» (ق-000): بتاخد status.json وتطلّع HTML بالشكل الموحّد.
+"""صفحة «حالة الأثر — لمجلس الإدارة» (ق-000، معدّل 2026-11-29: قصيرة = الأرقام والمشاكل واللي مستني قرار، وبلوك JSON كامل).
   python3 ci/status/page.py status.json out.html"""
 import html, json, sys
 
@@ -57,9 +57,6 @@ table{{border-collapse:collapse;width:100%;font-size:15px}}th,td{{border-bottom:
 </div>
 <h2>المشاكل</h2><ul>{probs}</ul>
 <h2>مستني قرار من محمد</h2><ul>{wait}</ul>
-<h2>تنفيذ القرارات</h2>
-<table class="stack"><thead><tr><th>القرار</th><th>الحالة</th><th>التفاصيل</th></tr></thead><tbody>{decs}</tbody></table>
-<h2>اللي جاي في 24 ساعة</h2><ul>{nxt}</ul>
 </div>
 <script type="application/json" id="status">
 {json.dumps(S, ensure_ascii=False, indent=1).replace("</", "<\\/")}
