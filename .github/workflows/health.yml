@@ -34,6 +34,16 @@ jobs:
               except Exception as e: print(f'- ❌ {k}:', str(e)[:300]); bad.append(k)
           try: gapi.whoami()
           except Exception as e: print('- ❌ youtube whoami:', str(e)[:200]); bad.append('youtube')
+          fol = {}
+          try:
+              fol['facebook'] = meta.call('GET', v['page_id'], {'fields': 'followers_count', 'access_token': v['page_token']}).get('followers_count')
+              fol['instagram'] = meta.call('GET', v['ig_id'], {'fields': 'followers_count', 'access_token': v['page_token']}).get('followers_count')
+          except SystemExit as e: print('- ⚠️ متابعين Meta:', str(e)[:200])
+          try:
+              r, _ = gapi.api('GET', 'https://www.googleapis.com/youtube/v3/channels?part=statistics&mine=true')
+              fol['youtube'] = int(r['items'][0]['statistics'].get('subscriberCount', 0))
+          except Exception as e: print('- ⚠️ مشتركين يوتيوب:', str(e)[:200])
+          print('FOLLOWERS ' + json.dumps(fol))
           st = json.load(open('vault/published.json')).get('stories', {})
           last = max(((day, s, p, x['at']) for day, slots in st.items() for s, ps in slots.items() for p, x in ps.items()), key=lambda t: t[3], default=None)
           print('- آخر ستوري:', last)
