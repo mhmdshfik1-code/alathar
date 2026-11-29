@@ -9,77 +9,88 @@
    "url": "https://youtu.be/ba7am4cEieU",
    "at": "2026-11-27T21:06+03:00",
    "privacy": "public",
-   "first": true
+   "first": true,
+   "thumb": false
   },
   "R-2026-11-28-1": {
    "url": "https://youtu.be/5ZdETcnjAbw",
    "at": "2026-11-28T00:39+03:00",
    "up": "2026-11-28T00:39+03:00",
    "privacy": "public",
-   "first": false
+   "first": false,
+   "thumb": false
   },
   "R-2026-11-28-2": {
    "url": "https://youtu.be/XglKVFvtU0M",
    "at": "2026-11-28T03:41+03:00",
    "up": "2026-11-28T03:41+03:00",
    "privacy": "public",
-   "first": false
+   "first": false,
+   "thumb": false
   },
   "L-S1-E01": {
    "url": "https://youtu.be/MZQIWiyWVXY",
    "at": "2026-11-28T18:20+03:00",
    "up": "2026-11-28T07:00+03:00",
    "privacy": "private",
-   "first": false
+   "first": false,
+   "thumb": false
   },
   "R-2026-11-28-3": {
    "url": "https://youtu.be/kagjNA5t8-M",
    "at": "2026-11-28T07:02+03:00",
    "up": "2026-11-28T07:02+03:00",
    "privacy": "public",
-   "first": false
+   "first": false,
+   "thumb": false
   },
   "R-2026-11-29-1": {
    "url": "https://youtu.be/DVfq9WA7U3o",
    "at": "2026-11-28T09:36+03:00",
    "up": "2026-11-28T09:36+03:00",
    "privacy": "public",
-   "first": false
+   "first": false,
+   "thumb": false
   },
   "R-2026-11-29-2": {
    "url": "https://youtu.be/klVIZ0Al-jo",
    "at": "2026-11-28T12:36+03:00",
    "up": "2026-11-28T12:36+03:00",
    "privacy": "public",
-   "first": false
+   "first": false,
+   "thumb": false
   },
   "R-2026-11-29-3": {
    "url": "https://youtu.be/WWcUBN0QF14",
    "at": "2026-11-29T05:22+03:00",
    "up": "2026-11-29T05:22+03:00",
    "privacy": "public",
-   "first": false
+   "first": false,
+   "thumb": false
   },
   "R-2026-11-30-1": {
    "url": "https://youtu.be/GLATOYbku5I",
    "at": "2026-11-29T15:08+03:00",
    "up": "2026-11-29T15:08+03:00",
    "privacy": "public",
-   "first": false
+   "first": false,
+   "thumb": false
   },
   "R-2026-11-30-2": {
    "url": "https://youtu.be/EQur3xLr9ts",
    "at": "2026-11-29T18:37+03:00",
    "up": "2026-11-29T18:37+03:00",
    "privacy": "public",
-   "first": false
+   "first": false,
+   "thumb": false
   },
   "R-2026-11-30-3": {
    "url": "https://youtu.be/2b95Vf3vIFo",
    "at": "2026-11-29T21:36+03:00",
    "up": "2026-11-29T21:36+03:00",
    "privacy": "public",
-   "first": false
+   "first": false,
+   "thumb": false
   }
  },
  "facebook": {
@@ -91,37 +102,43 @@
   "R-LAUNCH-1": {
    "url": "https://www.facebook.com/reel/903300056186964",
    "at": "2026-11-27T21:06+03:00",
-   "first": false
+   "first": false,
+   "thumb": true
   },
   "R-2026-11-28-1": {
    "url": "https://www.facebook.com/reel/1730280625554099",
    "at": "2026-11-28T00:39+03:00",
    "up": "2026-11-28T00:39+03:00",
-   "first": false
+   "first": false,
+   "thumb": true
   },
   "R-2026-11-28-2": {
    "url": "https://www.facebook.com/reel/1706450234473855",
    "at": "2026-11-28T03:41+03:00",
    "up": "2026-11-28T03:41+03:00",
-   "first": false
+   "first": false,
+   "thumb": true
   },
   "R-2026-11-28-3": {
    "url": "https://www.facebook.com/reel/1830989761382399",
    "at": "2026-11-28T07:02+03:00",
    "up": "2026-11-28T07:02+03:00",
-   "first": false
+   "first": false,
+   "thumb": true
   },
   "R-2026-11-29-1": {
    "url": "https://www.facebook.com/reel/1795711814853251",
    "at": "2026-11-28T09:36+03:00",
    "up": "2026-11-28T09:36+03:00",
-   "first": false
+   "first": false,
+   "thumb": true
   },
   "R-2026-11-29-2": {
    "url": "https://www.facebook.com/reel/1024769004002732",
    "at": "2026-11-28T12:36+03:00",
    "up": "2026-11-28T12:36+03:00",
-   "first": false
+   "first": false,
+   "thumb": true
   },
   "C-2026-11-28": {
    "url": "https://www.facebook.com/122095985463569627/posts/122096388129569627",
@@ -132,13 +149,15 @@
    "url": "https://www.facebook.com/reel/1462873365915378",
    "at": "2026-11-29T05:22+03:00",
    "up": "2026-11-29T05:22+03:00",
-   "first": false
+   "first": false,
+   "thumb": true
   },
   "R-2026-11-30-1": {
    "url": "https://www.facebook.com/reel/1598377988723959",
    "at": "2026-11-29T15:08+03:00",
    "up": "2026-11-29T15:08+03:00",
-   "first": false
+   "first": false,
+   "thumb": true
   },
   "C-2026-11-29": {
    "url": "https://www.facebook.com/122095985463569627/posts/122097065931569627",
@@ -149,13 +168,15 @@
    "url": "https://www.facebook.com/reel/1171676381975307",
    "at": "2026-11-29T18:38+03:00",
    "up": "2026-11-29T18:38+03:00",
-   "first": false
+   "first": false,
+   "thumb": true
   },
   "R-2026-11-30-3": {
    "url": "https://www.facebook.com/reel/1150117381072550",
    "at": "2026-11-29T21:36+03:00",
    "up": "2026-11-29T21:36+03:00",
-   "first": false
+   "first": false,
+   "thumb": true
   }
  },
  "instagram": {
