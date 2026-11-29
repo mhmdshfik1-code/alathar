@@ -167,8 +167,11 @@ def youtube_upload(path, title, description, privacy='private', publish_at=None,
 
 def youtube_thumb(video_id, jpg):
     """كافر الفيديو (thumbnails.set — 50 وحدة كوتا، لحد 2MB). القناة متوثقة فمسموح."""
-    return api('POST', f'https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}&uploadType=media',
-               raw=pathlib.Path(jpg).read_bytes(), headers={'Content-Type': 'image/jpeg'})[0]
+    try:
+        return api('POST', f'https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}&uploadType=media',
+                   raw=pathlib.Path(jpg).read_bytes(), headers={'Content-Type': 'image/jpeg'})[0]
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f'thumbnails.set {e.code}: {e.read().decode("utf-8", "replace")[:400]}')
 
 
 def youtube_stats(ids):
