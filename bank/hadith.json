@@ -83,7 +83,14 @@
    "second_edition_coverage": 1.0,
    "method": "فتح الصفحة من جديد + regex + مقابلة بطبعة تانية"
   },
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعَ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/711/8852#p1"
+  },
+  "narrator_nom": "سَهْلٌ"
  },
  {
   "id": "H0003",
@@ -185,7 +192,14 @@
    "second_edition_coverage": 1.0,
    "method": "فتح الصفحة من جديد + regex + مقابلة بطبعة تانية"
   },
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعْتُ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/160#p1"
+  },
+  "narrator_nom": "أَبُو هُرَيْرَةَ"
  },
  {
   "id": "H0005",
@@ -277,7 +291,14 @@
    "second_edition_coverage": 0.966,
    "method": "فتح الصفحة من جديد + regex + مقابلة بطبعة تانية"
   },
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعْتُ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/711/8136#p1"
+  },
+  "narrator_nom": "عَبْدُ اللهِ بْنُ عَمْرِو بْنِ الْعَاصِ"
  },
  {
   "id": "H0007",
@@ -770,7 +791,14 @@
     "1389",
     "https://shamela.ws/book/711/3990#p1"
    ]
-  ]
+  ],
+  "lead": "أَنَّ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/2994#p1"
+  },
+  "narrator_nom": "أَبُو هُرَيْرَةَ"
  },
  {
   "id": "H0018",
@@ -824,7 +852,14 @@
     "2886",
     "https://shamela.ws/book/711/8673#p1"
    ]
-  ]
+  ],
+  "lead": "أَنَّ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/10572#p1"
+  },
+  "narrator_nom": "أَبُو هُرَيْرَةَ"
  },
  {
   "id": "H0019",
@@ -1023,7 +1058,14 @@
     "2980",
     "https://shamela.ws/book/711/8916#p1"
    ]
-  ]
+  ],
+  "lead": "أَنَّ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/5250#p1"
+  },
+  "narrator_nom": "ابْنُ عُمَرَ"
  },
  {
   "id": "H0023",
@@ -1115,7 +1157,14 @@
    "second_edition_coverage": 0.992,
    "method": "فتح الصفحة من جديد + regex + مقابلة بطبعة تانية"
   },
-  "other_versions": []
+  "other_versions": [],
+  "lead": "أَنَّ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/3606#p1"
+  },
+  "narrator_nom": "عَبْدُ اللهِ بْنُ عُمَرَ"
  },
  {
   "id": "H0025",
@@ -1538,7 +1587,14 @@
    "second_edition_coverage": 1.0,
    "method": "فتح الصفحة من جديد + regex + مقابلة بطبعة تانية"
   },
-  "other_versions": []
+  "other_versions": [],
+  "lead": "قَاعَدْتُ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/5351#p1"
+  },
+  "narrator_nom": "أَبُو هُرَيْرَةَ"
  },
  {
   "id": "H0034",
@@ -1943,7 +1999,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "أَنَّ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/5303#p1"
+  },
+  "narrator_nom": "عَبْدُ اللهِ بْنُ عَمْرٍو"
  },
  {
   "id": "H0043",
@@ -1988,7 +2051,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعَ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/5306#p1"
+  },
+  "narrator_nom": "عَبْدُ اللهِ بْنُ عَمْرٍو"
  },
  {
   "id": "H0044",
@@ -2033,7 +2103,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعَ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/5314#p1"
+  },
+  "narrator_nom": "أَبُو هُرَيْرَةَ"
  },
  {
   "id": "H0045",
@@ -2078,7 +2155,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعَ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/5344#p1"
+  },
+  "narrator_nom": "أَبُو هُرَيْرَةَ"
  },
  {
   "id": "H0046",
@@ -2090,7 +2174,7 @@
   "dorar_url_pending": true,
   "book": "صحيح البخاري",
   "number": "3450",
-  "narrator": "لِحُذَيْفَةَ",
+  "narrator": "حُذَيْفَةُ",
   "grade": "صحيح",
   "graded_by": "البخاري",
   "grade_ref": "صحيح البخاري (أحاديث الصحيحين صحيحة بذاتها، بند 1.1)",
@@ -2123,7 +2207,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "قَالَ عُقْبَةُ بْنُ عَمْرٍو",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/5347#p1"
+  },
+  "narrator_was": "لِحُذَيْفَةَ"
  },
  {
   "id": "H0047",
@@ -2135,7 +2226,7 @@
   "dorar_url_pending": true,
   "book": "صحيح البخاري",
   "number": "3453",
-  "narrator": "وَابْنَ عَبَّاسٍ",
+  "narrator": "عَائِشَةُ وَابْنُ عَبَّاسٍ",
   "grade": "صحيح",
   "graded_by": "البخاري",
   "grade_ref": "صحيح البخاري (أحاديث الصحيحين صحيحة بذاتها، بند 1.1)",
@@ -2168,7 +2259,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "أَنَّ عَائِشَةَ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/5350#p1"
+  },
+  "narrator_was": "وَابْنَ عَبَّاسٍ"
  },
  {
   "id": "H0048",
@@ -2258,7 +2356,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "إِنَّ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/5358#p1"
+  },
+  "narrator_nom": "أَبُو هُرَيْرَةَ"
  },
  {
   "id": "H0050",
@@ -2303,7 +2408,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "أَنَّ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/5361#p1"
+  },
+  "narrator_nom": "أَبُو هُرَيْرَةَ"
  },
  {
   "id": "H0051",
@@ -2935,7 +3047,13 @@
    "second_edition_coverage": 0.923,
    "method": "فتح الصفحة من جديد + regex + مقابلة بطبعة تانية"
   },
-  "other_versions": []
+  "other_versions": [],
+  "lead": "عَنْ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/711/8808#p1"
+  }
  },
  {
   "id": "H0064",
@@ -3021,7 +3139,13 @@
    "second_edition_coverage": 1.0,
    "method": "فتح الصفحة من جديد + regex + مقابلة بطبعة تانية"
   },
-  "other_versions": []
+  "other_versions": [],
+  "lead": "عَنْ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/711/8809#p1"
+  }
  },
  {
   "id": "H0066",
@@ -3183,7 +3307,14 @@
     "3448",
     "https://shamela.ws/book/1681/5344#p1"
    ]
-  ]
+  ],
+  "lead": "سَمِعَ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/3529#p1"
+  },
+  "narrator_nom": "أَبُو هُرَيْرَةَ"
  },
  {
   "id": "H0069",
@@ -3568,7 +3699,14 @@
    "second_edition_coverage": 1.0,
    "method": "فتح الصفحة من جديد + regex + مقابلة بطبعة تانية"
   },
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعَ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/9768#p1"
+  },
+  "narrator_nom": "أَنَسُ بْنُ مَالِكٍ"
  },
  {
   "id": "H0077",
@@ -3882,7 +4020,14 @@
     "1678",
     "https://shamela.ws/book/711/5196#p1"
    ]
-  ]
+  ],
+  "lead": "سَمِعْتُ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/9793#p1"
+  },
+  "narrator_nom": "عَبْدُ اللهِ"
  },
  {
   "id": "H0083",
@@ -4227,7 +4372,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "أَنَّ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/5091#p1"
+  },
+  "narrator_nom": "أَبُو هُرَيْرَةَ"
  },
  {
   "id": "H0090",
@@ -4272,7 +4424,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعْتُ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/11133#p1"
+  },
+  "narrator_nom": "أَنَسٌ"
  },
  {
   "id": "H0091",
@@ -4503,7 +4662,14 @@
     "3259",
     "https://shamela.ws/book/1681/5109#p1"
    ]
-  ]
+  ],
+  "lead": "سَمِعْتُ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/5108#p1"
+  },
+  "narrator_nom": "أَبُو ذَرٍّ"
  },
  {
   "id": "H0096",
@@ -4593,7 +4759,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "أَنَّ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/9795#p1"
+  },
+  "narrator_nom": "أَبُو سَعِيدٍ الْخُدْرِيُّ"
  },
  {
   "id": "H0098",
@@ -4734,7 +4907,13 @@
     "6508",
     "https://shamela.ws/book/1681/9761#p1"
    ]
-  ]
+  ],
+  "lead": "عَنْ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/9760#p1"
+  }
  },
  {
   "id": "H0101",
@@ -4869,7 +5048,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعَ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/9852#p1"
+  },
+  "narrator_nom": "حَارِثَةُ بْنُ وَهْبٍ"
  },
  {
   "id": "H0104",
@@ -4914,7 +5100,13 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "عَنْ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/9853#p1"
+  }
  },
  {
   "id": "H0105",
@@ -5427,7 +5619,13 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "عَنْ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/711/558#p1"
+  }
  },
  {
   "id": "H0116",
@@ -5883,7 +6081,13 @@
     "2845",
     "https://shamela.ws/book/711/8586#p1"
    ]
-  ]
+  ],
+  "lead": "عَنْ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/711/8585#p1"
+  }
  },
  {
   "id": "H0126",
@@ -6153,7 +6357,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعْتُ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/711/8615#p1"
+  },
+  "narrator_nom": "مُسْتَوْرِدٌ أَخُو بَنِي فِهْرٍ"
  },
  {
   "id": "H0132",
@@ -6243,7 +6454,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعَ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/711/8497#p1"
+  },
+  "narrator_nom": "عَبْدُ اللهِ بْنُ عُمَرَ"
  },
  {
   "id": "H0134",
@@ -6423,7 +6641,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "أَتَيْنَا",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/5512#p1"
+  },
+  "narrator_nom": "أَبُو هُرَيْرَةَ"
  },
  {
   "id": "H0138",
@@ -6468,7 +6693,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "أَنَّ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/5514#p1"
+  },
+  "narrator_nom": "عَبْدُ اللهِ بْنُ عُمَرَ"
  },
  {
   "id": "H0139",
@@ -6603,7 +6835,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعْتُ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/10538#p1"
+  },
+  "narrator_nom": "عَبْدُ اللهِ"
  },
  {
   "id": "H0142",
@@ -6693,7 +6932,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعْتُ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/10540#p1"
+  },
+  "narrator_nom": "ابْنُ عَبَّاسٍ"
  },
  {
   "id": "H0144",
@@ -6783,7 +7029,13 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "عَنْ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/10547#p1"
+  }
  },
  {
   "id": "H0146",
@@ -6873,7 +7125,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعْتُ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/10560#p1"
+  },
+  "narrator_nom": "أَبُو هُرَيْرَةَ"
  },
  {
   "id": "H0148",
@@ -7014,7 +7273,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "أَنَّ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/10587#p1"
+  },
+  "narrator_nom": "أَنَسٌ"
  },
  {
   "id": "H0151",
@@ -7194,7 +7460,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعْتُ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/10595#p1"
+  },
+  "narrator_nom": "حُذَيْفَةُ"
  },
  {
   "id": "H0155",
@@ -7239,7 +7512,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعَ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/10605#p1"
+  },
+  "narrator_nom": "ابْنُ عُمَرَ"
  },
  {
   "id": "H0156",
@@ -7464,7 +7744,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "أَنَّ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/10628#p1"
+  },
+  "narrator_nom": "عَبْدُ اللهِ بْنُ عُمَرَ"
  },
  {
   "id": "H0161",
@@ -7554,7 +7841,13 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "عَنْ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/10631#p1"
+  }
  },
  {
   "id": "H0163",
@@ -7644,7 +7937,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "أَنَّ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/10634#p1"
+  },
+  "narrator_nom": "أَبُو سَعِيدٍ"
  },
  {
   "id": "H0165",
@@ -7734,7 +8034,13 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "عَنْ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/711/8721#p1"
+  }
  },
  {
   "id": "H0167",
@@ -7790,7 +8096,14 @@
     "2909",
     "https://shamela.ws/book/711/8749#p1"
    ]
-  ]
+  ],
+  "lead": "سَمِعَ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/711/8747#p1"
+  },
+  "narrator_nom": "أَبُو هُرَيْرَةَ"
  },
  {
   "id": "H0168",
@@ -8015,7 +8328,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "أَنَّ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/711/8818#p1"
+  },
+  "narrator_nom": "أَبُو سَعِيدٍ الْخُدْرِيُّ"
  },
  {
   "id": "H0173",
@@ -8150,7 +8470,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعَا",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/711/8854#p1"
+  },
+  "narrator_nom": "أَنَسٌ"
  },
  {
   "id": "H0176",
@@ -8420,7 +8747,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "أَنَّ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/5590#p1"
+  },
+  "narrator_nom": "أَبُو هُرَيْرَةَ"
  },
  {
   "id": "H0182",
@@ -8510,7 +8844,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "أَنَّ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/5593#p1"
+  },
+  "narrator_nom": "أَبُو هُرَيْرَةَ"
  },
  {
   "id": "H0184",
@@ -8555,7 +8896,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "أَنَّ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/1681/5606#p1"
+  },
+  "narrator_nom": "أَبُو هُرَيْرَةَ"
  },
  {
   "id": "H0185",
@@ -8780,7 +9128,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعَ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/711/7390#p1"
+  },
+  "narrator_nom": "أَبُو هُرَيْرَةَ"
  },
  {
   "id": "H0190",
@@ -9053,7 +9408,14 @@
   },
   "topic_source": "bab",
   "spans_next_page": false,
-  "other_versions": []
+  "other_versions": [],
+  "lead": "سَمِعَ",
+  "lead_check": {
+   "on": "2026-11-29",
+   "method": "الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة (source_url)، منقول حرفياً",
+   "url": "https://shamela.ws/book/711/456#p1"
+  },
+  "narrator_nom": "جَابِرُ بْنُ عَبْدِ اللهِ"
  },
  {
   "id": "H0196",
