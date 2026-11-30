@@ -86,6 +86,9 @@ def main():
     for plat in sorted(meta.linked_kinds()):
         if plat in day.get(key, {}):
             continue
+        if plat == 'instagram' and now < P.IG_SLOW_UNTIL.astimezone(now.tzinfo) and \
+                sum('instagram' in v for v in day.values()) >= 3:  # 🔒 3 ستوريز بس في اليوم (قرار محمد 2026-11-30)
+            print('⏸️ ستوري إنستجرام: 3 النهارده (الحد المؤقت)'); continue
         try:
             use, what = (alt, alt_label) if (plat == 'instagram' and alt) else (path, label)
             sid = (meta.ig_story if plat == 'instagram' else meta.fb_story)(use)
