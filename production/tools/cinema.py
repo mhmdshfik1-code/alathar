@@ -46,6 +46,16 @@ def ov_caption_multi(fmt, groups, hl):
     gs = ''.join(f'<div class="capg big" data-a="{a:.3f}" data-b="{(999 if k == len(groups) - 1 else b):.3f}" data-r="{b:.3f}" style="display:none;font-size:{style[1]}px;line-height:1.55">{wspan(x, hl)}</div>' for k, (a, b, x) in enumerate(groups))
     return f'<div class="c" style="{style[0]}">{gs}</div>' + chrome(fmt)
 
+READ_CPS = 13.0  # سرعة ظهور الكلام المكتوب في صمت = سرعة قراية مريحة (كان بيخلص في 55٪ من المشهد والباقي وقفة فاضية)
+
+def silent_timing(chars, words, t0=.4, stagger=.6):
+    """توقيت نص مكتوب في صمت: الكتابة تمشي بسرعة القراية، وبعد ما المربع يكمل وقفة قصيرة على حسب الطول (2–3.5 ث).
+    ملاحظة محمد 2026-11-30: الوقفة بعد اكتمال مربع الحديث كانت طويلة (الوسط ~9 ث)."""
+    t1 = t0 + chars / READ_CPS
+    done = t0 + (t1 - t0) * (words - 1) / max(1, words) + stagger  # آخر كلمة ظهرت كاملة (revealWords في engine.js)
+    hold = min(3.5, max(2.0, 1.5 + chars / 120))
+    return max(6.0, done + hold), {'t0': t0, 't1': t1, 'stagger': stagger}
+
 def ov_hadith(fmt, h, part, text):
     fs = D._hfont(text, fmt) + (8 if fmt == 'reel' else 12)
     lead = f'<span class="w sand">{D.lead(h).strip()}</span> ' if (D.lead(h) and h['text'].startswith(text[:30])) else ''
@@ -184,20 +194,22 @@ class Cine:
                     sh('ffmpeg', '-y', '-i', wav, '-ss', f'{t0:.3f}', '-t', f'{seg_d:.3f}', piece); t0 += seg_d
                     self.sub_split(spoken((D.lead(h) if k == 0 else '') + p), seg_d + 1.4, 0.15)
                     self.clip('manuscript', seg_d + 1.4, ov_hadith(f, h, lab, p), piece, None, t0=.3, t1=seg_d * .95, stagger=.4, fin=.2, fout=.15)
-                else:  # مكتوب في صمت (قرار محمد 2026-11-26): وقت قراية ~12 حرف/ثانية
-                    rd = max(6.0, len(p) / 12 + 2)
+                else:  # مكتوب في صمت (قرار محمد 2026-11-26)
+                    n = len(p.split()) + (1 if D.lead(h) and h['text'].startswith(p[:30]) else 0)
+                    rd, tm = silent_timing(len(p), n)
                     self.sub_split(spoken((D.lead(h) if k == 0 else '') + p), rd, 0.4)
-                    self.clip('manuscript', rd, ov_hadith(f, h, lab, p), None, None, t0=.4, t1=rd * .55, stagger=.6)
+                    self.clip('manuscript', rd, ov_hadith(f, h, lab, p), None, None, **tm)
         elif typ == 'history':
             r = self.hist[s['id']]; self.used_r.append(r)
             # نفس قاعدة الأحاديث (2026-11-26): لو فحص النطق فشل، الرواية تتعرض مكتوبة في صمت
             wav, d, rep = self.tts_checked('رِوَايَةٌ تَارِيخِيَّةٌ. ' + r['text']); self.pron[s['id']] = rep
-            if rep.get('decision') != 'audio':
-                wav, d = None, max(6.0, len(r['text']) / 12 + 2)
+            tm = {}
+            if rep.get('decision') != 'audio':  # مكتوب في صمت: نفس توقيت الحديث المكتوب (الوقفة بعد الكتابة قصيرة)
+                rd, tm = silent_timing(len(r['text']), len(r['text'].split())); wav, d = None, rd - 1.2
             inner = (f'<div class="panel" style="padding:44px 50px"><div class="tag" style="font-size:30px;margin-bottom:24px">رواية تاريخية — مش حديث</div>'
                      f'<div id="tx" class="hadith" style="font-size:{D._hfont(r["text"], "reel" if f=="reel" else "long")}px">{wspan(r["text"])}</div>'
                      f'<div class="sand" style="font-size:28px;margin-top:22px">{e(r["book"])} · ج{e(str(r["juz"]))} ص{e(str(r["page"]))}</div></div>')
-            self.clip('ruins', d + 1.2, ov_center(f, inner), wav, 'رواية تاريخية — مش حديث: ' + r['text'], t1=d * .9)
+            self.clip('ruins', d + 1.2, ov_center(f, inner), wav, 'رواية تاريخية — مش حديث: ' + r['text'], **(tm or {'t1': d * .9}))
         elif typ == 'ayah':
             a = s; self.used_a.append(a)
             if not a.get('audio') or not os.path.exists(a['audio']):
