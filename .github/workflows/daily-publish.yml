@@ -35,6 +35,8 @@ jobs:
       - uses: actions/checkout@v5
       - name: ربط المسار
         run: sudo mkdir -p /mnt && sudo ln -sfn "$GITHUB_WORKSPACE" /mnt/project-files
+      - name: ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
       - name: النشر
         run: python3 ci/publish.py ${{ inputs.date && format('--date {0}', inputs.date) || '' }} ${{ inputs.dry && '--dry' || '' }}
       - name: حفظ الحالة

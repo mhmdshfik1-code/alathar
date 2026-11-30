@@ -174,6 +174,21 @@ def youtube_thumb(video_id, jpg):
         raise SystemExit(f'thumbnails.set {e.code}: {e.read().decode("utf-8", "replace")[:400]}')
 
 
+def youtube_find(title):
+    """آخر 50 رفعة على القناة (كوتا 2 وحدة): لو فيه فيديو بنفس العنوان بالظبط يرجّعه."""
+    try:
+        ch, _ = api('GET', 'https://www.googleapis.com/youtube/v3/channels?part=contentDetails&mine=true')
+        up = ch['items'][0]['contentDetails']['relatedPlaylists']['uploads']
+        r, _ = api('GET', f'https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,status&maxResults=50&playlistId={up}')
+    except Exception as e:
+        print('⚠️ youtube_find:', str(e)[:200]); return None
+    for x in r.get('items', []):
+        if x['snippet']['title'] == title[:100]:
+            print('يوتيوب: الفيديو ده اترفع قبل كده، مش هنرفعه تاني:', x['snippet']['resourceId']['videoId'])
+            return {'id': x['snippet']['resourceId']['videoId'], 'status': x.get('status', {})}
+    return None
+
+
 def youtube_stats(ids):
     r, _ = api('GET', 'https://www.googleapis.com/youtube/v3/videos?part=statistics,status,snippet&id=' + ','.join(ids))
     return {x['id']: {**x['statistics'], 'privacy': x['status']['privacyStatus'], 'thumbs': list(x['snippet'].get('thumbnails', {}))} for x in r.get('items', [])}

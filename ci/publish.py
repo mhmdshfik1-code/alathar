@@ -115,7 +115,10 @@ def cover_of(i):
             f = fetch(i['tag'], [n], i['dir'])[0]
             if f.suffix == '.png':
                 j = f.with_suffix('.jpg')
-                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-q:v', '3', str(j)], check=True); f = j
+                try:
+                    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-q:v', '3', str(j)], check=True); f = j
+                except (OSError, subprocess.CalledProcessError) as ex:
+                    print('⚠️ تحويل التامبنيل:', ex); return None
             return f
     return None
 
@@ -140,7 +143,8 @@ def yt_upload(i, st, report, L, when=None):
     if L.get('drive') and pdf.exists():
         pdir = gapi.drive_folder('PDF التخريجات', gapi.drive_folder('الأثر — الحزم اليومية')['id'])
         pdf_url = gapi.drive_public_link(pdf, pdir['id'])
-    v = gapi.youtube_upload(mp4, title, caption(ep, pdf_url=pdf_url, credits=cred.read_text(encoding='utf-8') if cred.exists() else None),
+    old = gapi.youtube_find(title)  # اترفع قبل كده في تشغيل وقع قبل ما يحفظ الحالة؟ ماترفعهوش تاني
+    v = old or gapi.youtube_upload(mp4, title, caption(ep, pdf_url=pdf_url, credits=cred.read_text(encoding='utf-8') if cred.exists() else None),
                             privacy='public', short=ep['format'] == 'reel',
                             publish_at=when.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ') if when else None)
     now = dt.datetime.now(KW).isoformat(timespec='minutes')
