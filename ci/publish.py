@@ -192,6 +192,9 @@ def rolling_reels(items, st, report, now=None):
             why = 'كوتا يوتيوب النهارده خلصت (أو محجوزة للحلقة الطويلة)'
         if why:
             report.append(f'⏸️ ريل {plat}: {why}'); continue
+        left = [x for x in left if f"{x['id']}.mp4" in x['assets']]  # الرندر لسه شغال على الدفعة = مستني الفيديو
+        if not left:
+            report.append(f'⏸️ ريل {plat}: مفيش ريل متريندر جاهز'); continue
         i = left[0]
         cov = cover_of(i)
         if not cov:

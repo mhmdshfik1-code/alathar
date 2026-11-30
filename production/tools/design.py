@@ -80,15 +80,26 @@ def narration(fmt, caption, bg=None):
 
 def takhrij_line(h):
     # الراوي في البنك منقول بصيغة «عن فلان» (مجرور)، فبنكتبه «عن أبي هريرة» مش «الراوي: أبي هريرة»
-    who = f'عَنْ {h["narrator"]}' if lead(h) else f'الراوي: {h["narrator"]}'
+    who = narrator_line(h)
     return f'{h["book"]} · رقم {h["number"]} · {who}'
+
+def narrator_line(h):
+    """«عَنْ أَبِي هُرَيْرَةَ» لو الاسم مجرور، وإلا «الراوي: …» (مايتكتبش «عن أبا ذر»)."""
+    import re
+    w = h['narrator'].split()[0]; core = re.sub('[\u064B-\u0652]+$', '', w); tail = w[len(core):]
+    gen = w.startswith(('أَبِي', 'أَبِى')) or '\u0650' in tail or '\u064D' in tail or (h.get('lead') or '').strip() in ('عَنْ',)
+    return f'عَنْ {h["narrator"]}' if gen else f'الراوي: {h.get("narrator_nom") or h["narrator"]}'
 
 def grade_line(h):
     return f'الحكم: {h["grade"]} — {h["graded_by"]}'
 
 def lead(h):
-    """البنك بينقل النص من اسم الصحابي كما في المصدر. لو أول كلمة مجرورة («أَبِي هُرَيْرَةَ»، «أَنَسٍ») بنزود «عَنْ» برّه النص بلون مختلف (مش جزء من الاقتباس)."""
+    """🔒 2026-11-29: لو البنك فيه "lead" (الكلام اللي قبل النص مباشرة في نفس صفحة الشاملة، منقول حرفياً ومتفحوص) بيتكتب هو
+    («سَمِعْتُ أَبَا ذَرٍّ…»، «أَنَّ أَبَا هُرَيْرَةَ…») علشان النص مايبدأش باسم منصوب مقطوع.
+    البنك بينقل النص من اسم الصحابي كما في المصدر. لو أول كلمة مجرورة («أَبِي هُرَيْرَةَ»، «أَنَسٍ») بنزود «عَنْ» برّه النص بلون مختلف (مش جزء من الاقتباس)."""
     import re
+    if h.get('lead'):
+        return h['lead'] + ' '
     w = h['text'].strip().split()[0] if h['text'].strip() else ''
     core = re.sub('[\u064B-\u0652]+$', '', w)
     tail = w[len(core):]

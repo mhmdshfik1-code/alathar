@@ -17,6 +17,14 @@ def is_gen(h):
         return h['narrator'].startswith(('أَبِي', 'أَبِى'))
 
 
+def _who(h):
+    try:
+        import design
+        return design.narrator_line(h)
+    except Exception:
+        return f"عَنْ {h['narrator']}" if is_gen(h) else f"الراوي: {h['narrator']}"
+
+
 def bank():
     return {r['id']: r for r in json.load(open(ROOT / 'bank' / 'hadith.json', encoding='utf-8'))}
 
@@ -34,7 +42,7 @@ def caption(ep, pdf_url=None, credits=None, extra=None):
     if ep.get('format') == 'carousel' and ep.get('lesson'):
         lines += [ep['lesson'], '']
     for h in hs:
-        who = f"عَنْ {h['narrator']}" if is_gen(h) else f"الراوي: {h['narrator']}"
+        who = _who(h)
         lines.append(f"📜 {h['book']} · رقم {h['number']} · {who} — الحكم: {h['grade']} ({h['graded_by']})")
         lines.append(f"🔗 {h.get('dorar_url') or h['source_url']}")
         lines.append(f"✅ تاريخ التحقق: {h['verified_on']}")
