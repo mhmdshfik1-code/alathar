@@ -49,9 +49,14 @@ def fetch(tag, names, dest):
     return [dest / n for n in names]
 
 
+QA_BLOCKED = []  # اللي مراجع الجودة (ci/qa.py) وقفه في التشغيل ده
+
+
 def ready_items(tmp):
-    """كل محتوى عدّى المراجعات التلاتة والجودة، من كل الـ Releases (الأحدث الأول)."""
-    out = []
+    """كل محتوى عدّى المراجعات التلاتة والجودة ≥ 8 ومراجع الجودة الدائم (qa*.json)، من كل الـ Releases (الأحدث الأول).
+    🔒 2026-11-30 (طلب محمد «مراقب ومراجع على المحتوى»): أي محتوى مالوش حكم «pass» من ci/qa.py مايتنشرش.
+    لو نفس الـ id اترندر تاني في Release أحدث (إعادة رندر بعد تصليح)، الأحدث اللي عدّى هو اللي بيتنشر."""
+    out, seen = [], set(); QA_BLOCKED.clear()
     for r in releases():
         assets = {a['name'] for a in r['assets']}
         if not {'review.json', 'plan.json'} <= assets:
@@ -60,12 +65,27 @@ def ready_items(tmp):
         rv, plan = [json.loads(p.read_text(encoding='utf-8')) for p in fetch(r['tag_name'], ['review.json', 'plan.json'], d)]
         if not rv.get('pass'):
             continue
+        qa = {}
+        for qn in sorted(a for a in assets if a.startswith('qa') and a.endswith('.json')):
+            qa.update(json.loads(fetch(r['tag_name'], [qn], d)[0].read_text(encoding='utf-8')).get('items', {}))
         for name, res in rv['episodes'].items():
             eid = pathlib.Path(name).stem
-            if not res.get('pass') or plan.get('quality', {}).get(eid, 0) < MIN_Q or f'{eid}.json' not in assets:
+            if eid in seen or not res.get('pass') or plan.get('quality', {}).get(eid, 0) < MIN_Q or f'{eid}.json' not in assets:
                 continue
+            q = qa.get(eid)
+            if not q or not q.get('pass'):
+                why = 'مستني مراجع الجودة' if not q else '؛ '.join(n['msg'] for n in q['notes'] if n['level'] == 'block')[:300]
+                QA_BLOCKED.append(f"{eid} ({r['tag_name']}): {why}")
+                continue
+            seen.add(eid)
             day = next((k for k, v in plan.get('schedule', {}).items() if eid in v or name in v), None)
             out.append({'id': eid, 'tag': r['tag_name'], 'day': day, 'assets': sorted(a for a in assets if a.startswith(eid)), 'dir': d})
+    blocked = [b for b in QA_BLOCKED if b.split(' ')[0] not in seen]
+    if blocked:
+        msg = f'⛔ مراجع الجودة موقف {len(blocked)}:\n' + '\n'.join(f'- {b}' for b in blocked[:40])
+        print(msg)
+        if os.environ.get('GITHUB_STEP_SUMMARY'):
+            open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('### مراجع الجودة\n' + msg + '\n')
     return out
 
 
@@ -165,7 +185,10 @@ def _long_hold(items, st, now):
 
 def reel_queue(items):
     """كل الريلز الجاهزة بالترتيب (يوم الجدول ثم الرقم)، من غير ما نتقيد بالتاريخ."""
-    rs = {i['id']: i for i in items if i['id'].startswith('R-')}
+    rs = {}
+    for i in items:  # الأحدث الأول (ready_items بيرجّع كل id مرة واحدة)
+        if i['id'].startswith('R-'):
+            rs.setdefault(i['id'], i)
     return sorted(rs.values(), key=lambda i: (i['day'] or '9999', i['id']))
 
 

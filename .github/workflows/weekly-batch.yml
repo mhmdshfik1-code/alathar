@@ -25,6 +25,10 @@ on:
       limit:
         description: أقصى عدد حلقات تترندر (0 = الكل)
         default: '0'
+      skip_published:
+        description: إعادة رندر — سيب اللي اتنشر خلاص على المنصات التلاتة
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -135,8 +139,16 @@ jobs:
         run: |
           echo "الأنوية: $(nproc)"
           . ~/athar-venv/bin/activate
-          python ci/render_batch.py "$BATCH" out/ --only "${{ matrix.part }}" --limit "${{ inputs.limit || '0' }}"
+          python ci/render_batch.py "$BATCH" out/ --only "${{ matrix.part }}" --limit "${{ inputs.limit || '0' }}" ${{ inputs.skip_published && '--skip-published' || '' }}
           mv out/timing.json "out/timing-${{ matrix.part == 'long' && 'long' || 'reels' }}.json"
+      # 🔒 2026-11-30 (طلب محمد): مراجع جودة دائم على النص والصوت والمونتاج والترجمة والكافر والكابشن.
+      # أي «block» = المحتوى ده مايتنشرش (publish.py بيعدّيه وبينزّل اللي بعده). التقرير بيترفع مع الفيديوهات.
+      - name: مراجع الجودة الدائم (ci/qa.py)
+        if: matrix.part != 'long' || (inputs.render || 'all') == 'all'
+        run: |
+          . ~/athar-venv/bin/activate && pip install -q pillow
+          python ci/qa.py out/ --src "$BATCH" reserve --out "out/qa-${{ matrix.part == 'long' && 'long' || 'reels' }}.json" | tee qa.txt
+          { echo '### مراجع الجودة'; echo '```'; cat qa.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: رفع على Release الأسبوع
         if: matrix.part != 'long' || (inputs.render || 'all') == 'all'
         env:

@@ -15,4 +15,7 @@ T=$(mktemp -d); cp -r ci/fixtures/. "$T"/
 python3 ci/reviews.py "$T/good" >/dev/null
 if python3 ci/reviews.py "$T/bad" >/dev/null; then echo "الحلقة الغلط عدّت! المراجعة بايظة"; exit 1; fi
 python3 ci/reviews.py "$T/bad" --reserve "$T/reserve" >/dev/null
+echo "== مراجع الجودة الدائم (النص)"
+python3 ci/qa.py "$T/good" --text >/dev/null
+if python3 ci/qa.py "$T/bad" --text >/dev/null; then echo "الحلقة الغلط عدّت مراجع الجودة! المراجع بايظ"; exit 1; fi
 echo "كله سليم"
