@@ -70,12 +70,23 @@ def whoami():
     print(json.dumps(out, ensure_ascii=False)); return out
 
 
+def paused():
+    """منصات واقفة مؤقتاً (vault/pause.json: {"instagram": "2026-12-02T12:40+00:00"}). 2026-11-30: إنستجرام قيّد الحساب
+    (code 4، subcode 2207051 «نحن نقيد بعض الأنشطة») فوقّفنا كل النشر عليه لحد الميعاد — الإعادة بتزوّد التقييد."""
+    import datetime as dt
+    f = ROOT / 'vault' / 'pause.json'
+    if not f.exists():
+        return set()
+    now = dt.datetime.now(dt.timezone.utc)
+    return {k for k, until in json.loads(f.read_text()).items() if dt.datetime.fromisoformat(until) > now}
+
+
 def linked_kinds():
     try:
         v = vault()
     except Exception:
         return set()
-    return {k for k, ok in (('facebook', v.get('page_token')), ('instagram', v.get('ig_id'))) if ok}
+    return {k for k, ok in (('facebook', v.get('page_token')), ('instagram', v.get('ig_id'))) if ok} - paused()
 
 
 def _rupload(url, path, token):
