@@ -108,7 +108,13 @@ def _ig_wait(cid, tok, limit=600):
 
 def _ig_publish(cid, tok, ig):
     _ig_wait(cid, tok)
-    mid = call('POST', f'{ig}/media_publish', data={'creation_id': cid, 'access_token': tok})['id']
+    try:
+        mid = call('POST', f'{ig}/media_publish', data={'creation_id': cid, 'access_token': tok})['id']
+    except SystemExit:
+        # 2026-11-30: media_publish رجّع 2207051 والبوست نزل فعلاً — نتأكد قبل ما نعتبره فشل (علشان مايتنشرش مرتين)
+        if call('GET', cid, {'fields': 'status_code', 'access_token': tok}).get('status_code') != 'PUBLISHED':
+            raise
+        mid = call('GET', f'{ig}/media', {'fields': 'id', 'limit': 1, 'access_token': tok})['data'][0]['id']
     return call('GET', mid, {'fields': 'permalink', 'access_token': tok}).get('permalink') or mid
 
 
