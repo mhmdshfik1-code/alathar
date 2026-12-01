@@ -148,6 +148,14 @@
    "privacy": "public",
    "first": false,
    "thumb": false
+  },
+  "R-2026-11-30-5": {
+   "url": "https://youtu.be/8pZfGNEdsNU",
+   "at": "2026-12-01T03:37+03:00",
+   "up": "2026-12-01T03:37+03:00",
+   "privacy": "public",
+   "first": false,
+   "thumb": false
   }
  },
  "facebook": {
@@ -287,6 +295,13 @@
    "url": "https://www.facebook.com/reel/1489245283182895",
    "at": "2026-12-01T00:36+03:00",
    "up": "2026-12-01T00:36+03:00",
+   "first": false,
+   "cover": true
+  },
+  "R-2026-12-01-2": {
+   "url": "https://www.facebook.com/reel/1678114324051554",
+   "at": "2026-12-01T03:37+03:00",
+   "up": "2026-12-01T03:37+03:00",
    "first": false,
    "cover": true
   }
@@ -611,6 +626,13 @@
      "what": "R-2026-12-01-4",
      "id": "1153444403900932",
      "at": "2026-12-01T00:37+03:00"
+    }
+   },
+   "1": {
+    "facebook": {
+     "what": "C-2026-12-01 شريحة 2",
+     "id": "989894543795676",
+     "at": "2026-12-01T03:37+03:00"
     }
    }
   }
