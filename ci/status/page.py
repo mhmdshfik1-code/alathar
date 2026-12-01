@@ -47,6 +47,7 @@ table{{border-collapse:collapse;width:100%;font-size:15px}}th,td{{border-bottom:
 <div class="band">
 <h1>حالة الأثر — لمجلس الإدارة</h1>
 <div class="mute">تقرير {e(S["date"])} · آخر 24 ساعة · «—» يعني رقم مش معروف لسه</div>
+{('<div class="n" style="margin-top:14px"><span>الوضع (ق-004): ' + e(S["setup"]) + '</span></div>') if S.get("setup") else ''}
 <h2>الأرقام</h2>
 <div class="mute">المتابعين</div>
 <div class="grid">{fol}</div>
