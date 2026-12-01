@@ -4,7 +4,8 @@
   "2026-11-28": "https://drive.google.com/drive/folders/1r-P2rUTSPvAKIE17AtInFTXRAiQ4_h3q",
   "2026-11-29": "https://drive.google.com/drive/folders/1-UPsFo8YrNb1c_M4gj7kCg2tat1k7kFW",
   "2026-11-30": "https://drive.google.com/drive/folders/1Y4gBmIZVlck23ZQr7kFWg-BvOcDf67Ba",
-  "2026-12-01": "https://drive.google.com/drive/folders/1k5vstfjjYg6Jlb6wUdunNIxuO7db6VAM"
+  "2026-12-01": "https://drive.google.com/drive/folders/1k5vstfjjYg6Jlb6wUdunNIxuO7db6VAM",
+  "2026-12-02": "https://drive.google.com/drive/folders/1lYX3ilEcXsHThqBVkYvyKewdDmJSmQgf"
  },
  "youtube": {
   "R-LAUNCH-1": {
@@ -187,6 +188,14 @@
    "at": "2026-12-02T00:37+03:00",
    "up": "2026-12-02T00:37+03:00",
    "privacy": "public",
+   "first": false,
+   "thumb": false
+  },
+  "L-S3-E01": {
+   "url": "https://youtu.be/ZBFajZEKvDY",
+   "at": "2026-12-02T18:20+03:00",
+   "up": "2026-12-02T01:05+03:00",
+   "privacy": "private",
    "first": false,
    "thumb": false
   }
