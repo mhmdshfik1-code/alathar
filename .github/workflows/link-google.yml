@@ -20,7 +20,17 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: الربط (مستني موافقة محمد)
-        run: python3 ci/gapi.py link ${{ inputs.kind }}
+        run: |
+          # الكود بيتكتب في vault/link_code.txt ويترفع فوراً علشان يتقري وإحنا مستنيين (اللوج مش بيتقري غير بعد ما الشغلانة تخلص)
+          git config user.name "athar-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 -u ci/gapi.py link ${{ inputs.kind }} > link.log 2>&1 &
+          pid=$!
+          for i in $(seq 1 30); do grep -q LINK_CODE link.log && break; sleep 2; done
+          grep LINK_CODE link.log | head -1 > vault/link_code.txt || true
+          git add vault/link_code.txt && git commit -qm "كود ربط جوجل (مؤقت)" && git pull -q --rebase && git push -q || true
+          wait $pid; rc=$?; cat link.log
+          git rm -q vault/link_code.txt && git commit -qm "شيل كود الربط" && git pull -q --rebase && git push -q || true
+          exit $rc
       - name: تأكيد
         run: python3 ci/gapi.py whoami | tee -a "$GITHUB_STEP_SUMMARY"
       - name: صفحة سياسة الخصوصية (Google Doc)
