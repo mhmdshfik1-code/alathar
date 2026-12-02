@@ -70,12 +70,23 @@ def whoami():
     print(json.dumps(out, ensure_ascii=False)); return out
 
 
+def paused():
+    """منصات واقفة مؤقتاً (vault/pause.json: {"instagram": "2026-12-02T12:40+00:00"}). 2026-11-30: إنستجرام قيّد الحساب
+    (code 4، subcode 2207051 «نحن نقيد بعض الأنشطة») فوقّفنا كل النشر عليه لحد الميعاد — الإعادة بتزوّد التقييد."""
+    import datetime as dt
+    f = ROOT / 'vault' / 'pause.json'
+    if not f.exists():
+        return set()
+    now = dt.datetime.now(dt.timezone.utc)
+    return {k for k, until in json.loads(f.read_text()).items() if dt.datetime.fromisoformat(until) > now}
+
+
 def linked_kinds():
     try:
         v = vault()
     except Exception:
         return set()
-    return {k for k, ok in (('facebook', v.get('page_token')), ('instagram', v.get('ig_id'))) if ok}
+    return {k for k, ok in (('facebook', v.get('page_token')), ('instagram', v.get('ig_id'))) if ok} - paused()
 
 
 def _rupload(url, path, token):
@@ -97,7 +108,13 @@ def _ig_wait(cid, tok, limit=600):
 
 def _ig_publish(cid, tok, ig):
     _ig_wait(cid, tok)
-    mid = call('POST', f'{ig}/media_publish', data={'creation_id': cid, 'access_token': tok})['id']
+    try:
+        mid = call('POST', f'{ig}/media_publish', data={'creation_id': cid, 'access_token': tok})['id']
+    except SystemExit:
+        # 2026-11-30: media_publish رجّع 2207051 والبوست نزل فعلاً — نتأكد قبل ما نعتبره فشل (علشان مايتنشرش مرتين)
+        if call('GET', cid, {'fields': 'status_code', 'access_token': tok}).get('status_code') != 'PUBLISHED':
+            raise
+        mid = call('GET', f'{ig}/media', {'fields': 'id', 'limit': 1, 'access_token': tok})['data'][0]['id']
     return call('GET', mid, {'fields': 'permalink', 'access_token': tok}).get('permalink') or mid
 
 

@@ -113,6 +113,15 @@ def linked():
 YT_DAILY_UPLOADS = 6
 REELS_PER_DAY = 5  # البنك: 150 حديث يصلح لريل ÷ 28 يوم من غير تكرار = 5.36 في اليوم (محسوبة 2026-11-27)
 MIN_GAP = dt.timedelta(minutes=120)
+# 🔒 قرار محمد 2026-11-30 (كارت، بعد تقييد إنستجرام): إنستجرام بس ريلين في اليوم + كاروسيل + 3 ستوريز لمدة أسبوعين بعد التقييد
+IG_SLOW_UNTIL = dt.datetime(2026, 12, 16, 12, 42, tzinfo=dt.timezone.utc)
+IG_REELS_PER_DAY, IG_MIN_GAP = 2, dt.timedelta(hours=6)
+
+
+def limits(plat, now):
+    if plat == 'instagram' and now < IG_SLOW_UNTIL:
+        return IG_REELS_PER_DAY, IG_MIN_GAP
+    return REELS_PER_DAY, MIN_GAP
 RESERVE = 2
 PT = dt.timezone(dt.timedelta(hours=-8))  # يوم كوتا يوتيوب (PST؛ في الصيف PDT ساعة فرق، فبنحسبها على الأحوط)
 
@@ -211,10 +220,13 @@ def rolling_reels(items, st, report, now=None):
         why = None
         if len(left) <= RESERVE:
             why = f'فاضل {len(left)} بس (الاحتياطي {RESERVE})'
-        elif last and now - last < MIN_GAP:
+        per_day, gap = limits(plat, now)
+        if why:
+            pass
+        elif last and now - last < gap:
             why = f'آخر ريل من {int((now - last).total_seconds() // 60)} دقيقة'
-        elif today_n >= REELS_PER_DAY:
-            why = f'{today_n} ريلز النهارده (الحد {REELS_PER_DAY})'
+        elif today_n >= per_day:
+            why = f'{today_n} ريلز النهارده (الحد {per_day})'
         elif plat == 'youtube' and yt_quota_left(st) <= _long_hold(items, st, now):
             why = 'كوتا يوتيوب النهارده خلصت (أو محجوزة للحلقة الطويلة)'
         if why:
