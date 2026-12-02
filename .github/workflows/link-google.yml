@@ -28,7 +28,7 @@ jobs:
           for i in $(seq 1 30); do grep -q LINK_CODE link.log && break; sleep 2; done
           grep LINK_CODE link.log | head -1 > vault/link_code.txt || true
           git add vault/link_code.txt && git commit -qm "كود ربط جوجل (مؤقت)" && git pull -q --rebase && git push -q || true
-          wait $pid; rc=$?; cat link.log
+          rc=0; wait $pid || rc=$?; cat link.log
           git rm -q vault/link_code.txt && git commit -qm "شيل كود الربط" && git pull -q --rebase && git push -q || true
           exit $rc
       - name: تأكيد
