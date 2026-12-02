@@ -80,7 +80,7 @@ class Cine:
         self.hist = {r['id']: r for r in (hist if isinstance(hist, list) else hist.get('items', []))}
         self.clips, self.srt, self.t, self.k = [], [], 0.0, 0
         self.used_h, self.used_r, self.used_a, self.pron = [], [], [], {}
-        self.credits = []; self.wavs = []
+        self.credits = []; self.wavs = []; self.timeline = []; self.reveal = []
 
     def clip(self, scene, dur, overlay, audio=None, caption=None, adelay=150, **kw):
         dur = round(dur * FPS) / FPS  # المدة على شبكة الفريمات علشان الصوت والصورة مايفلتوش
@@ -197,6 +197,7 @@ class Cine:
                 else:  # مكتوب في صمت (قرار محمد 2026-11-26)
                     n = len(p.split()) + (1 if D.lead(h) and h['text'].startswith(p[:30]) else 0)
                     rd, tm = silent_timing(len(p), n)
+                    self.reveal.append({'at': round(self.t, 2), 'dur': round(rd, 2), 'hold': round(rd - (tm['t0'] + (tm['t1'] - tm['t0']) * (n - 1) / max(1, n) + tm['stagger']), 2)})
                     self.sub_split(spoken((D.lead(h) if k == 0 else '') + p), rd, 0.4)
                     self.clip('manuscript', rd, ov_hadith(f, h, lab, p), None, None, **tm)
         elif typ == 'history':
@@ -206,6 +207,8 @@ class Cine:
             tm = {}
             if rep.get('decision') != 'audio':  # مكتوب في صمت: نفس توقيت الحديث المكتوب (الوقفة بعد الكتابة قصيرة)
                 rd, tm = silent_timing(len(r['text']), len(r['text'].split())); wav, d = None, rd - 1.2
+                n = len(r['text'].split())
+                self.reveal.append({'at': round(self.t, 2), 'dur': round(rd, 2), 'hold': round(rd - (tm['t0'] + (tm['t1'] - tm['t0']) * (n - 1) / max(1, n) + tm['stagger']), 2)})
             inner = (f'<div class="panel" style="padding:44px 50px"><div class="tag" style="font-size:30px;margin-bottom:24px">رواية تاريخية — مش حديث</div>'
                      f'<div id="tx" class="hadith" style="font-size:{D._hfont(r["text"], "reel" if f=="reel" else "long")}px">{wspan(r["text"])}</div>'
                      f'<div class="sand" style="font-size:28px;margin-top:22px">{e(r["book"])} · ج{e(str(r["juz"]))} ص{e(str(r["page"]))}</div></div>')
@@ -230,7 +233,11 @@ class Cine:
             raise SystemExit(f'نوع مقطع مش معروف: {typ}')
 
     def build(self):
-        for s in self.ep['segments']: self.seg(s)
+        for s in self.ep['segments']:  # الخط الزمني لكل مقطع (لمراجع الجودة ci/qa.py)
+            t0 = self.t; self.reveal = []; self.seg(s)
+            self.timeline.append({'type': s['type'], 'id': s.get('id'), 'start': round(t0, 2), 'end': round(self.t, 2),
+                                  'voiced': (self.pron.get(s.get('id')) or {}).get('decision') == 'audio' if s['type'] in ('hadith', 'history') else None,
+                                  'silent_text': self.reveal or None})
         lst = self.tmp / 'list.txt'; lst.write_text(''.join(f"file '{c}'\n" for c in self.clips))
         name = self.ep['id']; mp4 = self.out / f'{name}.mp4'
         vcat = self.tmp / 'v.mp4'; acat = self.tmp / 'a.wav'; al = self.tmp / 'al.txt'
@@ -242,6 +249,7 @@ class Cine:
         def ts(x): return f'{int(x//3600):02d}:{int(x%3600//60):02d}:{int(x%60):02d},{int(x*1000%1000):03d}'
         (self.out / f'{name}.srt').write_text('\n'.join(f'{i+1}\n{ts(a)} --> {ts(b)}\n{c}\n' for i, (a, b, c) in enumerate(self.srt)))
         (self.out / f'{name}.pron.json').write_text(json.dumps(self.pron, ensure_ascii=False, indent=1))
+        (self.out / f'{name}.timeline.json').write_text(json.dumps({'tool': 'cinema-2026-11-30', 'segments': self.timeline}, ensure_ascii=False, indent=1))
         total = duration(str(mp4)); lim = {'long': (480, 900), 'reel': (45, 75)}[self.fmt]
         print(f'{mp4} {total:.1f}s' + ('' if lim[0] <= total <= lim[1] else f' ⚠️ برّه المدة المطلوبة {lim}'))
         if self.credits:  # نسب الصور (CC BY لازم) — بيتحط في الوصف

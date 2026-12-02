@@ -1,0 +1,55 @@
+# مراجع الجودة الدائم على Releases موجودة (اللي اترندرت قبل ما المراجع يتعمل، أو بعد تعديل قواعده).
+# 🔒 2026-11-30 طلب محمد: «مراقب ومراجع على المحتوى». publish.py مابينشرش أي حاجة مالهاش حكم pass في qa*.json.
+name: مراجع الجودة
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: اسم الـ Release (فاضي = كل اللي مالوش تقرير)
+        default: ''
+      force:
+        description: يعيد المراجعة حتى لو فيه تقرير
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qa
+  cancel-in-progress: false
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - name: ربط المسار
+        run: sudo mkdir -p /mnt && sudo ln -sfn "$GITHUB_WORKSPACE" /mnt/project-files
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: الأدوات
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && python3 -m pip install -q pillow
+      - name: المراجعة ورفع التقرير
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          R="$GITHUB_REPOSITORY"
+          tags="$TAG"
+          [ -n "$tags" ] || tags=$(gh api "repos/$R/releases?per_page=50" --jq '.[].tag_name' | grep '^batch-')
+          for tag in $tags; do
+            names=$(gh api "repos/$R/releases/tags/$tag" --jq '.assets[].name')
+            if echo "$names" | grep -q '^qa.*\.json$' && [ "$FORCE" != "true" ]; then echo "⏭️ $tag عنده تقرير"; continue; fi
+            echo "$names" | grep -q '^review.json$' || continue
+            d="rel/$tag"; mkdir -p "$d"
+            gh release download "$tag" -R "$R" -D "$d" -p '*.json' -p '*.srt' -p '*-cover.jpg' -p '*-thumb.png' -p '*.mp4' -p '*-[0-9].png' -p '*-caption.txt' --skip-existing
+            python3 ci/qa.py "$d" --out "$d/qa-backfill.json" | tee "qa-$tag.txt"
+            gh release upload "$tag" "$d/qa-backfill.json" --clobber
+            { echo "### مراجع الجودة — $tag"; echo '```'; cat "qa-$tag.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            rm -rf "$d"
+          done
