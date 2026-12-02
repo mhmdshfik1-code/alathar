@@ -1,0 +1,11 @@
+name: url-check
+on:
+  workflow_dispatch:
+    inputs:
+      urls: {description: 'روابط مفصولة بمسافة', required: true}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - env: {URLS: '${{ inputs.urls }}'}
+        run: for u in $URLS; do echo "URL $u $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -m 20 "$u")"; done
