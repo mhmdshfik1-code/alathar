@@ -5,7 +5,7 @@
   python3 ci/meta.py link   ← بياخد META_TOKEN (توكن System User أو توكن مستخدم) من البيئة، ويطلّع توكن الصفحة ورقم إنستجرام ويحفظهم
   python3 ci/meta.py whoami ← اسم الصفحة ويوزر إنستجرام
 """
-import json, os, sys, time, pathlib, subprocess, urllib.request, urllib.parse, urllib.error
+import datetime, json, os, sys, time, pathlib, subprocess, urllib.request, urllib.parse, urllib.error
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VAULT = ROOT / 'vault' / 'meta.enc'
@@ -108,13 +108,22 @@ def _ig_wait(cid, tok, limit=600):
 
 def _ig_publish(cid, tok, ig):
     _ig_wait(cid, tok)
+    t0 = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(seconds=30)
     try:
         mid = call('POST', f'{ig}/media_publish', data={'creation_id': cid, 'access_token': tok})['id']
     except SystemExit:
         # 2026-11-30: media_publish رجّع 2207051 والبوست نزل فعلاً — نتأكد قبل ما نعتبره فشل (علشان مايتنشرش مرتين)
-        if call('GET', cid, {'fields': 'status_code', 'access_token': tok}).get('status_code') != 'PUBLISHED':
+        # 2026-12-02: اتكرر وحالة الكونتينر ماكانتش PUBLISHED لسه ساعتها → نستنى شوية، وكمان نشوف آخر بوست على الحساب لو نازل من دقايق
+        mid = None
+        for _ in range(6):
+            if call('GET', cid, {'fields': 'status_code', 'access_token': tok}).get('status_code') == 'PUBLISHED':
+                mid = call('GET', f'{ig}/media', {'fields': 'id', 'limit': 1, 'access_token': tok})['data'][0]['id']; break
+            last = call('GET', f'{ig}/media', {'fields': 'id,timestamp', 'limit': 1, 'access_token': tok})['data'][:1]
+            if last and datetime.datetime.strptime(last[0]['timestamp'], '%Y-%m-%dT%H:%M:%S%z') >= t0:  # نزل بعد محاولتنا = هو ده
+                mid = last[0]['id']; break
+            time.sleep(10)
+        if not mid:
             raise
-        mid = call('GET', f'{ig}/media', {'fields': 'id', 'limit': 1, 'access_token': tok})['data'][0]['id']
     return call('GET', mid, {'fields': 'permalink', 'access_token': tok}).get('permalink') or mid
 
 
