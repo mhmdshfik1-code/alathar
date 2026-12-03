@@ -1,0 +1,18 @@
+# تشخيص insights إنستجرام (قراية بس). بيشتغل بالـ push على فرع التشخيص بس.
+name: insights إنستجرام
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-qbq6nt]
+    paths: [ci/ig_insights.py, .github/workflows/ig-insights.yml]
+permissions:
+  contents: read
+jobs:
+  ins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ATHAR_VAULT_KEY: ${{ secrets.ATHAR_VAULT_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 ci/ig_insights.py
