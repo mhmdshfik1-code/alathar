@@ -5,7 +5,8 @@
   "2026-11-29": "https://drive.google.com/drive/folders/1-UPsFo8YrNb1c_M4gj7kCg2tat1k7kFW",
   "2026-11-30": "https://drive.google.com/drive/folders/1Y4gBmIZVlck23ZQr7kFWg-BvOcDf67Ba",
   "2026-12-01": "https://drive.google.com/drive/folders/1k5vstfjjYg6Jlb6wUdunNIxuO7db6VAM",
-  "2026-12-02": "https://drive.google.com/drive/folders/1lYX3ilEcXsHThqBVkYvyKewdDmJSmQgf"
+  "2026-12-02": "https://drive.google.com/drive/folders/1lYX3ilEcXsHThqBVkYvyKewdDmJSmQgf",
+  "2026-12-03": "https://drive.google.com/drive/folders/1HnQZln3jrYNvru3LAbJKNVTJ6uhyc0eb"
  },
  "youtube": {
   "R-LAUNCH-1": {
@@ -238,6 +239,22 @@
    "privacy": "public",
    "first": false,
    "thumb": false
+  },
+  "R-2026-12-04-2": {
+   "url": "https://youtu.be/Y1unTVyguQI",
+   "at": "2026-12-03T03:36+03:00",
+   "up": "2026-12-03T03:36+03:00",
+   "privacy": "public",
+   "first": false,
+   "thumb": false
+  },
+  "R-2026-12-04-3": {
+   "url": "https://youtu.be/ovJv-lnj7Wc",
+   "at": "2026-12-03T05:45+03:00",
+   "up": "2026-12-03T05:45+03:00",
+   "privacy": "public",
+   "first": false,
+   "thumb": false
   }
  },
  "facebook": {
@@ -457,6 +474,20 @@
    "url": "https://www.facebook.com/reel/1604268168407927",
    "at": "2026-12-03T00:37+03:00",
    "up": "2026-12-03T00:37+03:00",
+   "first": false,
+   "cover": true
+  },
+  "R-2026-12-04-2": {
+   "url": "https://www.facebook.com/reel/2235389227324905",
+   "at": "2026-12-03T03:37+03:00",
+   "up": "2026-12-03T03:37+03:00",
+   "first": false,
+   "cover": true
+  },
+  "R-2026-12-04-3": {
+   "url": "https://www.facebook.com/reel/2197381757522051",
+   "at": "2026-12-03T05:45+03:00",
+   "up": "2026-12-03T05:45+03:00",
    "first": false,
    "cover": true
   }
@@ -930,6 +961,18 @@
      "what": "C-2026-12-03 شريحة 1",
      "id": "18137275843675838",
      "at": "2026-12-03T00:41+03:00"
+    }
+   },
+   "1": {
+    "facebook": {
+     "what": "C-2026-12-03 شريحة 2",
+     "id": "29609147175435497",
+     "at": "2026-12-03T03:37+03:00"
+    },
+    "instagram": {
+     "what": "C-2026-12-03 شريحة 2",
+     "id": "18137303011675838",
+     "at": "2026-12-03T03:37+03:00"
     }
    }
   }
