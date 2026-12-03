@@ -116,9 +116,14 @@ MIN_GAP = dt.timedelta(minutes=120)
 # 🔒 قرار محمد 2026-11-30 (كارت، بعد تقييد إنستجرام): إنستجرام بس ريلين في اليوم + كاروسيل + 3 ستوريز لمدة أسبوعين بعد التقييد
 IG_SLOW_UNTIL = dt.datetime(2026, 12, 16, 12, 42, tzinfo=dt.timezone.utc)
 IG_REELS_PER_DAY, IG_MIN_GAP = 2, dt.timedelta(hours=6)
+# 🔒 قرار محمد 2026-12-03 (كارت): ريلز إنستجرام واقفة مؤقتاً لحد ما Account Status يتأكد إن الحساب بيترشّح
+# (آخر 3 ريلز 0 مشاهدة بعد التقييد). الكاروسيل والستوريز مكملين. الرجوع = IG_REELS_PAUSED = False.
+IG_REELS_PAUSED = True
 
 
 def limits(plat, now):
+    if plat == 'instagram' and IG_REELS_PAUSED:
+        return 0, IG_MIN_GAP
     if plat == 'instagram' and now < IG_SLOW_UNTIL:
         return IG_REELS_PER_DAY, IG_MIN_GAP
     return REELS_PER_DAY, MIN_GAP
