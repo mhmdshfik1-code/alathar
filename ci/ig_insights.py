@@ -29,4 +29,11 @@ for met in ('reach', 'views', 'accounts_engaged', 'profile_views', 'follows_and_
     out['acct_' + met] = g(f'{ig}/insights', {'metric': met, 'period': 'day', 'metric_type': 'total_value', 'since': now - 86400 * 2, 'until': now})
 out['reach_daily'] = g(f'{ig}/insights', {'metric': 'reach', 'period': 'day', 'since': now - 86400 * 7, 'until': now})
 out['follower_daily'] = g(f'{ig}/insights', {'metric': 'follower_count', 'period': 'day', 'since': now - 86400 * 7, 'until': now})
+for nm, t in (('page_token', tok), ('user_token', v.get('user_token'))):
+    d = g('debug_token', {'input_token': t}) if t else {}
+    if isinstance(d, dict):
+        d = d.get('data', {}); out['scopes_' + nm] = {'type': d.get('type'), 'valid': d.get('is_valid'), 'scopes': d.get('scopes')}
+for r in rows[:8]:
+    r['copyright'] = g(r['id'], {'fields': 'copyright_check_information,media_url'})
+    if isinstance(r['copyright'], dict): r['copyright'].pop('media_url', None)
 print('IGINS ' + json.dumps(out, ensure_ascii=False))
