@@ -246,6 +246,14 @@
    "privacy": "public",
    "first": false,
    "thumb": false
+  },
+  "R-2026-12-04-3": {
+   "url": "https://youtu.be/ovJv-lnj7Wc",
+   "at": "2026-12-03T05:45+03:00",
+   "up": "2026-12-03T05:45+03:00",
+   "privacy": "public",
+   "first": false,
+   "thumb": false
   }
  },
  "facebook": {
@@ -472,6 +480,13 @@
    "url": "https://www.facebook.com/reel/2235389227324905",
    "at": "2026-12-03T03:37+03:00",
    "up": "2026-12-03T03:37+03:00",
+   "first": false,
+   "cover": true
+  },
+  "R-2026-12-04-3": {
+   "url": "https://www.facebook.com/reel/2197381757522051",
+   "at": "2026-12-03T05:45+03:00",
+   "up": "2026-12-03T05:45+03:00",
    "first": false,
    "cover": true
   }
