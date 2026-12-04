@@ -102,7 +102,15 @@ def linked():
         return {'youtube': False, 'drive': False}
     import gapi
     k = gapi.linked_kinds()
-    return {'youtube': 'youtube' in k, 'drive': 'drive' in k}
+    out = {'youtube': 'youtube' in k, 'drive': 'drive' in k}
+    # 2026-12-04: توكن درايف خلص (invalid_grant) ووقّع رفع يوتيوب علشان رابط PDF التخريج. أي ربط توكنه مش شغال يتعامل كأنه مش مربوط
+    for kind in [x for x in out if out[x]]:
+        try:
+            gapi.access_token(kind)
+        except SystemExit as e:
+            out[kind] = False
+            print(f'⚠️ {kind}: الربط مش شغال ({str(e)[:120]}) — هنكمّل من غيره')
+    return out
 
 
 # ===== الريلز بالدور (قرار محمد 2026-11-27: «كتّر ريلز على قد ما تقدر ومتحكمش نفسك بتواريخ») =====
