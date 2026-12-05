@@ -660,6 +660,11 @@
    "up": "2026-12-05T09:36+03:00",
    "first": false,
    "cover": true
+  },
+  "C-2026-12-05": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122102832345569627",
+   "at": "2026-12-05T15:36+03:00",
+   "first": false
   }
  },
  "instagram": {
@@ -821,6 +826,11 @@
   "C-2026-12-04": {
    "url": "https://www.instagram.com/p/DghuMm1GFdQ/",
    "at": "2026-12-04T15:38+03:00",
+   "first": false
+  },
+  "C-2026-12-05": {
+   "url": "https://www.instagram.com/p/DgkS5ATjQoX/",
+   "at": "2026-12-05T15:37+03:00",
    "first": false
   }
  },
