@@ -45,4 +45,4 @@ jobs:
           git config user.name "athar-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add vault/published.json 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
-          git commit -qm "حالة النشر $(TZ=Asia/Kuwait date +%F)" && git pull -q --rebase && git push -q
+          python3 ci/save_state.py "حالة النشر $(TZ=Asia/Kuwait date +%F)"

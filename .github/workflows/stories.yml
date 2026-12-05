@@ -35,4 +35,4 @@ jobs:
         run: |
           git config user.name "athar-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add vault/published.json; git diff --cached --quiet && exit 0
-          git commit -qm "ستوري $(TZ=Asia/Kuwait date '+%F %H:%M')" && git pull -q --rebase && git push -q
+          python3 ci/save_state.py "ستوري $(TZ=Asia/Kuwait date '+%F %H:%M')"
