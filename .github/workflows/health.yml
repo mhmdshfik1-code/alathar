@@ -31,7 +31,7 @@ jobs:
           for k in ('youtube', 'drive'):
               try:
                   gapi.access_token(k); print(f'- ✅ {k}: التوكن بيتجدد')
-              except Exception as e: print(f'- ❌ {k}:', str(e)[:300]); bad.append(k)
+              except (Exception, SystemExit) as e: print(f'- ❌ {k}:', str(e)[:300]); bad.append(k)
           try: gapi.whoami()
           except Exception as e: print('- ❌ youtube whoami:', str(e)[:200]); bad.append('youtube')
           fol = {}
