@@ -7,7 +7,7 @@ on:
         description: الـ Release (batch-...)
         required: true
       ids:
-        description: أسماء الكاروسيلات مفصولة بمسافة (C-YYYY-MM-DD ...)
+        description: الأسماء مفصولة بمسافة (C-… / R-… / L-… / RSV-…)
         required: true
 permissions:
   contents: write
@@ -57,6 +57,10 @@ jobs:
           for id in ${{ inputs.ids }}; do
             gh release download "${{ inputs.tag }}" -p "$id.json" -D in --clobber
             case "$id" in
+              # الاحتياطي (RSV-*): الطويلة بتترندر هنا واحدة واحدة، علشان الـ 7 مع بعض بيعدّوا حد الـ 340 دقيقة في weekly-batch
+              RSV-C*) python production/tools/cine_still.py carousel "in/$id.json" out/ ;;
+              RSV-R*) python production/tools/cinema.py "in/$id.json" out/ && python production/tools/cine_still.py cover "in/$id.json" out/ ;;
+              RSV-*) python production/tools/cinema.py "in/$id.json" out/ && python production/tools/cine_still.py thumb "in/$id.json" out/ ;;
               C-*) python production/tools/cine_still.py carousel "in/$id.json" out/ ;;
               R-*) python production/tools/cinema.py "in/$id.json" out/ && python production/tools/cine_still.py cover "in/$id.json" out/ ;;
               L-*) python production/tools/cinema.py "in/$id.json" out/ && python production/tools/cine_still.py thumb "in/$id.json" out/ ;;
