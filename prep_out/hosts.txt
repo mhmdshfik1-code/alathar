@@ -1,0 +1,6 @@
+https://qurancomplex.gov.sa/robots.txt 200 
+https://qurancomplex.gov.sa/sitemap.xml 200 
+https://dm.qurancomplex.gov.sa/ 302 https://qurancomplex.gov.sa/
+https://audio.qurancomplex.gov.sa/ 000 
+https://download.qurancomplex.gov.sa/ 302 https://qurancomplex.gov.sa/
+https://quran.ksu.edu.sa/ 200 

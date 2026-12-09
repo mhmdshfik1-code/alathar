@@ -1,0 +1,2 @@
+{"url": "qurancomplex.gov.sa/en/?p=3979", "archived_snapshots": {}}
+{"url": "qurancomplex.gov.sa/en/category/moratal", "archived_snapshots": {"closest": {"status": "200", "available": true, "url": "http://web.archive.org/web/20250824170341/https://qurancomplex.gov.sa/en/category/moratal/", "timestamp": "20250824170341"}}}
