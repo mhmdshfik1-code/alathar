@@ -1,0 +1,22 @@
+# تجهيز مؤقت لريل «هلّ رجب» (ثريد 2026-12-09): بيجيب تلاوة التوبة 36 من مجمع الملك فهد + صفحة الترخيص + النص العثماني.
+# بيشتغل بس على push لفرع الثريد، ومابينشرش أي حاجة.
+name: rajab-prep
+on:
+  push:
+    branches: [claude/project-thread-ehdp91]
+    paths: ['.github/workflows/rajab-prep.yml', 'ci/rajab_prep.sh']
+permissions:
+  contents: write
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash ci/rajab_prep.sh
+      - name: commit
+        run: |
+          git config user.name "athar-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A prep_out || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "rajab-prep: نتايج التحميل" && git push origin HEAD:claude/project-thread-ehdp91
