@@ -529,6 +529,14 @@
    "privacy": "public",
    "first": false,
    "thumb": false
+  },
+  "R-2026-12-10-6": {
+   "url": "https://youtu.be/W1FKvL8-69s",
+   "at": "2026-12-09T20:49+03:00",
+   "up": "2026-12-09T20:49+03:00",
+   "privacy": "public",
+   "first": false,
+   "thumb": false
   }
  },
  "facebook": {
@@ -1016,6 +1024,13 @@
    "url": "https://www.facebook.com/122095985463569627/posts/122107026333569627",
    "at": "2026-12-09T15:36+03:00",
    "first": false
+  },
+  "R-2026-12-10-6": {
+   "url": "https://www.facebook.com/reel/1143664141631324",
+   "at": "2026-12-09T20:50+03:00",
+   "up": "2026-12-09T20:50+03:00",
+   "first": false,
+   "cover": true
   }
  },
  "instagram": {
