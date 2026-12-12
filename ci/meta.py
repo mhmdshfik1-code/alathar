@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Meta لـ«Athar Publisher»: صفحة فيسبوك «الأثر» + إنستجرام qanatalathar. تطبيق Meta منفصل (مش بتاع حاسب)، وضع التطوير
+"""Meta لـ«Athar Publisher»: صفحة فيسبوك «الأثر» + إنستجرام qanatalathar. تطبيق Meta منفصل (خاص بالأثر)، وضع التطوير
 وصلاحيات Standard (حساباتنا إحنا بس، فمفيش App Review).
 التوكنات في vault/meta.enc مشفّرة بنفس ATHAR_VAULT_KEY.
   python3 ci/meta.py link   ← بياخد META_TOKEN (توكن System User أو توكن مستخدم) من البيئة، ويطلّع توكن الصفحة ورقم إنستجرام ويحفظهم
