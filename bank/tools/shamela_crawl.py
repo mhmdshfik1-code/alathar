@@ -43,8 +43,10 @@ def locate(which, book, target, lo=1, hi=11300):
     return max(1, lo - 2)
 def main(outp):
     cands, rejects = [], []
-    for which, book, a, b, sid, sname in RANGES:
-        pid = locate(which, book, a); bab = None; babn = 0; misses = 0
+    for rng in RANGES:
+        which, book, a, b, sid, sname = rng[:6]
+        # 2026-12-09: مسلم فيه إحالات بأرقام قديمة جوه الكتب (مثلاً (١٤٤) في كتاب الفتن) فالبحث الثنائي بيتلخبط؛ ممكن نحدد صفحة البداية
+        pid = rng[6] if len(rng) > 6 else locate(which, book, a); bab = None; babn = 0; misses = 0
         while misses < 40:
             ps = paras(book, pid)
             if ps is None: break
@@ -105,7 +107,26 @@ EXTRA7 = [('muslim', 711, 2926, 2955, 'S4', 'أشراط الساعة الكبر�
           ('muslim', 711, 155, 160, 'S4', 'أشراط الساعة الكبرى'),
           ('bukhari', 1681, 4635, 4636, 'S4', 'أشراط الساعة الكبرى'),
           ('bukhari', 1681, 6506, 6506, 'S4', 'أشراط الساعة الكبرى')]
+S3N = 'الملاحم الكبرى وفتح القسطنطينية'; S1N = 'أشراط الساعة الصغرى'
+EXTRA8B = [('muslim', 711, 2889, 2889, 'S3', S3N, 8684), ('muslim', 711, 2914, 2914, 'S3', S3N, 8754),
+           ('muslim', 711, 2918, 2920, 'S3', S3N, 8766), ('muslim', 711, 1920, 1924, 'S3', S3N, 5907)]
+EXTRA8 = [('muslim', 711, 2889, 2889, 'S3', S3N, 8684), ('muslim', 711, 2898, 2898, 'S3', S3N),   # 2026-12-09 توسيع الملاحم (تاني)
+          ('muslim', 711, 2914, 2914, 'S3', S3N, 8754), ('muslim', 711, 2918, 2920, 'S3', S3N, 8766),
+          ('muslim', 711, 1920, 1924, 'S3', S3N, 5907), ('muslim', 711, 1037, 1037, 'S3', S3N),
+          ('muslim', 711, 2532, 2532, 'S3', S3N),
+          ('bukhari', 1681, 3176, 3176, 'S3', S3N), ('bukhari', 1681, 3594, 3595, 'S3', S3N),
+          ('bukhari', 1681, 3120, 3120, 'S3', S3N), ('bukhari', 1681, 3619, 3619, 'S3', S3N)]
+EXTRA9 = [('bukhari', 1681, 59, 59, 'S1', S1N), ('bukhari', 1681, 81, 81, 'S1', S1N),   # 2026-12-09 توسيع الأشراط الصغرى
+          ('bukhari', 1681, 1036, 1036, 'S1', S1N), ('bukhari', 1681, 1413, 1424, 'S1', S1N),
+          ('bukhari', 1681, 6037, 6037, 'S1', S1N), ('bukhari', 1681, 6496, 6497, 'S1', S1N),
+          ('bukhari', 1681, 7061, 7068, 'S1', S1N), ('bukhari', 1681, 7115, 7120, 'S1', S1N),
+          ('muslim', 711, 1012, 1016, 'S1', S1N), ('muslim', 711, 2671, 2674, 'S1', S1N),
+          ('muslim', 711, 2894, 2894, 'S1', S1N), ('muslim', 711, 2907, 2908, 'S1', S1N),
+          ('muslim', 711, 143, 143, 'S1', S1N)]
 if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[2] == 'extra8': RANGES[:] = EXTRA8
+    if len(sys.argv) > 2 and sys.argv[2] == 'extra9': RANGES[:] = EXTRA9
+    if len(sys.argv) > 2 and sys.argv[2] == 'extra8b': RANGES[:] = EXTRA8B
     if len(sys.argv) > 2 and sys.argv[2] == 'extra7': RANGES[:] = EXTRA7
     if len(sys.argv) > 2 and sys.argv[2] == 'extra6': RANGES[:] = EXTRA6
     if len(sys.argv) > 2 and sys.argv[2] == 'extra5': RANGES[:] = EXTRA5
