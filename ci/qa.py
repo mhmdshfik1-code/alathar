@@ -427,6 +427,8 @@ def main():
             continue
         if not a.text and ep['format'] in ('reel', 'long') and not (folder / f"{ep['id']}.mp4").exists():
             continue  # مااترندرش في الحتة دي (lane تانية)
+        if not a.text and ep['format'] == 'carousel' and not (folder / f"{ep['id']}-1.png").exists():
+            continue  # الكاروسيل مااترندرش هنا (lane الطويل، أو إعادة رندر بتسيب المنشور)
         if ep.get('id') in rep['items']:
             continue
         rep['items'][ep['id']] = review(ep, folder, by_id, hist, a.text)
