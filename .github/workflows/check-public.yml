@@ -22,7 +22,7 @@ jobs:
               except urllib.error.HTTPError as e: return e.code, ''
               except Exception as e: return 0, str(e)
           for plat, items in st.items():
-              if plat == 'drive': continue
+              if plat not in ('youtube', 'facebook', 'instagram'): continue  # drive / stories / reserve_used مش بوستات
               for k, v in items.items():
                   u = v['url']
                   if plat == 'youtube':
