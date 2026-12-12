@@ -1,0 +1,16 @@
+# insights ريلز إنستجرام (قراية بس، مابينشرش). محتاج صلاحية instagram_manage_insights في توكن athar-bot.
+name: insights إنستجرام
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ins:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ATHAR_VAULT_KEY: ${{ secrets.ATHAR_VAULT_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 ci/ig_insights.py
