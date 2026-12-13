@@ -168,12 +168,14 @@ class Cine:
     def seg(self, s):
         typ, f = s['type'], self.fmt
         if typ == 'bismillah':
-            self.clip('stars', 3.2 if f == 'long' else 2.3, ov_center(f, '<div id="tx" class="big hl" style="font-size:104px"><span class="w">بِسْمِ</span> <span class="w">اللَّهِ</span> <span class="w">الرَّحْمَٰنِ</span> <span class="w">الرَّحِيمِ</span></div>'), t0=.2, t1=1.4 if f == 'long' else .9)
+            # الريل: البسملة 1.2 ث بدل 2.3 والعنوان 1.5 بدل 3.8 علشان أول كلمة تبقى قبل الثانية 3 (تشخيص 2026-12-03:
+            # أول كلمة كانت عند 6.2 ث، وإنستجرام بيحكم على الريل من أول 3 ثواني). البسملة لسه مكتوبة في الأول (بند الافتتاحية).
+            self.clip('stars', 3.2 if f == 'long' else 1.2, ov_center(f, '<div id="tx" class="big hl" style="font-size:104px"><span class="w">بِسْمِ</span> <span class="w">اللَّهِ</span> <span class="w">الرَّحْمَٰنِ</span> <span class="w">الرَّحِيمِ</span></div>'), t0=.2 if f == 'long' else .05, t1=1.4 if f == 'long' else .5)
         elif typ == 'title':
             inner = (f'<div class="tag fade" data-at=".2" style="font-size:32px;margin-bottom:34px">{e(self.ep.get("series",""))}'
                      f'{(" · " + e(self.ep["ep_label"])) if self.ep.get("ep_label") else ""}</div>'
                      f'<div id="tx" class="big" style="font-size:{120 if f=="long" else 112}px;line-height:1.3">{wspan(s.get("title") or self.ep["title"], s.get("hl", ()))}</div>')
-            self.clip(s.get('scene', 'geometric'), 3.8, ov_center(f, inner), t0=.4, t1=1.8)
+            self.clip(s.get('scene', 'geometric'), 3.8 if f == 'long' else 1.5, ov_center(f, inner), **({'t0': .4, 't1': 1.8} if f == 'long' else {'t0': .05, 't1': .6}))
         elif typ == 'narration':
             self.narration(s)
         elif typ == 'hadith':
@@ -228,7 +230,7 @@ class Cine:
                      '<div class="rule fade" data-at="1" style="width:420px;margin:30px 0"></div>'
                      f'<div class="sand fade" data-at="1.3" style="font-size:30px;line-height:1.8">{"<br>".join(e(x) for x in src)}</div>'
                      '<div class="fade" data-at="1.8" style="font-size:30px;margin-top:22px;color:#efe6d2">التخريج الكامل في الوصف</div>')
-            self.clip('dawn_dunes', max(5.0, d + 3.5), ov_center(f, inner), wav, 'وَاللَّهُ أَعْلَمُ', t0=.2, t1=1.0)
+            self.clip('dawn_dunes', max(5.0, d + 3.5) if self.fmt == 'long' else max(4.0, d + 2.2), ov_center(f, inner), wav, 'وَاللَّهُ أَعْلَمُ', t0=.2, t1=1.0)
         else:
             raise SystemExit(f'نوع مقطع مش معروف: {typ}')
 

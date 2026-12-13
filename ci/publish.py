@@ -50,13 +50,14 @@ def fetch(tag, names, dest):
 
 
 QA_BLOCKED = []  # اللي مراجع الجودة (ci/qa.py) وقفه في التشغيل ده
+BLOCKED_DAY = {}  # id ← يومه في الجدول (للي اتوقف بس)، علشان الاحتياطي ينزل مكانه
 
 
 def ready_items(tmp):
     """كل محتوى عدّى المراجعات التلاتة والجودة ≥ 8 ومراجع الجودة الدائم (qa*.json)، من كل الـ Releases (الأحدث الأول).
     🔒 2026-11-30 (طلب محمد «مراقب ومراجع على المحتوى»): أي محتوى مالوش حكم «pass» من ci/qa.py مايتنشرش.
     لو نفس الـ id اترندر تاني في Release أحدث (إعادة رندر بعد تصليح)، الأحدث اللي عدّى هو اللي بيتنشر."""
-    out, seen = [], set(); QA_BLOCKED.clear()
+    out, seen = [], set(); QA_BLOCKED.clear(); BLOCKED_DAY.clear()
     for r in releases():
         assets = {a['name'] for a in r['assets']}
         if not {'review.json', 'plan.json'} <= assets:
@@ -76,6 +77,7 @@ def ready_items(tmp):
             if not q or not q.get('pass'):
                 why = 'مستني مراجع الجودة' if not q else '؛ '.join(n['msg'] for n in q['notes'] if n['level'] == 'block')[:300]
                 QA_BLOCKED.append(f"{eid} ({r['tag_name']}): {why}")
+                BLOCKED_DAY.setdefault(eid, next((k for k, v in plan.get('schedule', {}).items() if eid in v or name in v), None))
                 continue
             seen.add(eid)
             day = next((k for k, v in plan.get('schedule', {}).items() if eid in v or name in v), None)
@@ -87,6 +89,73 @@ def ready_items(tmp):
         if os.environ.get('GITHUB_STEP_SUMMARY'):
             open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('### مراجع الجودة\n' + msg + '\n')
     return out
+
+
+# ===== الاحتياطي (🔒 قاعدة محمد: «أي فشل = منشرش ونزّل الاحتياطي») =====
+# reserve/ (7 طويلة RSV-0N + 7 ريلز RSV-R0N + 7 كاروسيل RSV-C0N) بيترندر بـ weekly-batch.yml (batch=reserve) في Release
+# فيه review.json من غير plan.json، فـ ready_items مابيشوفهوش ومابيتنشرش لوحده. بينزل بس مكان حاجة مراجع الجودة وقفها:
+#   - حلقة طويلة واقفة يومها جه ← حلقة احتياطي على يوتيوب في نفس ميعادها
+#   - كاروسيل النهارده واقف ← كاروسيل احتياطي على فيسبوك وإنستجرام
+#   - مفيش ريل جاهز على منصة وفيه ريلز واقفة ← ريل احتياطي (واحد بالكتير في اليوم لكل منصة)
+# الاحتياطي اللي اتستخدم لازم يتعوّض (ARCHITECTURE: دايماً 7)، والتقرير بيقول الباقي.
+RSV_REEL_PER_DAY = 1
+
+
+def rsv_kind(eid):
+    return 'reel' if eid.startswith('RSV-R') else 'carousel' if eid.startswith('RSV-C') else 'long' if eid.startswith('RSV-') else None
+
+
+def reserve_items(tmp):
+    """الاحتياطي المترندر اللي عدّى المراجعات التلاتة ومراجع الجودة (qa*.json). id ← item (الأحدث الأول)."""
+    out = {}
+    for r in releases():
+        assets = {a['name'] for a in r['assets']}
+        if 'review.json' not in assets or not any(a.startswith('RSV-') for a in assets):
+            continue
+        d = tmp / r['tag_name']; d.mkdir(exist_ok=True)
+        rv = json.loads(fetch(r['tag_name'], ['review.json'], d)[0].read_text(encoding='utf-8'))
+        if not rv.get('pass'):
+            continue
+        qa = {}
+        for qn in sorted(a for a in assets if a.startswith('qa') and a.endswith('.json')):
+            qa.update(json.loads(fetch(r['tag_name'], [qn], d)[0].read_text(encoding='utf-8')).get('items', {}))
+        for name, res in rv['episodes'].items():
+            eid = pathlib.Path(name).stem
+            if eid in out or not rsv_kind(eid) or not res.get('pass') or f'{eid}.json' not in assets:
+                continue
+            if not (qa.get(eid) or {}).get('pass'):
+                continue
+            out[eid] = {'id': eid, 'tag': r['tag_name'], 'day': None, 'assets': sorted(a for a in assets if a.startswith(eid)), 'dir': d}
+    return out
+
+
+def blocked(items, prefix):
+    """اللي مراجع الجودة وقفه ومفيش نسخة منه عدّت."""
+    ok = {i['id'] for i in items}
+    return sorted({b.split(' ')[0] for b in QA_BLOCKED if b.startswith(prefix)} - ok)
+
+
+def pick_reserve(rsv, kind, done):
+    left = sorted(k for k in rsv if rsv_kind(k) == kind and k not in done)
+    return (rsv[left[0]] if left else None), len(left)
+
+
+def cap_of(i, ep):
+    for f in (i['dir'] / f"{i['id']}-caption.txt", ROOT / 'reserve' / f"{i['id']}.caption.txt"):
+        if f.exists():
+            return f.read_text(encoding='utf-8')
+    return caption(ep)
+
+
+def note_reserve(st, plat, rid, instead, left, report):
+    t = dt.datetime.now(KW).isoformat(timespec='minutes')
+    st.setdefault('reserve_used', []).append({'id': rid, 'plat': plat, 'instead_of': instead, 'at': t})
+    report.append(f"🛟 احتياطي {rid} نزل على {plat} مكان {instead} (مراجع الجودة وقفه). الباقي من النوع ده على {plat}: {left - 1} — لازم يتعوّض")
+
+
+def reserve_today(st, plat, kind, now):
+    return sum(1 for x in st.get('reserve_used', []) if x['plat'] == plat and rsv_kind(x['id']) == kind
+               and _t(x['at']).astimezone(KW).date() == now.date())
 
 
 def state():
@@ -214,10 +283,12 @@ def reel_queue(items):
     return sorted(rs.values(), key=lambda i: (i['day'] or '9999', i['id']))
 
 
-def rolling_reels(items, st, report, now=None):
-    """ريل واحد بالكتير لكل منصة في التشغيل. بيرجّع True لو فيه فشل."""
+def rolling_reels(items, st, report, now=None, rsv=None):
+    """ريل واحد بالكتير لكل منصة في التشغيل. بيرجّع True لو فيه فشل.
+    لو مفيش ريل عادي جاهز وفيه ريلز مراجع الجودة وقفها: ريل احتياطي (واحد في اليوم بالكتير لكل منصة)."""
     now = now or dt.datetime.now(KW); failed = False
     q = reel_queue(items)
+    stuck = blocked(items, 'R-')
     plats = []
     if (ROOT / 'vault' / 'google.enc').exists() and os.environ.get('ATHAR_VAULT_KEY') and linked()['youtube']:
         plats.append('youtube')
@@ -227,16 +298,13 @@ def rolling_reels(items, st, report, now=None):
     for plat in plats:
         done = st.setdefault(plat, {})
         left = [i for i in q if i['id'] not in done]
-        reels = [v for k, v in done.items() if k.startswith('R-') and isinstance(v, dict)]
+        reels = [v for k, v in done.items() if k.startswith(('R-', 'RSV-R')) and isinstance(v, dict)]
         last = max((_t(v.get('up') or v['at']) for v in reels), default=None)
         today_n = sum(1 for v in reels if _t(v.get('up') or v['at']).astimezone(KW).date() == now.date())
         why = None
-        if len(left) <= RESERVE:
-            why = f'فاضل {len(left)} بس (الاحتياطي {RESERVE})'
+        short = len(left) <= RESERVE
         per_day, gap = limits(plat, now)
-        if why:
-            pass
-        elif last and now - last < gap:
+        if last and now - last < gap:
             why = f'آخر ريل من {int((now - last).total_seconds() // 60)} دقيقة'
         elif today_n >= per_day:
             why = f'{today_n} ريلز النهارده (الحد {per_day})'
@@ -244,9 +312,21 @@ def rolling_reels(items, st, report, now=None):
             why = 'كوتا يوتيوب النهارده خلصت (أو محجوزة للحلقة الطويلة)'
         if why:
             report.append(f'⏸️ ريل {plat}: {why}'); continue
-        left = [x for x in left if f"{x['id']}.mp4" in x['assets']]  # الرندر لسه شغال على الدفعة = مستني الفيديو
+        left = [] if short else [x for x in left if f"{x['id']}.mp4" in x['assets']]  # الرندر لسه شغال على الدفعة = مستني الفيديو
+        instead = None
         if not left:
-            report.append(f'⏸️ ريل {plat}: مفيش ريل متريندر جاهز'); continue
+            why = f'فاضل {len([i for i in q if i["id"] not in done])} بس (الاحتياطي {RESERVE})' if short else 'مفيش ريل متريندر جاهز'
+            mine = [b for b in stuck if b not in done]
+            if mine and reserve_today(st, plat, 'reel', now) < RSV_REEL_PER_DAY:
+                if rsv is None:
+                    rsv = reserve_items(pathlib.Path(tempfile.mkdtemp()))
+                r, n = pick_reserve(rsv, 'reel', done)
+                if r:
+                    left, instead = [r], mine[0]
+                else:
+                    why += ' — والاحتياطي المترندر خلص'
+            if not left:
+                report.append(f'⏸️ ريل {plat}: {why}'); continue
         i = left[0]
         cov = cover_of(i)
         if not cov:
@@ -254,16 +334,17 @@ def rolling_reels(items, st, report, now=None):
         try:
             if plat == 'youtube':
                 yt_upload(i, st, report, linked())
-                continue
-            import meta
-            fetch(i['tag'], i['assets'], i['dir'])
-            ep = json.loads((i['dir'] / f"{i['id']}.json").read_text(encoding='utf-8'))
-            capf = i['dir'] / f"{i['id']}-caption.txt"
-            cap = capf.read_text(encoding='utf-8') if capf.exists() else caption(ep)
-            url = (meta.ig_reel if plat == 'instagram' else meta.fb_reel)(i['dir'] / f"{i['id']}.mp4", cap, cover=cov)
-            t = dt.datetime.now(KW).isoformat(timespec='minutes')
-            done[i['id']] = {'url': url, 'at': t, 'up': t, 'first': not done, 'cover': True}
-            report.append(f"{'📸' if plat == 'instagram' else '📘'} {plat} {i['id']}: {url}"); save(st)
+            else:
+                import meta
+                fetch(i['tag'], i['assets'], i['dir'])
+                ep = json.loads((i['dir'] / f"{i['id']}.json").read_text(encoding='utf-8'))
+                url = (meta.ig_reel if plat == 'instagram' else meta.fb_reel)(i['dir'] / f"{i['id']}.mp4", cap_of(i, ep), cover=cov)
+                t = dt.datetime.now(KW).isoformat(timespec='minutes')
+                done[i['id']] = {'url': url, 'at': t, 'up': t, 'first': not done, 'cover': True}
+                report.append(f"{'📸' if plat == 'instagram' else '📘'} {plat} {i['id']}: {url}")
+            if instead:
+                note_reserve(st, plat, i['id'], instead, n, report)
+            save(st)
         except (SystemExit, Exception) as ex:
             report.append(f"❌ ريل {plat} {i['id']}: {str(ex)[:300]}"); failed = True
     return failed
@@ -311,6 +392,23 @@ def main():
             if yt_quota_left(st) <= 0:
                 report.append(f"⏸️ يوتيوب {i['id']}: كوتا النهارده خلصت، هيتنشر بكره"); continue
             yt_upload(i, st, report, L, when)
+        # حلقة طويلة مراجع الجودة وقفها ويومها جه ← حلقة احتياطي في نفس ميعادها
+        if '_off' not in yt:
+            used = {x['instead_of'] for x in st.get('reserve_used', []) if x['plat'] == 'youtube'}
+            for b in blocked(items, 'L-'):
+                day = BLOCKED_DAY.get(b)
+                if b in yt or b in used or not day or day > today:
+                    continue
+                rsv = reserve_items(tmp); r, n = pick_reserve(rsv, 'long', yt)
+                if not r:
+                    report.append(f'⚠️ يوتيوب {b} واقف عند مراجع الجودة والاحتياطي الطويل المترندر خلص'); continue
+                if yt_quota_left(st) <= 0:
+                    report.append(f'⏸️ يوتيوب احتياطي مكان {b}: كوتا النهارده خلصت'); continue
+                when = due_at({'id': 'L-x'}, today) if day == today else None
+                if when and when <= dt.datetime.now(KW) + dt.timedelta(minutes=15):
+                    when = None
+                yt_upload(r, st, report, L, when)
+                note_reserve(st, 'youtube', r['id'], b, n, report); save(st)
     else:
         report.append('يوتيوب/درايف لسه مش مربوطين — مفيش رفع')
     # ===== 3) فيسبوك وإنستجرام: أول بوست فوراً، والباقي في مواعيده (تشغيل الستوريز كل 3 ساعات بينشر اللي ميعاده جه)
@@ -352,6 +450,24 @@ def publish_meta(items, todays, st, report, today, now=None):
             done[i['id']] = {'url': url, 'at': dt.datetime.now(KW).isoformat(timespec='minutes'), 'first': not done}
             report.append(f"{'📸' if plat == 'instagram' else '📘'} {plat} {i['id']}: {url}" + (' (أول بوست)' if done[i['id']]['first'] else ''))
             save(st)
+        # كاروسيل النهارده واقف عند مراجع الجودة ← كاروسيل احتياطي في ميعاده
+        b = f'C-{today}'
+        used = {x['instead_of'] for x in st.get('reserve_used', []) if x['plat'] == plat}
+        if b in blocked(items, 'C-') and b not in done and b not in used and BLOCKED_DAY.get(b) == today \
+                and due_at({'id': b}, today) <= now + dt.timedelta(minutes=10):
+            rsv = reserve_items(pathlib.Path(tempfile.mkdtemp())); r, n = pick_reserve(rsv, 'carousel', done)
+            if not r:
+                report.append(f'⚠️ {plat} {b} واقف عند مراجع الجودة والكاروسيل الاحتياطي المترندر خلص'); continue
+            try:
+                fetch(r['tag'], r['assets'], r['dir'])
+                ep = json.loads((r['dir'] / f"{r['id']}.json").read_text(encoding='utf-8'))
+                pngs = sorted(r['dir'].glob(f"{r['id']}-[0-9].png"))
+                url = (meta.ig_carousel if plat == 'instagram' else meta.fb_carousel)(pngs, cap_of(r, ep))
+            except (SystemExit, Exception) as ex:
+                report.append(f"❌ {plat} احتياطي {r['id']}: {str(ex)[:300]}"); failed = True; continue
+            done[r['id']] = {'url': url, 'at': dt.datetime.now(KW).isoformat(timespec='minutes'), 'first': False}
+            report.append(f"{'📸' if plat == 'instagram' else '📘'} {plat} {r['id']}: {url}")
+            note_reserve(st, plat, r['id'], b, n, report); save(st)
     return failed
 
 
