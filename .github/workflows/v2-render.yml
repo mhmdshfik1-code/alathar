@@ -53,11 +53,17 @@ jobs:
           done
           python ci/qa.py out/ --src "$SRC" --out out/qa-v2.json | tee qa.txt
           python v2/qa/batch_score.py "$SRC" out/ > out/score-v2.json; cat out/score-v2.json | head -60
+      - name: رفع ريلز التجربة على Release v2-ab (لو دي دفعة التجربة)
+        if: hashFiles('v2/ab/batch/*.json') != ''
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view v2-ab >/dev/null 2>&1 || gh release create v2-ab --prerelease --title "v2 A/B" --notes "ريلز تجربة v2 (مش v1)" --target "$GITHUB_SHA"
+          gh release upload v2-ab out/V2-*.mp4 out/V2-*-cover.jpg out/qa-v2.json out/score-v2.json --clobber
       - uses: actions/upload-artifact@v4
         with: { name: v2-render, path: out/, retention-days: 30 }
       - name: حفظ المقاييس (من غير الفيديوهات) على فرع v2
         run: |
-          D=v2/pilot/results; mkdir -p $D; cp out/qa-v2.json out/score-v2.json out/*.timeline.json out/*.pron.json $D/ 2>/dev/null || true
+          D=v2/pilot/results; [ -n "$(ls v2/ab/batch/*.json 2>/dev/null)" ] && D=v2/ab/results; mkdir -p $D; cp out/qa-v2.json out/score-v2.json out/*.timeline.json out/*.pron.json $D/ 2>/dev/null || true
           git config user.name athar-v2-bot; git config user.email athar-v2-bot@users.noreply.github.com
           git add $D; git commit -m "v2: نتايج رندر تجريبي $(date -u +%FT%H:%MZ)" || exit 0
           for i in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin HEAD:"$GITHUB_REF_NAME" && break; sleep 5; done
