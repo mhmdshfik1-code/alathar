@@ -1,0 +1,49 @@
+# الأثر v2 — جدول التجربة A/B (14 يوم). الملف ده بس هو اللي بيتحط في الفرع الأساسي؛ كل الكود بيتسحب من فرع v2.
+# مابيلمسش ملفات v1 ولا مواعيدها. بيقرا vault/published.json بتاع v1 قراية بس (كوتا يوتيوب).
+name: v2 تجربة A/B
+on:
+  schedule:
+    - cron: '5 7 * * *'     # يوتيوب: آخر يوم الكوتا (PT)، بميعاد نشر 16:00 UTC
+    - cron: '0 16 * * *'    # فيسبوك: 7 م الكويت
+    - cron: '20 4,16 * * *' # لقطة قياس كل 12 ساعة
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: v2-ab, cancel-in-progress: false }
+env:
+  V2_BRANCH: claude/project-thread-ppa23u
+  AB_END: '2027-01-01'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ATHAR_VAULT_KEY: ${{ secrets.ATHAR_VAULT_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { path: v1 }
+      - uses: actions/checkout@v5
+        with: { ref: ${{ env.V2_BRANCH }}, path: v2b }
+      - name: قياس
+        working-directory: v2b
+        run: python3 v2/measure/collect.py
+      - name: نشر ريل v2 (لو جه وقته والتجربة لسه شغالة)
+        if: github.event.schedule != '20 4,16 * * *'
+        working-directory: v2b
+        run: |
+          [ "$(date -u +%F)" \< "$AB_END" ] || { echo 'التجربة خلصت'; exit 0; }
+          cp ../v1/vault/published.json /tmp/v1_published.json
+          cp ../v1/vault/*.enc vault/ 2>/dev/null || true; cp ../v1/vault/pause.json vault/ 2>/dev/null || true
+          mkdir -p /tmp/media && gh release download v2-ab -R "$GITHUB_REPOSITORY" -D /tmp/media || { echo 'مفيش Release v2-ab لسه'; exit 0; }
+          P=facebook; [ "${{ github.event.schedule }}" = '5 7 * * *' ] && P=youtube
+          python3 v2/ab/publish_v2.py /tmp/media /tmp/v1_published.json --plat $P
+      - name: حفظ على فرع v2
+        working-directory: v2b
+        run: |
+          python3 v2/ab/ab_compare.py --md v2/ab/AB_REPORT.md >/dev/null || true
+          ! grep -rlE 'EAA[A-Za-z0-9]{20}|access_token=|ya29\.' v2/measure/snapshots v2/ab || { echo 'token-like text found'; exit 1; }
+          git checkout -- vault 2>/dev/null || true
+          git config user.name athar-v2-bot; git config user.email athar-v2-bot@users.noreply.github.com
+          git add v2/measure/snapshots v2/ab/published_v2.json v2/ab/AB_REPORT.md 2>/dev/null; git commit -m "v2 A/B: $(date -u +%FT%H:%MZ)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin "$V2_BRANCH" && git push -q origin HEAD:"$V2_BRANCH" && break; sleep 5; done
