@@ -45,7 +45,8 @@ def score(ep, m=None, tl=None, yt_title=None):
     put('retention', 'duration', 1.0 if d and b[0] <= d <= b[1] else 0.5 if d and o[0] <= d <= o[1] else 0.0, f'{d} ث')
     put('retention', 'silence_share', lin(m.get('silence_share'), I['silence_share']['full_at'], I['silence_share']['zero_at']), f"{m.get('silence_share')}")
     th = max(m.get('text_holds') or [0]); put('retention', 'text_hold', 1.0 if th <= I['text_hold']['max_s'] else 0.0, f'{th} ث')
-    stl = m.get('silent_tail'); put('retention', 'silent_tail', 1.0 if stl is not None and stl <= I['silent_tail']['max_s'] else 0.0, f'{stl} ث')
+    stl = m.get('silent_tail', 0.0 if m.get('duration') else None);  # ci/qa.py مابيكتبش silent_tail لو مفيش صمت في الآخر
+    put('retention', 'silent_tail', 1.0 if stl is not None and stl <= I['silent_tail']['max_s'] else 0.0, f'{stl} ث')
     allnar = ' '.join(nar)
     put('value', 'one_hadith', 1.0 if sum(1 for s in segs if s.get('type') in ('hadith', 'history')) == 1 else 0.0)
     put('value', 'sharh_named', 1.0 if SHARH.search(allnar) else 0.0)
