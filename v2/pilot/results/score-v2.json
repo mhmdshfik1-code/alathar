@@ -1,0 +1,335 @@
+{
+ "V2-P1": {
+  "id": "V2-P1",
+  "score": 9.0,
+  "pass": true,
+  "min": 8.5,
+  "groups": {
+   "hook": 3.0,
+   "retention": 2.5,
+   "value": 2.5,
+   "packaging": 1.0
+  },
+  "detail": {
+   "hook": {
+    "first_word_s": {
+     "got": 1.0,
+     "of": 1.0,
+     "note": "أول كلمة 0.0"
+    },
+    "no_silent_title": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": "كارت عنوان 0.0"
+    },
+    "hook_words": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": "5 كلمة"
+    },
+    "hook_curiosity": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    },
+    "hook_honest": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    }
+   },
+   "retention": {
+    "duration": {
+     "got": 1.0,
+     "of": 1.0,
+     "note": "55.1 ث"
+    },
+    "silence_share": {
+     "got": 1.0,
+     "of": 1.0,
+     "note": "0.03"
+    },
+    "text_hold": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": "0 ث"
+    },
+    "silent_tail": {
+     "got": 0.0,
+     "of": 0.5,
+     "note": "None ث"
+    }
+   },
+   "value": {
+    "one_hadith": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    },
+    "sharh_named": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    },
+    "lesson": {
+     "got": 0.75,
+     "of": 0.75,
+     "note": ""
+    },
+    "soft_cta": {
+     "got": 0.25,
+     "of": 0.25,
+     "note": ""
+    },
+    "series_hook": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    }
+   },
+   "packaging": {
+    "title_len": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": "37 حرف"
+    },
+    "title_plain": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    },
+    "cover_contrast": {
+     "got": 0.0,
+     "of": 0.5,
+     "note": "تباين 33"
+    }
+   }
+  },
+  "gates": {
+   "reviews": true,
+   "qa_v1": true
+  }
+ },
+ "V2-P2": {
+  "id": "V2-P2",
+  "score": 9.5,
+  "pass": true,
+  "min": 8.5,
+  "groups": {
+   "hook": 3.0,
+   "retention": 2.5,
+   "value": 2.5,
+   "packaging": 1.5
+  },
+  "detail": {
+   "hook": {
+    "first_word_s": {
+     "got": 1.0,
+     "of": 1.0,
+     "note": "أول كلمة 0.0"
+    },
+    "no_silent_title": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": "كارت عنوان 0.0"
+    },
+    "hook_words": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": "6 كلمة"
+    },
+    "hook_curiosity": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    },
+    "hook_honest": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    }
+   },
+   "retention": {
+    "duration": {
+     "got": 1.0,
+     "of": 1.0,
+     "note": "49.8 ث"
+    },
+    "silence_share": {
+     "got": 1.0,
+     "of": 1.0,
+     "note": "0.03"
+    },
+    "text_hold": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": "0 ث"
+    },
+    "silent_tail": {
+     "got": 0.0,
+     "of": 0.5,
+     "note": "None ث"
+    }
+   },
+   "value": {
+    "one_hadith": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    },
+    "sharh_named": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    },
+    "lesson": {
+     "got": 0.75,
+     "of": 0.75,
+     "note": ""
+    },
+    "soft_cta": {
+     "got": 0.25,
+     "of": 0.25,
+     "note": ""
+    },
+    "series_hook": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    }
+   },
+   "packaging": {
+    "title_len": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": "34 حرف"
+    },
+    "title_plain": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    },
+    "cover_contrast": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": "تباين 36"
+    }
+   }
+  },
+  "gates": {
+   "reviews": true,
+   "qa_v1": true
+  }
+ },
+ "V2-P3": {
+  "id": "V2-P3",
+  "score": 9.0,
+  "pass": true,
+  "min": 8.5,
+  "groups": {
+   "hook": 3.0,
+   "retention": 2.0,
+   "value": 2.5,
+   "packaging": 1.5
+  },
+  "detail": {
+   "hook": {
+    "first_word_s": {
+     "got": 1.0,
+     "of": 1.0,
+     "note": "أول كلمة 0.0"
+    },
+    "no_silent_title": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": "كارت عنوان 0.0"
+    },
+    "hook_words": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": "5 كلمة"
+    },
+    "hook_curiosity": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    },
+    "hook_honest": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    }
+   },
+   "retention": {
+    "duration": {
+     "got": 0.5,
+     "of": 1.0,
+     "note": "59.1 ث"
+    },
+    "silence_share": {
+     "got": 1.0,
+     "of": 1.0,
+     "note": "0.02"
+    },
+    "text_hold": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": "0 ث"
+    },
+    "silent_tail": {
+     "got": 0.0,
+     "of": 0.5,
+     "note": "None ث"
+    }
+   },
+   "value": {
+    "one_hadith": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    },
+    "sharh_named": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    },
+    "lesson": {
+     "got": 0.75,
+     "of": 0.75,
+     "note": ""
+    },
+    "soft_cta": {
+     "got": 0.25,
+     "of": 0.25,
+     "note": ""
+    },
+    "series_hook": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    }
+   },
+   "packaging": {
+    "title_len": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": "31 حرف"
+    },
+    "title_plain": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": ""
+    },
+    "cover_contrast": {
+     "got": 0.5,
+     "of": 0.5,
+     "note": "تباين 35"
+    }
+   }
+  },
+  "gates": {
+   "reviews": true,
+   "qa_v1": true
+  }
+ }
+}
