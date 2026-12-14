@@ -50,7 +50,7 @@ except (SystemExit, Exception) as e: err('fb_page', e)
 for met in ('page_impressions_unique', 'page_video_views', 'page_post_engagements', 'page_daily_follows_unique'):
     try:
         r = M(f"{v['page_id']}/insights", metric=met, period='day', date_preset='last_7d')
-        out.setdefault('fb_page_insights', {})[met] = [(x['end_time'][:10], x['value']) for x in r['data'][0]['values']] if r.get('data') else r
+        out.setdefault('fb_page_insights', {})[met] = [(x['end_time'][:10], x['value']) for x in r['data'][0]['values']] if r.get('data') else 'empty'
     except (SystemExit, Exception) as e: err('fb_page_insights_' + met, e)
 # ---- فيسبوك: كل بوست
 fb = {}
@@ -133,6 +133,22 @@ try:
     out['yt_analytics'] = {'columns': [h['name'] for h in r.get('columnHeaders', [])], 'rows': r.get('rows', [])}
 except (SystemExit, Exception) as e: err('yt_analytics', e)
 
+def scrub(o):
+    """الريبو Public: أي paging أو نص فيه توكن يتشال قبل الحفظ."""
+    if isinstance(o, dict):
+        return {k: scrub(x) for k, x in o.items() if k not in ('paging', 'next', 'previous')}
+    if isinstance(o, list):
+        return [scrub(x) for x in o]
+    if isinstance(o, str) and ('access_token' in o or 'EAA' in o):
+        return '[scrubbed]'
+    return o
+
+
+out = scrub(out)
+blob = json.dumps(out, ensure_ascii=False)
+assert 'access_token' not in blob and 'EAA' not in blob, 'token-like text in snapshot'
+for _k in ('page_token', 'user_token', 'app_secret'):
+    assert v.get(_k, 'zzzz-none') not in blob
 p = ROOT / 'v2' / 'measure' / 'snapshots' / (NOW.strftime('%Y%m%dT%H%M%SZ') + '.json')
 p.write_text(json.dumps(out, ensure_ascii=False, indent=1))
 # ملخص قصير في اللوج (أرقام بس)
