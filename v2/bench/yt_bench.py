@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """الأثر v2 — benchmarks من YouTube Data API نفسه (مصدر رسمي، أرقام عامة، بتاريخ اليوم).
 تكلفة الكوتا: ~3 وحدات لكل قناة (forHandle + playlistItems + videos). مفيش search.list (100 وحدة).
-الناتج: v2/bench/out/yt_<UTC>.json (أرقام عامة بس، من غير توكنات)."""
+الناتج: v2/bench/data/yt_<UTC>.json (أرقام عامة بس، من غير توكنات)."""
 import json, sys, re, pathlib, datetime as dt, statistics as S, collections
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'ci'))
@@ -58,7 +58,7 @@ for c in CH:
                                 'recent': [(x['pub'][:10], x['views'], x['sec'], x['title']) for x in vids[:8]]}
     except (SystemExit, Exception) as e:
         out['channels'][key] = {'error': str(e)[:300]}
-od = ROOT / 'v2' / 'bench' / 'out'; od.mkdir(exist_ok=True)
+od = ROOT / 'v2' / 'bench' / 'data'; od.mkdir(exist_ok=True)
 p = od / ('yt_' + NOW.strftime('%Y%m%dT%H%M%SZ') + '.json'); p.write_text(json.dumps(out, ensure_ascii=False, indent=1))
 for k, v in out['channels'].items():
     print(k, '|', v.get('title'), v.get('subs'), (v.get('shorts') or {}).get('median_views'), (v.get('long') or {}).get('median_views'), v.get('error', ''))
