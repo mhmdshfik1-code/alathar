@@ -1,14 +1,14 @@
 {
  "V2-P1": {
   "id": "V2-P1",
-  "score": 9.0,
+  "score": 10.0,
   "pass": true,
   "min": 8.5,
   "groups": {
    "hook": 3.0,
-   "retention": 2.5,
+   "retention": 3.0,
    "value": 2.5,
-   "packaging": 1.0
+   "packaging": 1.5
   },
   "detail": {
    "hook": {
@@ -42,7 +42,7 @@
     "duration": {
      "got": 1.0,
      "of": 1.0,
-     "note": "55.1 ث"
+     "note": "55.0 ث"
     },
     "silence_share": {
      "got": 1.0,
@@ -55,9 +55,9 @@
      "note": "0 ث"
     },
     "silent_tail": {
-     "got": 0.0,
+     "got": 0.5,
      "of": 0.5,
-     "note": "None ث"
+     "note": "0.0 ث"
     }
    },
    "value": {
@@ -99,9 +99,9 @@
      "note": ""
     },
     "cover_contrast": {
-     "got": 0.0,
+     "got": 0.5,
      "of": 0.5,
-     "note": "تباين 33"
+     "note": "تباين 81"
     }
    }
   },
@@ -112,12 +112,12 @@
  },
  "V2-P2": {
   "id": "V2-P2",
-  "score": 9.5,
+  "score": 10.0,
   "pass": true,
   "min": 8.5,
   "groups": {
    "hook": 3.0,
-   "retention": 2.5,
+   "retention": 3.0,
    "value": 2.5,
    "packaging": 1.5
   },
@@ -166,9 +166,9 @@
      "note": "0 ث"
     },
     "silent_tail": {
-     "got": 0.0,
+     "got": 0.5,
      "of": 0.5,
-     "note": "None ث"
+     "note": "0.0 ث"
     }
    },
    "value": {
@@ -212,7 +212,7 @@
     "cover_contrast": {
      "got": 0.5,
      "of": 0.5,
-     "note": "تباين 36"
+     "note": "تباين 85"
     }
    }
   },
@@ -223,12 +223,12 @@
  },
  "V2-P3": {
   "id": "V2-P3",
-  "score": 9.0,
+  "score": 9.5,
   "pass": true,
   "min": 8.5,
   "groups": {
    "hook": 3.0,
-   "retention": 2.0,
+   "retention": 2.5,
    "value": 2.5,
    "packaging": 1.5
   },
@@ -264,7 +264,7 @@
     "duration": {
      "got": 0.5,
      "of": 1.0,
-     "note": "59.1 ث"
+     "note": "59.2 ث"
     },
     "silence_share": {
      "got": 1.0,
@@ -277,9 +277,9 @@
      "note": "0 ث"
     },
     "silent_tail": {
-     "got": 0.0,
+     "got": 0.5,
      "of": 0.5,
-     "note": "None ث"
+     "note": "0.0 ث"
     }
    },
    "value": {
@@ -323,7 +323,7 @@
     "cover_contrast": {
      "got": 0.5,
      "of": 0.5,
-     "note": "تباين 35"
+     "note": "تباين 80"
     }
    }
   },

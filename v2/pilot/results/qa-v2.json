@@ -4,23 +4,18 @@
   "V2-P1": {
    "pass": true,
    "blocks": 0,
-   "warns": 2,
+   "warns": 1,
    "notes": [
     {
      "level": "warn",
      "code": "V1",
-     "msg": "نطق السرد فيه 2 فرق (1.6 لكل 100 حرف): «بلهدعع»→«بلهادعع», «نتحب»→«نتحي»"
-    },
-    {
-     "level": "warn",
-     "code": "K2",
-     "msg": "الكافر غامق أو باهت (إضاءة 10، تباين 33) — مش هيبان في الفيد"
+     "msg": "نطق السرد فيه 2 فرق (1.6 لكل 100 حرف): «بلهدعع»→«بلهادعع», «نكمااطل»→«نكماطل»"
     }
    ],
    "metrics": {
-    "duration": 55.1,
+    "duration": 55.0,
     "lufs": -16.4,
-    "peak": -1.3,
+    "peak": -1.4,
     "silence_total": 1.4,
     "silence_share": 0.03,
     "first_word_at": 0.0,
@@ -28,31 +23,26 @@
     "text_holds": [],
     "subs": 20,
     "cover": {
-     "mean": 10,
-     "contrast": 33
+     "mean": 52,
+     "contrast": 81
     }
    }
   },
   "V2-P2": {
    "pass": true,
    "blocks": 0,
-   "warns": 2,
+   "warns": 1,
    "notes": [
     {
      "level": "warn",
      "code": "V1",
-     "msg": "نطق السرد فيه 2 فرق (1.5 لكل 100 حرف): «لدجالتاب»→«لدجهتاب», «طالكبري»→«طالفبري»"
-    },
-    {
-     "level": "warn",
-     "code": "K2",
-     "msg": "الكافر غامق أو باهت (إضاءة 9، تباين 36) — مش هيبان في الفيد"
+     "msg": "نطق السرد فيه 1 فرق (0.8 لكل 100 حرف): «دجالتاب»→«دجارتاب»"
     }
    ],
    "metrics": {
     "duration": 49.8,
     "lufs": -16.7,
-    "peak": -1.3,
+    "peak": -1.4,
     "silence_total": 1.4,
     "silence_share": 0.03,
     "first_word_at": 0.0,
@@ -60,31 +50,20 @@
     "text_holds": [],
     "subs": 16,
     "cover": {
-     "mean": 9,
-     "contrast": 36
+     "mean": 48,
+     "contrast": 85
     }
    }
   },
   "V2-P3": {
    "pass": true,
    "blocks": 0,
-   "warns": 2,
-   "notes": [
-    {
-     "level": "warn",
-     "code": "V1",
-     "msg": "نطق السرد فيه 1 فرق (0.7 لكل 100 حرف): «وويتميل»→«وويطميل»"
-    },
-    {
-     "level": "warn",
-     "code": "K2",
-     "msg": "الكافر غامق أو باهت (إضاءة 9، تباين 35) — مش هيبان في الفيد"
-    }
-   ],
+   "warns": 0,
+   "notes": [],
    "metrics": {
-    "duration": 59.1,
+    "duration": 59.2,
     "lufs": -16.8,
-    "peak": -1.2,
+    "peak": -1.3,
     "silence_total": 1.4,
     "silence_share": 0.02,
     "first_word_at": 0.0,
@@ -92,8 +71,8 @@
     "text_holds": [],
     "subs": 22,
     "cover": {
-     "mean": 9,
-     "contrast": 35
+     "mean": 51,
+     "contrast": 80
     }
    }
   }

@@ -21,31 +21,31 @@
    "type": "narration",
    "id": null,
    "start": 0.6,
-   "end": 10.1,
+   "end": 10.13,
    "voiced": null,
    "silent_text": null
   },
   {
    "type": "hadith",
    "id": "H0107",
-   "start": 10.1,
-   "end": 32.33,
+   "start": 10.13,
+   "end": 32.37,
    "voiced": true,
    "silent_text": null
   },
   {
    "type": "narration",
    "id": null,
-   "start": 32.33,
-   "end": 52.73,
+   "start": 32.37,
+   "end": 52.6,
    "voiced": null,
    "silent_text": null
   },
   {
    "type": "closing",
    "id": null,
-   "start": 52.73,
-   "end": 55.1,
+   "start": 52.6,
+   "end": 55.0,
    "voiced": null,
    "silent_text": null
   }
