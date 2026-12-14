@@ -123,7 +123,15 @@ EXTRA9 = [('bukhari', 1681, 59, 59, 'S1', S1N), ('bukhari', 1681, 81, 81, 'S1', 
           ('muslim', 711, 1012, 1016, 'S1', S1N), ('muslim', 711, 2671, 2674, 'S1', S1N),
           ('muslim', 711, 2894, 2894, 'S1', S1N), ('muslim', 711, 2907, 2908, 'S1', S1N),
           ('muslim', 711, 143, 143, 'S1', S1N)]
+S8N = 'السيرة النبوية'
+EXTRA10 = [('bukhari', 1681, 3949, 4473, 'S8', S8N),   # 2026-12-14 توسيع التاريخ للريلز: كتاب المغازي
+           ('bukhari', 1681, 3776, 3948, 'S8', S8N),   # مناقب الأنصار (الهجرة)
+           ('bukhari', 1681, 3532, 3588, 'S8', S8N),   # صفة النبي ﷺ وعلامات النبوة
+           ('muslim', 711, 1730, 1817, 'S8', S8N)]     # الجهاد والسير
+EXTRA11 = [('muslim', 711, 2276, 2380, 'S8', S8N)]     # 2026-12-14 كتاب الفضائل (فضائل النبي ﷺ وشمائله)
 if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[2] == 'extra10': RANGES[:] = EXTRA10
+    if len(sys.argv) > 2 and sys.argv[2] == 'extra11': RANGES[:] = EXTRA11
     if len(sys.argv) > 2 and sys.argv[2] == 'extra8': RANGES[:] = EXTRA8
     if len(sys.argv) > 2 and sys.argv[2] == 'extra9': RANGES[:] = EXTRA9
     if len(sys.argv) > 2 and sys.argv[2] == 'extra8b': RANGES[:] = EXTRA8B
