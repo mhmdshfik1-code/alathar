@@ -22,9 +22,12 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
-        with: { path: v1 }
+        with:
+          path: v1
       - uses: actions/checkout@v5
-        with: { ref: ${{ env.V2_BRANCH }}, path: v2b }
+        with:
+          ref: claude/project-thread-ppa23u
+          path: v2b
       - name: قياس
         working-directory: v2b
         run: python3 v2/measure/collect.py
