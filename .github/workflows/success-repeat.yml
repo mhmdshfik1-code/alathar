@@ -1,0 +1,28 @@
+# «النجاح يتعاد» — كل جمعة: سحب أرقام آخر 14 يوم + الترتيب بالكود (قراية بس). القاعدة: ARCHITECTURE.md §15.
+# التحليل والنسخ المعدّلة بتعملها مهمة Claude المجدولة بعدها (الجمعة 10:10 الكويت).
+name: النجاح يتعاد
+on:
+  schedule: [{ cron: '20 5 * * 5' }]   # الجمعة 08:20 الكويت
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['ci/success_repeat.py', 'ci/success_repeat.RUN']
+permissions:
+  contents: write
+concurrency: { group: success-repeat, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ATHAR_VAULT_KEY: ${{ secrets.ATHAR_VAULT_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 ci/success_repeat.py all
+      - name: حفظ النتيجة
+        run: |
+          git config user.name athar-bot; git config user.email athar-bot@users.noreply.github.com
+          git add متابعة
+          ! grep -rlE 'EAA[A-Za-z0-9]{20}|access_token=|ya29\.' متابعة || { echo 'token-like text found, not committing'; exit 1; }
+          git commit -m "النجاح يتعاد: أرقام $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin HEAD:"$GITHUB_REF_NAME" && break; sleep 5; done
