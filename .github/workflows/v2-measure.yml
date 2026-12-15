@@ -1,0 +1,26 @@
+# الأثر v2 — لقطة قياس (قراية بس). بتشتغل على فرع v2 بس، ومابتلمسش v1.
+name: v2 لقطة قياس
+on:
+  push:
+    branches: [claude/project-thread-ppa23u]
+    paths: ['v2/measure/collect.py', 'v2/measure/RUN', 'v2/bench/yt_bench.py', 'v2/bench/channels.json']
+permissions:
+  contents: write
+concurrency: { group: v2-measure, cancel-in-progress: false }
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ATHAR_VAULT_KEY: ${{ secrets.ATHAR_VAULT_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 v2/measure/collect.py
+      - run: python3 v2/bench/yt_bench.py || true
+      - name: حفظ اللقطة على فرع v2
+        run: |
+          git config user.name athar-v2-bot; git config user.email athar-v2-bot@users.noreply.github.com
+          git add v2/measure/snapshots v2/bench/data
+          ! grep -rlE 'EAA[A-Za-z0-9]{20}|access_token=|ya29\.' v2/measure/snapshots v2/bench/data || { echo 'token-like text found, not committing'; exit 1; }
+          git commit -m "v2: لقطة قياس $(date -u +%FT%H:%MZ)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin HEAD:"$GITHUB_REF_NAME" && break; sleep 5; done

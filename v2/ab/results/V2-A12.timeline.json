@@ -1,0 +1,59 @@
+{
+ "tool": "cinema-v2-2026-12-14",
+ "segments": [
+  {
+   "type": "bismillah",
+   "id": null,
+   "start": 0.0,
+   "end": 0.6,
+   "voiced": null,
+   "silent_text": null
+  },
+  {
+   "type": "title",
+   "id": null,
+   "start": 0.6,
+   "end": 0.6,
+   "voiced": null,
+   "silent_text": null
+  },
+  {
+   "type": "narration",
+   "id": null,
+   "start": 0.6,
+   "end": 11.03,
+   "voiced": null,
+   "silent_text": null
+  },
+  {
+   "type": "hadith",
+   "id": "H0221",
+   "start": 11.03,
+   "end": 27.93,
+   "voiced": false,
+   "silent_text": [
+    {
+     "at": 11.03,
+     "dur": 16.89,
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "type": "narration",
+   "id": null,
+   "start": 27.93,
+   "end": 54.73,
+   "voiced": null,
+   "silent_text": null
+  },
+  {
+   "type": "closing",
+   "id": null,
+   "start": 54.73,
+   "end": 56.9,
+   "voiced": null,
+   "silent_text": null
+  }
+ ]
+}

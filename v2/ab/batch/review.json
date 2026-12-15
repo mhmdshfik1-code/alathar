@@ -1,0 +1,94 @@
+{
+ "bank_size": 240,
+ "bank_bad": [],
+ "episodes": {
+  "V2-A01.json": {
+   "hadith": [],
+   "aqeedah": [],
+   "legal": [],
+   "warnings": [],
+   "pass": true
+  },
+  "V2-A02.json": {
+   "hadith": [],
+   "aqeedah": [],
+   "legal": [],
+   "warnings": [],
+   "pass": true
+  },
+  "V2-A03.json": {
+   "hadith": [],
+   "aqeedah": [],
+   "legal": [],
+   "warnings": [],
+   "pass": true
+  },
+  "V2-A04.json": {
+   "hadith": [],
+   "aqeedah": [],
+   "legal": [],
+   "warnings": [],
+   "pass": true
+  },
+  "V2-A05.json": {
+   "hadith": [],
+   "aqeedah": [],
+   "legal": [],
+   "warnings": [],
+   "pass": true
+  },
+  "V2-A06.json": {
+   "hadith": [],
+   "aqeedah": [],
+   "legal": [],
+   "warnings": [],
+   "pass": true
+  },
+  "V2-A07.json": {
+   "hadith": [],
+   "aqeedah": [],
+   "legal": [],
+   "warnings": [],
+   "pass": true
+  },
+  "V2-A08.json": {
+   "hadith": [],
+   "aqeedah": [],
+   "legal": [],
+   "warnings": [],
+   "pass": true
+  },
+  "V2-A09.json": {
+   "hadith": [],
+   "aqeedah": [],
+   "legal": [],
+   "warnings": [],
+   "pass": true
+  },
+  "V2-A10.json": {
+   "hadith": [],
+   "aqeedah": [],
+   "legal": [],
+   "warnings": [],
+   "pass": true
+  },
+  "V2-A11.json": {
+   "hadith": [],
+   "aqeedah": [],
+   "legal": [],
+   "warnings": [],
+   "pass": true
+  },
+  "V2-A12.json": {
+   "hadith": [],
+   "aqeedah": [],
+   "legal": [],
+   "warnings": [],
+   "pass": true
+  }
+ },
+ "swaps": [],
+ "stopped": [],
+ "reserve_left": 0,
+ "pass": true
+}
