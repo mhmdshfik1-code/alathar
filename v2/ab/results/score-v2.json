@@ -1,8 +1,8 @@
 {
  "V2-A01": {
   "id": "V2-A01",
-  "score": 0.0,
-  "pass": false,
+  "score": 10.0,
+  "pass": true,
   "min": 8.5,
   "groups": {
    "hook": 3.0,
@@ -42,7 +42,7 @@
     "duration": {
      "got": 1.0,
      "of": 1.0,
-     "note": "41.2 ث"
+     "note": "47.7 ث"
     },
     "silence_share": {
      "got": 1.0,
@@ -105,10 +105,9 @@
     }
    }
   },
-  "score_raw": 10.0,
   "gates": {
    "reviews": true,
-   "qa_v1": false
+   "qa_v1": true
   }
  },
  "V2-A02": {
@@ -154,12 +153,12 @@
     "duration": {
      "got": 1.0,
      "of": 1.0,
-     "note": "46.1 ث"
+     "note": "45.5 ث"
     },
     "silence_share": {
      "got": 1.0,
      "of": 1.0,
-     "note": "0.03"
+     "note": "0.06"
     },
     "text_hold": {
      "got": 0.5,
@@ -376,7 +375,7 @@
     "duration": {
      "got": 1.0,
      "of": 1.0,
-     "note": "45.3 ث"
+     "note": "46.0 ث"
     },
     "silence_share": {
      "got": 0.6,
@@ -446,11 +445,11 @@
  },
  "V2-A05": {
   "id": "V2-A05",
-  "score": 0.0,
-  "pass": false,
+  "score": 10.0,
+  "pass": true,
   "min": 8.5,
   "groups": {
-   "hook": 2.5,
+   "hook": 3.0,
    "retention": 3.0,
    "value": 2.5,
    "packaging": 1.5
@@ -473,7 +472,7 @@
      "note": "9 كلمة"
     },
     "hook_curiosity": {
-     "got": 0.0,
+     "got": 0.5,
      "of": 0.5,
      "note": ""
     },
@@ -487,7 +486,7 @@
     "duration": {
      "got": 1.0,
      "of": 1.0,
-     "note": "44.1 ث"
+     "note": "50.1 ث"
     },
     "silence_share": {
      "got": 1.0,
@@ -550,20 +549,19 @@
     }
    }
   },
-  "score_raw": 9.5,
   "gates": {
    "reviews": true,
-   "qa_v1": false
+   "qa_v1": true
   }
  },
  "V2-A06": {
   "id": "V2-A06",
-  "score": 9.84,
+  "score": 9.5,
   "pass": true,
   "min": 8.5,
   "groups": {
    "hook": 3.0,
-   "retention": 2.84,
+   "retention": 2.5,
    "value": 2.5,
    "packaging": 1.5
   },
@@ -597,19 +595,19 @@
    },
    "retention": {
     "duration": {
-     "got": 1.0,
+     "got": 0.5,
      "of": 1.0,
-     "note": "55.2 ث"
+     "note": "61.0 ث"
     },
     "silence_share": {
-     "got": 0.84,
+     "got": 1.0,
      "of": 1.0,
-     "note": "0.24"
+     "note": "0.02"
     },
     "text_hold": {
      "got": 0.5,
      "of": 0.5,
-     "note": "1.2 ث"
+     "note": "0 ث"
     },
     "silent_tail": {
      "got": 0.5,
@@ -780,12 +778,12 @@
  },
  "V2-A08": {
   "id": "V2-A08",
-  "score": 10.0,
+  "score": 9.68,
   "pass": true,
   "min": 8.5,
   "groups": {
    "hook": 3.0,
-   "retention": 3.0,
+   "retention": 2.68,
    "value": 2.5,
    "packaging": 1.5
   },
@@ -821,17 +819,17 @@
     "duration": {
      "got": 1.0,
      "of": 1.0,
-     "note": "53.1 ث"
+     "note": "47.9 ث"
     },
     "silence_share": {
-     "got": 1.0,
+     "got": 0.68,
      "of": 1.0,
-     "note": "0.03"
+     "note": "0.28"
     },
     "text_hold": {
      "got": 0.5,
      "of": 0.5,
-     "note": "0 ث"
+     "note": "1.2 ث"
     },
     "silent_tail": {
      "got": 0.5,
@@ -932,7 +930,7 @@
     "duration": {
      "got": 1.0,
      "of": 1.0,
-     "note": "47.3 ث"
+     "note": "48.1 ث"
     },
     "silence_share": {
      "got": 0.6,
@@ -1043,7 +1041,7 @@
     "duration": {
      "got": 1.0,
      "of": 1.0,
-     "note": "51.6 ث"
+     "note": "52.0 ث"
     },
     "silence_share": {
      "got": 1.0,
@@ -1118,7 +1116,7 @@
   "min": 8.5,
   "groups": {
    "hook": 3.0,
-   "retention": 2.36,
+   "retention": 2.52,
    "value": 2.5,
    "packaging": 1.5
   },
@@ -1137,7 +1135,7 @@
     "hook_words": {
      "got": 0.5,
      "of": 0.5,
-     "note": "2 كلمة"
+     "note": "7 كلمة"
     },
     "hook_curiosity": {
      "got": 0.5,
@@ -1154,12 +1152,12 @@
     "duration": {
      "got": 1.0,
      "of": 1.0,
-     "note": "43.7 ث"
+     "note": "48.2 ث"
     },
     "silence_share": {
-     "got": 0.36,
+     "got": 0.52,
      "of": 1.0,
-     "note": "0.36"
+     "note": "0.32"
     },
     "text_hold": {
      "got": 0.5,
@@ -1213,11 +1211,11 @@
     "cover_contrast": {
      "got": 0.5,
      "of": 0.5,
-     "note": "تباين 74"
+     "note": "تباين 80"
     }
    }
   },
-  "score_raw": 9.36,
+  "score_raw": 9.52,
   "gates": {
    "reviews": true,
    "qa_v1": false
@@ -1266,7 +1264,7 @@
     "duration": {
      "got": 1.0,
      "of": 1.0,
-     "note": "56.8 ث"
+     "note": "56.9 ث"
     },
     "silence_share": {
      "got": 0.56,
@@ -1325,7 +1323,7 @@
     "cover_contrast": {
      "got": 0.5,
      "of": 0.5,
-     "note": "تباين 76"
+     "note": "تباين 75"
     }
    }
   },

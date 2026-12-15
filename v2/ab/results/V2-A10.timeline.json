@@ -29,23 +29,23 @@
    "type": "hadith",
    "id": "H0229",
    "start": 10.1,
-   "end": 26.8,
+   "end": 26.9,
    "voiced": true,
    "silent_text": null
   },
   {
    "type": "narration",
    "id": null,
-   "start": 26.8,
-   "end": 49.47,
+   "start": 26.9,
+   "end": 49.87,
    "voiced": null,
    "silent_text": null
   },
   {
    "type": "closing",
    "id": null,
-   "start": 49.47,
-   "end": 51.6,
+   "start": 49.87,
+   "end": 52.0,
    "voiced": null,
    "silent_text": null
   }

@@ -2,36 +2,36 @@
  "version": 1,
  "items": {
   "V2-A01": {
-   "pass": false,
-   "blocks": 1,
-   "warns": 1,
+   "pass": true,
+   "blocks": 0,
+   "warns": 2,
    "notes": [
     {
-     "level": "block",
-     "code": "M1",
-     "msg": "المدة 41.2 ثانية برّه الحد 45–75"
+     "level": "warn",
+     "code": "V1",
+     "msg": "نطق السرد فيه 1 فرق (0.9 لكل 100 حرف): «اخذالع»→«اخذوالع»"
     },
     {
      "level": "warn",
      "code": "E2",
-     "msg": "فراغ ميت 1.7 ثانية عند 21.0 (صمت مش جوه حديث مكتوب)"
+     "msg": "فراغ ميت 1.7 ثانية عند 25.0 (صمت مش جوه حديث مكتوب)"
     }
    ],
    "metrics": {
-    "duration": 41.2,
-    "lufs": -17.0,
-    "peak": -1.4,
+    "duration": 47.7,
+    "lufs": -16.9,
+    "peak": -1.3,
     "silence_total": 1.7,
     "silence_share": 0.04,
     "first_word_at": 0.0,
     "dead_gaps": [
      {
-      "at": 21.0,
+      "at": 25.0,
       "len": 1.7
      }
     ],
     "text_holds": [],
-    "subs": 16,
+    "subs": 19,
     "cover": {
      "mean": 46,
      "contrast": 71
@@ -46,24 +46,24 @@
     {
      "level": "warn",
      "code": "V1",
-     "msg": "نطق السرد فيه 1 فرق (0.9 لكل 100 حرف): «نتحب»→«نتحي»"
+     "msg": "نطق السرد فيه 1 فرق (0.9 لكل 100 حرف): «اوفبهو»→«اوفيبهو»"
     },
     {
      "level": "warn",
      "code": "E2",
-     "msg": "فراغ ميت 1.6 ثانية عند 24.5 (صمت مش جوه حديث مكتوب)"
+     "msg": "فراغ ميت 1.6 ثانية عند 23.8 (صمت مش جوه حديث مكتوب)"
     }
    ],
    "metrics": {
-    "duration": 46.1,
+    "duration": 45.5,
     "lufs": -16.8,
     "peak": -1.4,
-    "silence_total": 1.6,
-    "silence_share": 0.03,
+    "silence_total": 2.6,
+    "silence_share": 0.06,
     "first_word_at": 0.0,
     "dead_gaps": [
      {
-      "at": 24.5,
+      "at": 23.8,
       "len": 1.6
      }
     ],
@@ -88,7 +88,7 @@
     {
      "level": "warn",
      "code": "S1",
-     "msg": "1 سطر ترجمة بيلمع أقل من 0.7 ثانية (مثلاً «قَالَ:» عند 22.3)"
+     "msg": "1 سطر ترجمة بيلمع أقل من 0.7 ثانية (مثلاً «قَالَ:» عند 22.4)"
     }
    ],
    "metrics": {
@@ -115,14 +115,14 @@
     {
      "level": "warn",
      "code": "S1",
-     "msg": "1 سطر ترجمة بيلمع أقل من 0.7 ثانية (مثلاً «قَوْلًا.» عند 29.4)"
+     "msg": "1 سطر ترجمة بيلمع أقل من 0.7 ثانية (مثلاً «قَوْلًا.» عند 30.2)"
     }
    ],
    "metrics": {
-    "duration": 45.3,
-    "lufs": -16.9,
-    "peak": -1.4,
-    "silence_total": 13.5,
+    "duration": 46.0,
+    "lufs": -16.8,
+    "peak": -1.2,
+    "silence_total": 13.6,
     "silence_share": 0.3,
     "first_word_at": 0.0,
     "dead_gaps": [],
@@ -137,26 +137,41 @@
    }
   },
   "V2-A05": {
-   "pass": false,
-   "blocks": 1,
-   "warns": 0,
+   "pass": true,
+   "blocks": 0,
+   "warns": 3,
    "notes": [
     {
-     "level": "block",
-     "code": "M1",
-     "msg": "المدة 44.1 ثانية برّه الحد 45–75"
+     "level": "warn",
+     "code": "V1",
+     "msg": "نطق السرد فيه 1 فرق (2.0 لكل 100 حرف): «قطفماهي»→«قطفراهي»"
+    },
+    {
+     "level": "warn",
+     "code": "V2",
+     "msg": "الإلقاء بطيء: 4.4 حرف/ثانية (كريم الطبيعي ~6 من غير الحركات)"
+    },
+    {
+     "level": "warn",
+     "code": "E2",
+     "msg": "فراغ ميت 1.6 ثانية عند 20.9 (صمت مش جوه حديث مكتوب)"
     }
    ],
    "metrics": {
-    "duration": 44.1,
+    "duration": 50.1,
     "lufs": -16.5,
-    "peak": -1.4,
-    "silence_total": 1.4,
+    "peak": -1.3,
+    "silence_total": 1.6,
     "silence_share": 0.03,
     "first_word_at": 0.0,
-    "dead_gaps": [],
+    "dead_gaps": [
+     {
+      "at": 20.9,
+      "len": 1.6
+     }
+    ],
     "text_holds": [],
-    "subs": 15,
+    "subs": 17,
     "cover": {
      "mean": 52,
      "contrast": 81
@@ -169,16 +184,14 @@
    "warns": 0,
    "notes": [],
    "metrics": {
-    "duration": 55.2,
-    "lufs": -16.8,
+    "duration": 61.0,
+    "lufs": -16.7,
     "peak": -1.3,
-    "silence_total": 13.2,
-    "silence_share": 0.24,
+    "silence_total": 1.4,
+    "silence_share": 0.02,
     "first_word_at": 0.0,
     "dead_gaps": [],
-    "text_holds": [
-     1.2
-    ],
+    "text_holds": [],
     "subs": 21,
     "cover": {
      "mean": 46,
@@ -189,18 +202,12 @@
   "V2-A07": {
    "pass": true,
    "blocks": 0,
-   "warns": 1,
-   "notes": [
-    {
-     "level": "warn",
-     "code": "V1",
-     "msg": "نطق السرد فيه 1 فرق (2.2 لكل 100 حرف): «كلفاماه»→«كلفماه»"
-    }
-   ],
+   "warns": 0,
+   "notes": [],
    "metrics": {
     "duration": 52.1,
-    "lufs": -16.3,
-    "peak": -1.4,
+    "lufs": -16.2,
+    "peak": -1.3,
     "silence_total": 13.7,
     "silence_share": 0.26,
     "first_word_at": 0.0,
@@ -223,18 +230,20 @@
     {
      "level": "warn",
      "code": "V1",
-     "msg": "نطق السرد فيه 1 فرق (0.7 لكل 100 حرف): «يشالاي»→«يشانلاي»"
+     "msg": "نطق السرد فيه 2 فرق (1.4 لكل 100 حرف): «يشالاي»→«يشانلاي», «ايعوبني»→«ايعبني»"
     }
    ],
    "metrics": {
-    "duration": 53.1,
-    "lufs": -16.8,
+    "duration": 47.9,
+    "lufs": -16.7,
     "peak": -1.3,
-    "silence_total": 1.4,
-    "silence_share": 0.03,
+    "silence_total": 13.2,
+    "silence_share": 0.28,
     "first_word_at": 0.0,
     "dead_gaps": [],
-    "text_holds": [],
+    "text_holds": [
+     1.2
+    ],
     "subs": 19,
     "cover": {
      "mean": 51,
@@ -255,14 +264,14 @@
     {
      "level": "warn",
      "code": "S1",
-     "msg": "2 سطر ترجمة بيلمع أقل من 0.7 ثانية (مثلاً «فِيهِ.» عند 24.4)"
+     "msg": "2 سطر ترجمة بيلمع أقل من 0.7 ثانية (مثلاً «فِيهِ.» عند 24.6)"
     }
    ],
    "metrics": {
-    "duration": 47.3,
+    "duration": 48.1,
     "lufs": -16.6,
     "peak": -1.4,
-    "silence_total": 14.1,
+    "silence_total": 14.4,
     "silence_share": 0.3,
     "first_word_at": 0.0,
     "dead_gaps": [],
@@ -284,14 +293,14 @@
     {
      "level": "warn",
      "code": "S1",
-     "msg": "1 سطر ترجمة بيلمع أقل من 0.7 ثانية (مثلاً «نَعَمْ،» عند 5.5)"
+     "msg": "1 سطر ترجمة بيلمع أقل من 0.7 ثانية (مثلاً «نَعَمْ،» عند 5.6)"
     }
    ],
    "metrics": {
-    "duration": 51.6,
-    "lufs": -16.6,
-    "peak": -1.1,
-    "silence_total": 1.4,
+    "duration": 52.0,
+    "lufs": -16.4,
+    "peak": -1.3,
+    "silence_total": 1.3,
     "silence_share": 0.03,
     "first_word_at": 0.0,
     "dead_gaps": [],
@@ -306,44 +315,39 @@
   "V2-A11": {
    "pass": false,
    "blocks": 1,
-   "warns": 3,
+   "warns": 2,
    "notes": [
     {
-     "level": "warn",
-     "code": "V1",
-     "msg": "نطق السرد فيه 1 فرق (2.9 لكل 100 حرف): «دميتفما»→«دميهفما»"
-    },
-    {
-     "level": "warn",
-     "code": "V1",
-     "msg": "نطق السرد فيه 2 فرق (1.9 لكل 100 حرف): «همحسوبف»→«همحصوبف», «تسبهتاب»→«تسبتاب»"
-    },
-    {
      "level": "block",
-     "code": "M1",
-     "msg": "المدة 43.7 ثانية برّه الحد 45–75"
+     "code": "V1",
+     "msg": "نطق السرد فيه 2 فرق (4.3 لكل 100 حرف): «اصبعا»→«اسبعا», «دميتفيب»→«دميهفيب»"
+    },
+    {
+     "level": "warn",
+     "code": "V1",
+     "msg": "نطق السرد فيه 1 فرق (0.8 لكل 100 حرف): «تسبهتاب»→«تسبتاب»"
     },
     {
      "level": "warn",
      "code": "S1",
-     "msg": "1 سطر ترجمة بيلمع أقل من 0.7 ثانية (مثلاً «اللَّهِ.» عند 29.8)"
+     "msg": "1 سطر ترجمة بيلمع أقل من 0.7 ثانية (مثلاً «اللَّهِ.» عند 31.4)"
     }
    ],
    "metrics": {
-    "duration": 43.7,
-    "lufs": -16.6,
-    "peak": -1.3,
+    "duration": 48.2,
+    "lufs": -16.5,
+    "peak": -1.4,
     "silence_total": 15.6,
-    "silence_share": 0.36,
+    "silence_share": 0.32,
     "first_word_at": 0.0,
     "dead_gaps": [],
     "text_holds": [
      1.2
     ],
-    "subs": 17,
+    "subs": 18,
     "cover": {
-     "mean": 46,
-     "contrast": 74
+     "mean": 51,
+     "contrast": 80
     }
    }
   },
@@ -355,14 +359,14 @@
     {
      "level": "warn",
      "code": "S1",
-     "msg": "1 سطر ترجمة بيلمع أقل من 0.7 ثانية (مثلاً «فَقَالَ:» عند 18.9)"
+     "msg": "1 سطر ترجمة بيلمع أقل من 0.7 ثانية (مثلاً «فَقَالَ:» عند 19.0)"
     }
    ],
    "metrics": {
-    "duration": 56.8,
-    "lufs": -16.8,
+    "duration": 56.9,
+    "lufs": -16.7,
     "peak": -1.3,
-    "silence_total": 17.7,
+    "silence_total": 17.6,
     "silence_share": 0.31,
     "first_word_at": 0.0,
     "dead_gaps": [],
@@ -372,7 +376,7 @@
     "subs": 19,
     "cover": {
      "mean": 50,
-     "contrast": 76
+     "contrast": 75
     }
    }
   }

@@ -21,19 +21,19 @@
    "type": "narration",
    "id": null,
    "start": 0.6,
-   "end": 11.1,
+   "end": 11.33,
    "voiced": null,
    "silent_text": null
   },
   {
    "type": "hadith",
    "id": "H0209",
-   "start": 11.1,
-   "end": 24.23,
+   "start": 11.33,
+   "end": 24.47,
    "voiced": false,
    "silent_text": [
     {
-     "at": 11.1,
+     "at": 11.33,
      "dur": 13.14,
      "hold": 1.2
     }
@@ -42,7 +42,7 @@
   {
    "type": "narration",
    "id": null,
-   "start": 24.23,
+   "start": 24.47,
    "end": 49.77,
    "voiced": null,
    "silent_text": null
@@ -51,7 +51,7 @@
    "type": "closing",
    "id": null,
    "start": 49.77,
-   "end": 52.13,
+   "end": 52.07,
    "voiced": null,
    "silent_text": null
   }
