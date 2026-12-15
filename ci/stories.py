@@ -70,13 +70,16 @@ def main():
     else:
         path = to_story_jpg(item['dir'] / f"{item['id']}-{n}.png", tmp / f"{item['id']}-{n}-story.jpg")
     label = f"{item['id']}{'' if n is None else f' شريحة {n}'}"
+    def slide_alt():
+        sl = next((c for c in cands if c[0] == 'slide'), None)
+        if not sl:
+            return None, None
+        P.fetch(sl[1]['tag'], sl[1]['assets'], sl[1]['dir'])
+        return (to_story_jpg(sl[1]['dir'] / f"{sl[1]['id']}-{sl[2]}.png", tmp / f"{sl[1]['id']}-{sl[2]}-story.jpg"),
+                f"{sl[1]['id']} شريحة {sl[2]}")
     alt, alt_label = None, None  # ستوري الفيديو على إنستجرام حدّه 60 ثانية: الريل الأطول ← شريحة بداله
     if kind == 'reel' and dur(path) > 59.5:
-        sl = next((c for c in cands if c[0] == 'slide'), None)
-        if sl:
-            P.fetch(sl[1]['tag'], sl[1]['assets'], sl[1]['dir'])
-            alt = to_story_jpg(sl[1]['dir'] / f"{sl[1]['id']}-{sl[2]}.png", tmp / f"{sl[1]['id']}-{sl[2]}-story.jpg")
-            alt_label = f"{sl[1]['id']} شريحة {sl[2]}"
+        alt, alt_label = slide_alt()
     print(f'{today} خانة {slot}: {label}')
     if a.dry:
         return
@@ -95,7 +98,20 @@ def main():
             day.setdefault(key, {})[plat] = {'what': what, 'id': sid, 'at': dt.datetime.now(P.KW).isoformat(timespec='minutes')}
             print(f'✅ ستوري {plat}: {what}')
         except (SystemExit, Exception) as ex:
-            print(f'❌ ستوري {plat}: {str(ex)[:300]}'); failed = True
+            print(f'❌ ستوري {plat}: {str(ex)[:300]}')
+            # إنستجرام بيرفض ملف فيديو الستوري أحياناً (ProcessingFailedError) ← شريحة بداله علشان الخانة ماتفضاش
+            if plat == 'instagram' and kind == 'reel' and not alt:
+                try:
+                    fb_path, fb_what = slide_alt()
+                    if not fb_path:
+                        raise RuntimeError('مفيش شريحة بديلة')
+                    sid = meta.ig_story(fb_path)
+                    day.setdefault(key, {})[plat] = {'what': fb_what, 'id': sid, 'at': dt.datetime.now(P.KW).isoformat(timespec='minutes')}
+                    print(f'✅ ستوري {plat} (شريحة بدل الفيديو): {fb_what}')
+                except (SystemExit, Exception) as ex2:
+                    print(f'❌ ستوري {plat} (الشريحة كمان): {str(ex2)[:300]}'); failed = True
+            else:
+                failed = True
         P.save(st)
     for d in list(st['stories']):  # نحتفظ بآخر 14 يوم بس
         if d < (now - dt.timedelta(days=14)).strftime('%Y-%m-%d'):
