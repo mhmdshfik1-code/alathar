@@ -11,6 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'متابعة' / 'النجاح_يتعاد'
 KW = dt.timezone(dt.timedelta(hours=3))
 WINDOW_D, MIN_AGE_H = 14, 72
+MARK = '<!-- تحليل -->'
 W = {'shares': 3, 'saves': 2, 'comments': 1.5, 'likes': 0.5}
 
 
@@ -175,33 +176,47 @@ def score(data_path=None):
     d = json.loads(data_path.read_text())
     date = data_path.stem
     posts = [p for p in d['posts'] if not p.get('err')]
-    # تجميع على مستوى المحتوى
+    # 1) قاعدة الـ 10% على مستوى البوست، ومتوسط كل منصة لوحدها (فيسبوك ~200 ويوتيوب ~50، فالمتوسط المشترك يظلم يوتيوب)
+    pavg = {}
+    for p in posts:
+        v = (p.get('m') or {}).get('views')
+        if v is not None: pavg.setdefault(p['platform'], []).append(int(v))
+    pavg = {k: sum(x) / len(x) for k, x in pavg.items()}
+    small_posts = [p for p in posts if (p.get('m') or {}).get('views') is not None and int(p['m']['views']) < 0.10 * pavg[p['platform']]]
+    sp = {id(p) for p in small_posts}
+    # 2) تجميع على مستوى المحتوى (نفس الريل على أكتر من منصة)
     agg = {}
     for p in posts:
         m = p.get('m') or {}
+        if id(p) in sp or m.get('views') is None: continue
         a = agg.setdefault(p['cid'], {'cid': p['cid'], 'platforms': [], 'views': 0, 'shares': 0, 'saves': 0, 'comments': 0, 'likes': 0,
-                                      'views_known': False, 'completion': [], 'at_utc': p.get('at_utc'), 'urls': [], 'missing': set()})
+                                      'completion': [], 'at_utc': p.get('at_utc'), 'urls': [], 'missing': set()})
         a['platforms'].append(p['platform']); a['urls'].append(p['url'])
         a['at_utc'] = min(a['at_utc'] or p.get('at_utc'), p.get('at_utc') or a['at_utc'])
-        if m.get('views') is not None:
-            a['views'] += int(m['views']); a['views_known'] = True
-            for k in ('shares', 'saves', 'comments', 'likes'):
-                if m.get(k) is None: a['missing'].add(f"{k}@{p['platform']}")
-                else: a[k] += int(m[k])
-            if m.get('completion') is not None: a['completion'].append((m['completion'], int(m['views'])))
-    rows = [a for a in agg.values() if a['views_known']]
-    no_views = [a for a in agg.values() if not a['views_known']]
+        a['views'] += int(m['views'])
+        for k in ('shares', 'saves', 'comments', 'likes'):
+            if m.get(k) is None: a['missing'].add(f"{k}@{p['platform']}")
+            else: a[k] += int(m[k])
+        if m.get('completion') is not None: a['completion'].append((m['completion'], int(m['views'])))
+    rows = list(agg.values())
+    no_views = sorted({p['cid'] for p in posts if (p.get('m') or {}).get('views') is None} - set(agg))
     avg = sum(a['views'] for a in rows) / len(rows) if rows else 0
     for a in rows:
+        a['platforms'] = sorted(a['platforms'])
         a['base'] = sum(W[k] * a[k] for k in W) / a['views'] * 1000 if a['views'] else 0
         if a['completion']:
             c = sum(x * w for x, w in a['completion']) / max(1, sum(w for _, w in a['completion']))
             a['completion_w'] = round(c, 4); a['score'] = a['base'] * (0.5 + c)
         else:
             a['completion_w'] = None; a['score'] = a['base']
-        a['small'] = a['views'] < 0.10 * avg
         a['missing'] = sorted(a['missing'])
-    ranked = sorted([a for a in rows if not a['small']], key=lambda a: (-a['score'], -a['views']))
+    # 3) المقارنة بين محتوى نزل على نفس المنصات بس (التفاعل على يوتيوب أعلى بكتير من فيسبوك، فالخلط بيطلّع فايزين وهميين)
+    from collections import Counter
+    sig = Counter('+'.join(a['platforms']) for a in rows).most_common(1)
+    pool_sig = sig[0][0] if sig else ''
+    for a in rows: a['small'] = a['views'] == 0
+    ranked = sorted([a for a in rows if '+'.join(a['platforms']) == pool_sig and not a['small']], key=lambda a: (-a['score'], -a['views']))
+    other = [a['cid'] for a in rows if '+'.join(a['platforms']) != pool_sig]
     for i, a in enumerate(ranked, 1): a['rank'] = i
     top, bottom = ranked[:3], ranked[-3:][::-1] if len(ranked) >= 6 else ranked[3:][::-1]
     for a in top + bottom: a['meta'] = meta_of(a['cid'])
@@ -219,14 +234,20 @@ def score(data_path=None):
         if v is not None: s['with_views'] += 1; s['views'] += int(v); s['zero'] += int(v) == 0
         if p.get('privacy') not in (None, 'public', 'EVERYONE'): s['not_public'] += 1
     res = {'date': date, 'taken_utc': d['taken_utc'], 'window_utc': d['window_utc'], 'days_publishing': days_pub,
-           'baseline_only': baseline_only, 'avg_views': round(avg, 1), 'median_views': med, 'cut_under': round(0.1 * avg, 1),
+           'baseline_only': baseline_only, 'avg_views': round(avg, 1), 'median_views': med,
            'n_posts': len(d['posts']), 'n_failed': len(d['posts']) - len(posts), 'n_content_scored': len(rows), 'n_ranked': len(ranked),
-           'n_excluded_small': sum(a['small'] for a in rows), 'no_views': [a['cid'] for a in no_views],
+           'n_excluded_small': len(small_posts), 'small_posts': [f"{p['cid']}@{p['platform']}={p['m']['views']}" for p in small_posts],
+           'platform_avg_views': {k: round(x, 1) for k, x in pavg.items()}, 'pool': pool_sig, 'outside_pool': other,
+           'no_views': no_views, 'interactions_total': {k: sum(a[k] for a in rows) for k in ('shares', 'comments', 'likes')},
            'platforms': plat, 'errors': d.get('errors', {}), 'delivery': d.get('delivery', {}),
            'top': top, 'bottom': bottom, 'ranked': [{k: a[k] for k in ('rank', 'cid', 'score', 'views', 'shares', 'comments', 'likes', 'platforms')} for a in ranked]}
     res = json.loads(json.dumps(res, ensure_ascii=False, default=lambda o: sorted(o) if isinstance(o, set) else str(o)))
     (OUT / f'{date}.json').write_text(json.dumps(res, ensure_ascii=False, indent=1))
-    (OUT / f'{date}.md').write_text(report(res))
+    md = OUT / f'{date}.md'
+    keep = ''  # التحليل اللي اتكتب بإيد Claude بعد العلامة دي مايتمسحش لو الأرقام اتعادت
+    if md.exists() and MARK in md.read_text():
+        keep = md.read_text().split(MARK, 1)[1]
+    md.write_text(report(res) + '\n' + MARK + keep)
     print('SCORE', date, 'ranked', len(ranked), 'baseline_only', baseline_only, 'top', [(a['cid'], round(a['score'], 2)) for a in top])
     return res
 
@@ -234,8 +255,10 @@ def score(data_path=None):
 def report(r):
     L = [f"# النجاح يتعاد — {r['date']}", '',
          f"- اللقطة: {r['taken_utc']} UTC. النافذة: النشر بين {r['window_utc'][0]} و{r['window_utc'][1]} UTC (آخر 14 يوم، وعمر البوست ≥ 72 ساعة).",
-         f"- البوستات: {r['n_posts']} (فشل سحبها {r['n_failed']}). محتوى ليه مشاهدات: {r['n_content_scored']}، اتشال لأنه تحت 10% من المتوسط: {r['n_excluded_small']}، في الترتيب: {r['n_ranked']}.",
-         f"- متوسط المشاهدات للمحتوى {r['avg_views']}، والوسيط {r['median_views']}، وحد الاستبعاد {r['cut_under']}.",
+         f"- البوستات: {r['n_posts']} (فشل سحبها {r['n_failed']}). بوستات اتشالت لأنها تحت 10% من متوسط منصتها: {r['n_excluded_small']} ({', '.join(r['small_posts'])}).",
+         f"- متوسط المشاهدات لكل منصة: {r['platform_avg_views']}. محتوى ليه مشاهدات: {r['n_content_scored']}، والمقارنة بين المحتوى اللي نزل على نفس المنصات ({r['pool']}): {r['n_ranked']}.",
+         f"- برّه المقارنة لأنه نزل على منصات مختلفة: {', '.join(r['outside_pool']) or '—'}.",
+         f"- مجموع التفاعل في المقارنة: {r['interactions_total']}. متوسط المشاهدات للمحتوى {r['avg_views']}، والوسيط {r['median_views']}.",
          f"- أيام النشر من أول بوست: {r['days_publishing']}. {'⚠️ خط أساس بس (أقل من 10 بوستات أو أقل من 7 أيام).' if r['baseline_only'] else 'مقارنة حقيقية.'}",
          '- النقاط = (مشاركة×3 + حفظ×2 + تعليق×1.5 + لايك×0.5) ÷ المشاهدات × 1000 (+ × (0.5+الإكمال) لو متاح). الكود: `ci/success_repeat.py`.', '',
          '## المنصات', '| المنصة | بوستات | بمشاهدات | مجموع المشاهدات | صفر مشاهدة | مش Public |', '|---|---|---|---|---|---|']
