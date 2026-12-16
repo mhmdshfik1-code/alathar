@@ -11,7 +11,8 @@ sys.path.insert(0, str(ROOT / 'ci'))
 PT = dt.timezone(dt.timedelta(hours=-8)); UTC = dt.timezone.utc; KW = dt.timezone(dt.timedelta(hours=3))
 STATE = ROOT / 'v2/ab/published_v2.json'
 A = sys.argv[1:]; media = pathlib.Path(A[0]); v1 = json.loads(pathlib.Path(A[1]).read_text())
-plat = A[A.index('--plat') + 1] if '--plat' in A else 'facebook'; dry = '--dry' in A
+# --plat اتساب للتوافق بس: مواعيد GitHub بتتأخر ساعات، فكل تشغيل بيجرّب المنصتين، وكل منصة مرة في اليوم (الكويت).
+dry = '--dry' in A
 st = json.loads(STATE.read_text()) if STATE.exists() else {'youtube': {}, 'facebook': {}}
 scores = {}
 for f in (ROOT / 'v2/ab/results/score-v2.json',):
@@ -34,32 +35,42 @@ def caption_v2(ep):
     return c.replace('والله أعلم', f"📚 من سلسلة «{ep.get('series','')}» — تابعها كاملة على القناة\nوالله أعلم", 1) + ' #صنع_بالذكاء_الاصطناعي'
 
 
-done = set(st[plat]); q = [e for e in ready() if e['id'] not in done]
-today_kw = now.astimezone(KW).date().isoformat()
-if any(v['at'][:10] == today_kw for v in st[plat].values()):
-    print(f'{plat}: ريل v2 النهارده اتنشر خلاص'); sys.exit(0)
-if not q:
-    print(f'{plat}: مفيش ريل v2 جاهز (pass + ≥ 8.5)'); sys.exit(0)
-ep = q[0]; k = ep['id']; mp4 = media / f'{k}.mp4'; cov = media / f'{k}-cover.jpg'
-if plat == 'youtube':
-    day = now.astimezone(PT).date()
-    used = sum(1 for v in v1.get('youtube', {}).values() if isinstance(v, dict) and dt.datetime.fromisoformat(v.get('up') or v['at']).astimezone(PT).date() == day)
-    if used >= 6 - 1:
-        print(f'youtube: v1 رفع {used} النهارده (PT) — v2 مستني علشان مايضيّعش رفعة v1'); sys.exit(0)
-    pub = now.replace(hour=16, minute=0, second=0, microsecond=0)
-    if pub <= now: pub += dt.timedelta(days=1)
-    if dry: print('DRY youtube', k, ep.get('yt_title'), pub); sys.exit(0)
-    import gapi
-    v = gapi.youtube_upload(mp4, (ep.get('yt_title') or ep['title']) + ' #Shorts', caption_v2(ep), privacy='public', short=True,
-                            publish_at=pub.strftime('%Y-%m-%dT%H:%M:%SZ'))
-    st['youtube'][k] = {'url': f"https://youtu.be/{v['id']}", 'at': pub.astimezone(KW).isoformat(timespec='minutes'), 'up': now.astimezone(KW).isoformat(timespec='minutes')}
-    if cov.exists():
-        try: gapi.youtube_thumb(v['id'], cov)
-        except (SystemExit, Exception) as e: print('⚠️ كافر يوتيوب:', str(e)[:150])
-else:
-    if dry: print('DRY facebook', k); sys.exit(0)
-    import meta
-    if 'facebook' in meta.paused(): print('facebook: متوقف مؤقتاً (pause.json)'); sys.exit(0)
-    url = meta.fb_reel(mp4, caption_v2(ep), cover=cov if cov.exists() else None)
-    st['facebook'][k] = {'url': url, 'at': now.astimezone(KW).isoformat(timespec='minutes')}
-STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1)); print(plat, k, st[plat][k]['url'])
+def run(plat):
+    done = set(st[plat]); q = [e for e in ready() if e['id'] not in done]
+    today_kw = now.astimezone(KW).date().isoformat()
+    if any(v['at'][:10] == today_kw for v in st[plat].values()):
+        print(f'{plat}: ريل v2 النهارده اتنشر خلاص'); return 0
+    if not q:
+        print(f'{plat}: مفيش ريل v2 جاهز (pass + ≥ 8.5)'); return 0
+    ep = q[0]; k = ep['id']; mp4 = media / f'{k}.mp4'; cov = media / f'{k}-cover.jpg'
+    if plat == 'youtube':
+        if now.astimezone(PT).hour < 18:
+            print(f'youtube: برّه شباك الرفع (آخر 6 ساعات من يوم PT = 02:00–08:00 UTC)'); return 0
+        day = now.astimezone(PT).date()
+        used = sum(1 for v in v1.get('youtube', {}).values() if isinstance(v, dict) and dt.datetime.fromisoformat(v.get('up') or v['at']).astimezone(PT).date() == day)
+        if used >= 6 - 1:
+            print(f'youtube: v1 رفع {used} النهارده (PT) — v2 مستني علشان مايضيّعش رفعة v1'); return 0
+        pub = now.replace(hour=16, minute=0, second=0, microsecond=0)
+        if pub <= now: pub += dt.timedelta(days=1)
+        if dry: print('DRY youtube', k, ep.get('yt_title'), pub); return 0
+        import gapi
+        v = gapi.youtube_upload(mp4, (ep.get('yt_title') or ep['title']) + ' #Shorts', caption_v2(ep), privacy='public', short=True,
+                                publish_at=pub.strftime('%Y-%m-%dT%H:%M:%SZ'))
+        st['youtube'][k] = {'url': f"https://youtu.be/{v['id']}", 'at': pub.astimezone(KW).isoformat(timespec='minutes'), 'up': now.astimezone(KW).isoformat(timespec='minutes')}
+        if cov.exists():
+            try: gapi.youtube_thumb(v['id'], cov)
+            except (SystemExit, Exception) as e: print('⚠️ كافر يوتيوب:', str(e)[:150])
+    else:
+        if dry: print('DRY facebook', k); return 0
+        import meta
+        if 'facebook' in meta.paused(): print('facebook: متوقف مؤقتاً (pause.json)'); return 0
+        url = meta.fb_reel(mp4, caption_v2(ep), cover=cov if cov.exists() else None)
+        st['facebook'][k] = {'url': url, 'at': now.astimezone(KW).isoformat(timespec='minutes')}
+    STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1)); print(plat, k, st[plat][k]['url'])
+    return 0
+
+
+for plat in ('youtube', 'facebook'):
+    try: run(plat)
+    except SystemExit as e:
+        print(f'⚠️ {plat}: {e}')
