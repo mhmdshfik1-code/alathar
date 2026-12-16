@@ -1116,7 +1116,7 @@
   "min": 8.5,
   "groups": {
    "hook": 3.0,
-   "retention": 2.52,
+   "retention": 2.48,
    "value": 2.5,
    "packaging": 1.5
   },
@@ -1135,7 +1135,7 @@
     "hook_words": {
      "got": 0.5,
      "of": 0.5,
-     "note": "7 كلمة"
+     "note": "2 كلمة"
     },
     "hook_curiosity": {
      "got": 0.5,
@@ -1152,12 +1152,12 @@
     "duration": {
      "got": 1.0,
      "of": 1.0,
-     "note": "48.2 ث"
+     "note": "47.9 ث"
     },
     "silence_share": {
-     "got": 0.52,
+     "got": 0.48,
      "of": 1.0,
-     "note": "0.32"
+     "note": "0.33"
     },
     "text_hold": {
      "got": 0.5,
@@ -1211,11 +1211,11 @@
     "cover_contrast": {
      "got": 0.5,
      "of": 0.5,
-     "note": "تباين 80"
+     "note": "تباين 74"
     }
    }
   },
-  "score_raw": 9.52,
+  "score_raw": 9.48,
   "gates": {
    "reviews": true,
    "qa_v1": false

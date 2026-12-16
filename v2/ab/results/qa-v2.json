@@ -320,7 +320,7 @@
     {
      "level": "block",
      "code": "V1",
-     "msg": "نطق السرد فيه 2 فرق (4.3 لكل 100 حرف): «اصبعا»→«اسبعا», «دميتفيب»→«دميهفيب»"
+     "msg": "نطق السرد فيه 2 فرق (4.5 لكل 100 حرف): «دميتفما»→«دميهفما», «مسلم»→«مسل»"
     },
     {
      "level": "warn",
@@ -334,20 +334,20 @@
     }
    ],
    "metrics": {
-    "duration": 48.2,
-    "lufs": -16.5,
+    "duration": 47.9,
+    "lufs": -16.6,
     "peak": -1.4,
     "silence_total": 15.6,
-    "silence_share": 0.32,
+    "silence_share": 0.33,
     "first_word_at": 0.0,
     "dead_gaps": [],
     "text_holds": [
      1.2
     ],
-    "subs": 18,
+    "subs": 19,
     "cover": {
-     "mean": 51,
-     "contrast": 80
+     "mean": 46,
+     "contrast": 74
     }
    }
   },
