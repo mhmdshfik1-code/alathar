@@ -3,7 +3,7 @@ name: v2 رندر تجريبي
 on:
   push:
     branches: [claude/project-thread-ppa23u]
-    paths: ['v2/pilot/*.json', 'v2/production/**', 'v2/ab/batch/*.json']
+    paths: ['v2/pilot/*.json', 'v2/production/**', 'v2/ab/batch/*.json', 'v2/ab/ONLY']
 permissions:
   contents: write
 concurrency: { group: v2-render, cancel-in-progress: false }
@@ -47,12 +47,16 @@ jobs:
           python3 ci/reviews.py "$SRC"
           mkdir -p out
           for f in $(ls $SRC/*.json | grep -v -e review.json -e plan.json); do
+            id=$(basename $f .json)
+            if [ "$SRC" = v2/ab/batch ] && [ -s v2/ab/ONLY ] && ! grep -qx "$id" v2/ab/ONLY; then continue; fi
             python v2/production/cinema_v2.py "$f" out/
             python production/tools/cine_still.py cover "$(realpath $f)" "$(realpath out)"
             id=$(basename $f .json); python v2/production/cover_v2.py "out/$id-cover.jpg"
           done
           python ci/qa.py out/ --src "$SRC" --out out/qa-v2.json | tee qa.txt
-          python v2/qa/batch_score.py "$SRC" out/ > out/score-v2.json; cat out/score-v2.json | head -60
+          python v2/qa/batch_score.py "$SRC" out/ > out/score-v2.json
+          if [ "$SRC" = v2/ab/batch ] && [ -s v2/ab/ONLY ]; then python v2/ab/merge_results.py v2/ab/ONLY v2/ab/results out/; fi
+          cat out/score-v2.json | head -60
       - name: رفع ريلز التجربة على Release v2-ab (لو دي دفعة التجربة)
         if: hashFiles('v2/ab/batch/*.json') != ''
         env: { GH_TOKEN: '${{ github.token }}' }
