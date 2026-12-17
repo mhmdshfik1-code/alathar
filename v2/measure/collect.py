@@ -8,7 +8,13 @@ sys.path.insert(0, str(ROOT / 'ci'))
 import meta, gapi
 
 NOW = dt.datetime.now(dt.timezone.utc)
-st = json.loads((ROOT / 'vault' / 'published.json').read_text())
+# في جدول A/B: نسخة v1 الحية في ../v1 (الفرع الأساسي)؛ وإلا نسخة الفرع ده. + ريلز v2 من v2/ab/published_v2.json.
+_v1 = ROOT.parent / 'v1' / 'vault' / 'published.json'
+st = json.loads((_v1 if _v1.exists() else ROOT / 'vault' / 'published.json').read_text())
+_v2 = ROOT / 'v2' / 'ab' / 'published_v2.json'
+if _v2.exists():
+    for _plat, _items in json.loads(_v2.read_text()).items():
+        st.setdefault(_plat, {}).update(_items)
 out = {'taken_utc': NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), 'errors': {}}
 
 

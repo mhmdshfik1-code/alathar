@@ -44,10 +44,10 @@ def run(plat):
         print(f'{plat}: مفيش ريل v2 جاهز (pass + ≥ 8.5)'); return 0
     ep = q[0]; k = ep['id']; mp4 = media / f'{k}.mp4'; cov = media / f'{k}-cover.jpg'
     if plat == 'youtube':
-        if now.astimezone(PT).hour < 18:
-            print(f'youtube: برّه شباك الرفع (آخر 6 ساعات من يوم PT = 02:00–08:00 UTC)'); return 0
         day = now.astimezone(PT).date()
         used = sum(1 for v in v1.get('youtube', {}).values() if isinstance(v, dict) and dt.datetime.fromisoformat(v.get('up') or v['at']).astimezone(PT).date() == day)
+        if used == 0:
+            print('youtube: v1 لسه مانشرش دفعته في يوم PT ده — v2 مستني علشان مايسبقهوش على الكوتا'); return 0
         if used >= 6 - 1:
             print(f'youtube: v1 رفع {used} النهارده (PT) — v2 مستني علشان مايضيّعش رفعة v1'); return 0
         pub = now.replace(hour=16, minute=0, second=0, microsecond=0)
