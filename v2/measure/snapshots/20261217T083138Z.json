@@ -1,0 +1,4781 @@
+{
+ "taken_utc": "2026-12-17T08:31:38Z",
+ "errors": {
+  "fb_page_insights_page_impressions_unique": "Meta GET 1496126846915323/insights: 400 {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"Ajb453MVj_YgS44wBCRDvzu\"}}",
+  "yt_analytics": "403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 613260325875 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=613260325875 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"e"
+ },
+ "meta_user_token": {
+  "valid": true,
+  "type": "SYSTEM_USER",
+  "expires_at": 0,
+  "scopes": [
+   "business_management",
+   "instagram_basic",
+   "instagram_content_publish",
+   "pages_manage_posts",
+   "pages_read_engagement",
+   "pages_show_list",
+   "public_profile"
+  ]
+ },
+ "meta_page_token": {
+  "valid": true,
+  "type": "PAGE",
+  "expires_at": 0,
+  "scopes": [
+   "business_management",
+   "instagram_basic",
+   "instagram_content_publish",
+   "pages_manage_posts",
+   "pages_read_engagement",
+   "pages_show_list",
+   "public_profile"
+  ]
+ },
+ "meta_app": {
+  "id": "1662167668720467",
+  "link": "https://www.facebook.com/games/?app_id=1662167668720467",
+  "name": "Athar Publisher"
+ },
+ "fb_page": {
+  "name": "الأثر",
+  "followers_count": 51,
+  "fan_count": 51,
+  "is_published": true,
+  "verification_status": "not_verified",
+  "category": "Education",
+  "id": "1496126846915323"
+ },
+ "fb_page_insights": {
+  "page_video_views": "empty",
+  "page_post_engagements": "empty",
+  "page_daily_follows_unique": "empty"
+ },
+ "facebook": {
+  "C-LAUNCH-1": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122095985451569627",
+   "at": "2026-11-27T21:06+03:00",
+   "age_h": 470.4,
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122095985451569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-"
+  },
+  "R-LAUNCH-1": {
+   "url": "https://www.facebook.com/reel/903300056186964",
+   "at": "2026-11-27T21:06+03:00",
+   "age_h": 470.4,
+   "kind": "reel",
+   "views": 6,
+   "length": 46.7,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 74212141
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-11-27T18:06:29+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 903300056186964/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAut"
+  },
+  "R-2026-11-28-1": {
+   "url": "https://www.facebook.com/reel/1730280625554099",
+   "at": "2026-11-28T00:39+03:00",
+   "age_h": 466.9,
+   "kind": "reel",
+   "views": 0,
+   "length": 70.833,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 108521200
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-11-27T21:39:43+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1730280625554099/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-11-28-2": {
+   "url": "https://www.facebook.com/reel/1706450234473855",
+   "at": "2026-11-28T03:41+03:00",
+   "age_h": 463.8,
+   "kind": "reel",
+   "views": 0,
+   "length": 68.2,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 99137047
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-11-28T00:41:44+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1706450234473855/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-11-28-3": {
+   "url": "https://www.facebook.com/reel/1830989761382399",
+   "at": "2026-11-28T07:02+03:00",
+   "age_h": 460.5,
+   "kind": "reel",
+   "views": 0,
+   "length": 71.833,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 111766080
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-11-28T04:02:00+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1830989761382399/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-11-29-1": {
+   "url": "https://www.facebook.com/reel/1795711814853251",
+   "at": "2026-11-28T09:36+03:00",
+   "age_h": 457.9,
+   "kind": "reel",
+   "views": 5,
+   "length": 70.433,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 108071589
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-11-28T06:36:44+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1795711814853251/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-11-29-2": {
+   "url": "https://www.facebook.com/reel/1024769004002732",
+   "at": "2026-11-28T12:36+03:00",
+   "age_h": 454.9,
+   "kind": "reel",
+   "views": 1,
+   "length": 79.4,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 113760479
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-11-28T09:36:33+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1024769004002732/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "C-2026-11-28": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122096388129569627",
+   "at": "2026-11-28T15:20+03:00",
+   "age_h": 452.2,
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122096388129569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-"
+  },
+  "R-2026-11-29-3": {
+   "url": "https://www.facebook.com/reel/1462873365915378",
+   "at": "2026-11-29T05:22+03:00",
+   "age_h": 438.2,
+   "kind": "reel",
+   "views": 1,
+   "length": 63.133,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 95614914
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-11-29T02:22:11+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1462873365915378/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-11-30-1": {
+   "url": "https://www.facebook.com/reel/1598377988723959",
+   "at": "2026-11-29T15:08+03:00",
+   "age_h": 428.4,
+   "kind": "reel",
+   "views": 1,
+   "length": 65.933,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 100394211
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-11-29T12:08:44+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1598377988723959/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "C-2026-11-29": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122097065931569627",
+   "at": "2026-11-29T15:15+03:00",
+   "age_h": 428.3,
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122097065931569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-"
+  },
+  "R-2026-11-30-2": {
+   "url": "https://www.facebook.com/reel/1171676381975307",
+   "at": "2026-11-29T18:38+03:00",
+   "age_h": 424.9,
+   "kind": "reel",
+   "views": 1,
+   "length": 81.666,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 124722527
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-11-29T15:37:47+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1171676381975307/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-11-30-3": {
+   "url": "https://www.facebook.com/reel/1150117381072550",
+   "at": "2026-11-29T21:36+03:00",
+   "age_h": 421.9,
+   "kind": "reel",
+   "views": 0,
+   "length": 73.533,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 117165242
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-11-29T18:36:16+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1150117381072550/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-01-1": {
+   "url": "https://www.facebook.com/reel/1085030081210421",
+   "at": "2026-11-29T23:44+03:00",
+   "age_h": 419.8,
+   "kind": "reel",
+   "views": 3,
+   "length": 76.966,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 110307064
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-11-29T20:44:04+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1085030081210421/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-11-28-4": {
+   "url": "https://www.facebook.com/reel/1465543215071435",
+   "at": "2026-11-30T05:47+03:00",
+   "age_h": 413.7,
+   "kind": "reel",
+   "views": 1,
+   "length": 66.133,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 105252802
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-11-30T02:46:59+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1465543215071435/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-11-28-5": {
+   "url": "https://www.facebook.com/reel/1694897812356651",
+   "at": "2026-11-30T09:36+03:00",
+   "age_h": 409.9,
+   "kind": "reel",
+   "views": 2,
+   "length": 69.833,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 100348844
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-11-30T06:36:45+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1694897812356651/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-11-29-4": {
+   "url": "https://www.facebook.com/reel/1440656088231662",
+   "at": "2026-11-30T12:37+03:00",
+   "age_h": 406.9,
+   "kind": "reel",
+   "views": 4,
+   "length": 71.266,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 108711731
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-11-30T09:36:53+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1440656088231662/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "C-2026-11-30": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122098276413569627",
+   "at": "2026-11-30T15:37+03:00",
+   "age_h": 403.9,
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122098276413569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-"
+  },
+  "R-2026-11-29-5": {
+   "url": "https://www.facebook.com/reel/2167570910518302",
+   "at": "2026-11-30T15:39+03:00",
+   "age_h": 403.9,
+   "kind": "reel",
+   "views": 18,
+   "length": 71.233,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 98105798
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-11-30T12:38:52+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 2167570910518302/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-11-30-4": {
+   "url": "https://www.facebook.com/reel/1794273421802069",
+   "at": "2026-11-30T21:38+03:00",
+   "age_h": 397.9,
+   "kind": "reel",
+   "views": 2200,
+   "length": 69.1,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 103595001
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-11-30T18:37:46+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1794273421802069/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-11-30-5": {
+   "url": "https://www.facebook.com/reel/1489245283182895",
+   "at": "2026-12-01T00:36+03:00",
+   "age_h": 394.9,
+   "kind": "reel",
+   "views": 915,
+   "length": 82.633,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 113552988
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-11-30T21:36:34+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1489245283182895/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-01-2": {
+   "url": "https://www.facebook.com/reel/1678114324051554",
+   "at": "2026-12-01T03:37+03:00",
+   "age_h": 391.9,
+   "kind": "reel",
+   "views": 216,
+   "length": 75.533,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 120679208
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-01T00:37:30+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1678114324051554/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-01-3": {
+   "url": "https://www.facebook.com/reel/1848366052854185",
+   "at": "2026-12-01T06:37+03:00",
+   "age_h": 388.9,
+   "kind": "reel",
+   "views": 5054,
+   "length": 72.933,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 105639967
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-01T03:36:28+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1848366052854185/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-01-4": {
+   "url": "https://www.facebook.com/reel/1085265941234021",
+   "at": "2026-12-01T08:56+03:00",
+   "age_h": 386.6,
+   "kind": "reel",
+   "views": 2,
+   "length": 67.133,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 112185377
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-01T05:56:13+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1085265941234021/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-01-5": {
+   "url": "https://www.facebook.com/reel/1503448858398167",
+   "at": "2026-12-01T12:36+03:00",
+   "age_h": 382.9,
+   "kind": "reel",
+   "views": 147,
+   "length": 70.5,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 95737871
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-01T09:36:45+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1503448858398167/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "C-2026-12-01": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122099001933569627",
+   "at": "2026-12-01T15:37+03:00",
+   "age_h": 379.9,
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122099001933569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-"
+  },
+  "R-2026-12-02-1": {
+   "url": "https://www.facebook.com/reel/1106856225711418",
+   "at": "2026-12-02T00:37+03:00",
+   "age_h": 370.9,
+   "kind": "reel",
+   "views": 214,
+   "length": 64.833,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 108216019
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-01T21:37:31+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1106856225711418/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-02-2": {
+   "url": "https://www.facebook.com/reel/1659535842587382",
+   "at": "2026-12-02T03:37+03:00",
+   "age_h": 367.9,
+   "kind": "reel",
+   "views": 207,
+   "length": 74.166,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 110635489
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-02T00:37:27+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1659535842587382/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-02-3": {
+   "url": "https://www.facebook.com/reel/1157020653395349",
+   "at": "2026-12-02T06:09+03:00",
+   "age_h": 365.4,
+   "kind": "reel",
+   "views": 198,
+   "length": 72.3,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 108193602
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-02T03:09:31+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1157020653395349/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-02-4": {
+   "url": "https://www.facebook.com/reel/1036694935358982",
+   "at": "2026-12-02T09:36+03:00",
+   "age_h": 361.9,
+   "kind": "reel",
+   "views": 235,
+   "length": 68,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 114571645
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-02T06:36:33+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1036694935358982/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-02-5": {
+   "url": "https://www.facebook.com/reel/1483670043179535",
+   "at": "2026-12-02T12:37+03:00",
+   "age_h": 358.9,
+   "kind": "reel",
+   "views": 200,
+   "length": 76.2,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 105230013
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-02T09:36:37+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1483670043179535/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "C-2026-12-02": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122100055455569627",
+   "at": "2026-12-02T15:43+03:00",
+   "age_h": 355.8,
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122100055455569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-"
+  },
+  "R-2026-12-04-1": {
+   "url": "https://www.facebook.com/reel/1604268168407927",
+   "at": "2026-12-03T00:37+03:00",
+   "age_h": 346.9,
+   "kind": "reel",
+   "views": 204,
+   "length": 69.666,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 113523976
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-02T21:37:19+0000"
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1604268168407927/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-04-2": {
+   "url": "https://www.facebook.com/reel/2235389227324905",
+   "at": "2026-12-03T03:37+03:00",
+   "age_h": 343.9,
+   "kind": "reel",
+   "views": 3,
+   "length": 57.1,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 85775611
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-03T00:36:56+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 2235389227324905/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-04-3": {
+   "url": "https://www.facebook.com/reel/2197381757522051",
+   "at": "2026-12-03T05:45+03:00",
+   "age_h": 341.8,
+   "kind": "reel",
+   "views": 200,
+   "length": 70.533,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 110664395
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-03T02:45:12+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 2197381757522051/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-04-4": {
+   "url": "https://www.facebook.com/reel/1630543671521093",
+   "at": "2026-12-03T09:37+03:00",
+   "age_h": 337.9,
+   "kind": "reel",
+   "views": 213,
+   "length": 73.533,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 109814818
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-03T06:37:05+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1630543671521093/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-04-5": {
+   "url": "https://www.facebook.com/reel/1168865852181382",
+   "at": "2026-12-03T12:37+03:00",
+   "age_h": 334.9,
+   "kind": "reel",
+   "views": 195,
+   "length": 68.8,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 100447182
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-03T09:37:37+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1168865852181382/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "C-2026-12-03": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122101010715569627",
+   "at": "2026-12-03T15:37+03:00",
+   "age_h": 331.9,
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122101010715569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-"
+  },
+  "R-2026-12-05-1": {
+   "url": "https://www.facebook.com/reel/1725591418905131",
+   "at": "2026-12-04T00:38+03:00",
+   "age_h": 322.9,
+   "kind": "reel",
+   "views": 209,
+   "length": 69.8,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 101465207
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-03T21:38:23+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1725591418905131/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-05-2": {
+   "url": "https://www.facebook.com/reel/28894461840231237",
+   "at": "2026-12-04T03:37+03:00",
+   "age_h": 319.9,
+   "kind": "reel",
+   "views": 206,
+   "length": 65.2,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 90397312
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-04T00:37:20+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 28894461840231237/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OA"
+  },
+  "R-2026-12-05-3": {
+   "url": "https://www.facebook.com/reel/2600455453796870",
+   "at": "2026-12-04T07:37+03:00",
+   "age_h": 315.9,
+   "kind": "reel",
+   "views": 194,
+   "length": 62.833,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 89117156
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-04T04:37:00+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 2600455453796870/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-06-1": {
+   "url": "https://www.facebook.com/reel/4211223625844839",
+   "at": "2026-12-04T12:36+03:00",
+   "age_h": 310.9,
+   "kind": "reel",
+   "views": 132,
+   "length": 67.833,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 98547288
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-04T09:36:30+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 4211223625844839/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "C-2026-12-04": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122101932201569627",
+   "at": "2026-12-04T15:37+03:00",
+   "age_h": 307.9,
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122101932201569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-"
+  },
+  "R-2026-12-06-3": {
+   "url": "https://www.facebook.com/reel/1974603453515604",
+   "at": "2026-12-04T15:38+03:00",
+   "age_h": 307.9,
+   "kind": "reel",
+   "views": 185,
+   "length": 67.866,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 105626056
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-04T12:38:34+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1974603453515604/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-07-1": {
+   "url": "https://www.facebook.com/reel/1493114873031867",
+   "at": "2026-12-05T00:36+03:00",
+   "age_h": 298.9,
+   "kind": "reel",
+   "views": 197,
+   "length": 67,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 98493545
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-04T21:36:38+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1493114873031867/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-07-2": {
+   "url": "https://www.facebook.com/reel/30670758029179461",
+   "at": "2026-12-05T06:36+03:00",
+   "age_h": 292.9,
+   "kind": "reel",
+   "views": 204,
+   "length": 65.8,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 101574717
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-05T03:36:43+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 30670758029179461/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OA"
+  },
+  "R-2026-12-07-3": {
+   "url": "https://www.facebook.com/reel/1839460637336511",
+   "at": "2026-12-05T09:36+03:00",
+   "age_h": 289.9,
+   "kind": "reel",
+   "views": 1,
+   "length": 68.566,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 98823050
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-05T06:36:34+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1839460637336511/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "C-2026-12-05": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122102834775569627",
+   "at": "2026-12-05T15:38+03:00",
+   "age_h": 283.9,
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122102834775569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-"
+  },
+  "R-2026-12-08-1": {
+   "url": "https://www.facebook.com/reel/1721309309327741",
+   "at": "2026-12-05T15:39+03:00",
+   "age_h": 283.9,
+   "kind": "reel",
+   "views": 203,
+   "length": 65.099,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 104731041
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-05T12:39:15+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1721309309327741/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-08-2": {
+   "url": "https://www.facebook.com/reel/1890056998693227",
+   "at": "2026-12-05T18:37+03:00",
+   "age_h": 280.9,
+   "kind": "reel",
+   "views": 241,
+   "length": 70,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 109960024
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-05T15:36:49+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1890056998693227/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-08-3": {
+   "url": "https://www.facebook.com/reel/1698575035275901",
+   "at": "2026-12-06T00:37+03:00",
+   "age_h": 274.9,
+   "kind": "reel",
+   "views": 190,
+   "length": 61.266,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 104403544
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-05T21:36:54+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1698575035275901/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-09-1": {
+   "url": "https://www.facebook.com/reel/1089771674079555",
+   "at": "2026-12-06T03:19+03:00",
+   "age_h": 272.2,
+   "kind": "reel",
+   "views": 203,
+   "length": 67.633,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 100045336
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-06T00:19:34+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1089771674079555/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-09-2": {
+   "url": "https://www.facebook.com/reel/2149647598989262",
+   "at": "2026-12-06T06:37+03:00",
+   "age_h": 268.9,
+   "kind": "reel",
+   "views": 214,
+   "length": 70.166,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 114760360
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-06T03:36:52+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 2149647598989262/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-09-3": {
+   "url": "https://www.facebook.com/reel/1856480872331764",
+   "at": "2026-12-06T09:36+03:00",
+   "age_h": 265.9,
+   "kind": "reel",
+   "views": 192,
+   "length": 67,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 105001619
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-06T06:36:16+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1856480872331764/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "C-2026-12-06": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122103825633569627",
+   "at": "2026-12-06T15:38+03:00",
+   "age_h": 259.9,
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122103825633569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-"
+  },
+  "R-2026-12-10-1": {
+   "url": "https://www.facebook.com/reel/1519158916800116",
+   "at": "2026-12-06T15:40+03:00",
+   "age_h": 259.9,
+   "kind": "reel",
+   "views": 211,
+   "length": 65.099,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 96743204
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-06T12:40:14+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1519158916800116/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-10-2": {
+   "url": "https://www.facebook.com/reel/2201979697063544",
+   "at": "2026-12-07T00:37+03:00",
+   "age_h": 250.9,
+   "kind": "reel",
+   "views": 209,
+   "length": 69.333,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 118882276
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-06T21:36:48+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 2201979697063544/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-10-3": {
+   "url": "https://www.facebook.com/reel/1154455753981784",
+   "at": "2026-12-07T03:26+03:00",
+   "age_h": 248.1,
+   "kind": "reel",
+   "views": 207,
+   "length": 68.866,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 109336787
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-07T00:26:11+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1154455753981784/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-05-4": {
+   "url": "https://www.facebook.com/reel/1671374304539706",
+   "at": "2026-12-07T06:37+03:00",
+   "age_h": 244.9,
+   "kind": "reel",
+   "views": 188,
+   "length": 59.833,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 89118804
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-07T03:37:09+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1671374304539706/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-05-5": {
+   "url": "https://www.facebook.com/reel/1914594066219923",
+   "at": "2026-12-07T09:37+03:00",
+   "age_h": 241.9,
+   "kind": "reel",
+   "views": 267,
+   "length": 56.866,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 87910292
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-07T06:36:54+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1914594066219923/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-06-4": {
+   "url": "https://www.facebook.com/reel/1917501502745118",
+   "at": "2026-12-07T12:37+03:00",
+   "age_h": 238.9,
+   "kind": "reel",
+   "views": 198,
+   "length": 60.1,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 87408277
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-07T09:37:23+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1917501502745118/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "C-2026-12-07": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122104796739569627",
+   "at": "2026-12-07T15:37+03:00",
+   "age_h": 235.9,
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122104796739569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-"
+  },
+  "R-2026-12-06-5": {
+   "url": "https://www.facebook.com/reel/1486861073423651",
+   "at": "2026-12-08T00:36+03:00",
+   "age_h": 226.9,
+   "kind": "reel",
+   "views": 234,
+   "length": 56.633,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 83202664
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-07T21:36:30+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1486861073423651/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-07-4": {
+   "url": "https://www.facebook.com/reel/2186982571892226",
+   "at": "2026-12-08T03:37+03:00",
+   "age_h": 223.9,
+   "kind": "reel",
+   "views": 231,
+   "length": 63.533,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 105628798
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-08T00:37:09+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 2186982571892226/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-08-4": {
+   "url": "https://www.facebook.com/reel/1157000406923259",
+   "at": "2026-12-08T06:37+03:00",
+   "age_h": 220.9,
+   "kind": "reel",
+   "views": 213,
+   "length": 59.633,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 89265801
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-08T03:37:21+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1157000406923259/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-08-5": {
+   "url": "https://www.facebook.com/reel/1663614265203134",
+   "at": "2026-12-08T12:37+03:00",
+   "age_h": 214.9,
+   "kind": "reel",
+   "views": 234,
+   "length": 55.533,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 89637437
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-08T09:36:40+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1663614265203134/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "C-2026-12-08": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122105935053569627",
+   "at": "2026-12-08T15:36+03:00",
+   "age_h": 211.9,
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122105935053569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-"
+  },
+  "R-2026-12-09-4": {
+   "url": "https://www.facebook.com/reel/2242454613292944",
+   "at": "2026-12-08T15:38+03:00",
+   "age_h": 211.9,
+   "kind": "reel",
+   "views": 254,
+   "length": 59.8,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 89133473
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-08T12:37:54+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 2242454613292944/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-10-4": {
+   "url": "https://www.facebook.com/reel/29237893885869390",
+   "at": "2026-12-09T00:37+03:00",
+   "age_h": 202.9,
+   "kind": "reel",
+   "views": 212,
+   "length": 57.666,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 91637031
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-08T21:36:59+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 29237893885869390/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OA"
+  },
+  "R-2026-12-11-1": {
+   "url": "https://www.facebook.com/reel/2505693743294695",
+   "at": "2026-12-09T03:36+03:00",
+   "age_h": 199.9,
+   "kind": "reel",
+   "views": 209,
+   "length": 65.666,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 109664062
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-09T00:36:33+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 2505693743294695/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-11-2": {
+   "url": "https://www.facebook.com/reel/1684724013041408",
+   "at": "2026-12-09T06:37+03:00",
+   "age_h": 196.9,
+   "kind": "reel",
+   "views": 224,
+   "length": 68.4,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 95868658
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-09T03:37:03+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1684724013041408/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-11-3": {
+   "url": "https://www.facebook.com/reel/2163069974294265",
+   "at": "2026-12-09T08:58+03:00",
+   "age_h": 194.6,
+   "kind": "reel",
+   "views": 214,
+   "length": 73.433,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 124313677
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-09T05:57:22+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 2163069974294265/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "C-2026-12-09": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122107026333569627",
+   "at": "2026-12-09T15:36+03:00",
+   "age_h": 187.9,
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122107026333569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-"
+  },
+  "R-2026-12-10-6": {
+   "url": "https://www.facebook.com/reel/1143664141631324",
+   "at": "2026-12-09T20:50+03:00",
+   "age_h": 182.7,
+   "kind": "reel",
+   "views": 201,
+   "length": 65.866,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 96274221
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-09T17:49:53+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1143664141631324/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-11-4": {
+   "url": "https://www.facebook.com/reel/1198912479474532",
+   "at": "2026-12-13T00:37+03:00",
+   "age_h": 106.9,
+   "kind": "reel",
+   "views": 211,
+   "length": 57.2,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 92946109
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-12T21:36:58+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1198912479474532/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-11-5": {
+   "url": "https://www.facebook.com/reel/1632007398213269",
+   "at": "2026-12-13T03:37+03:00",
+   "age_h": 103.9,
+   "kind": "reel",
+   "views": 206,
+   "length": 52.2,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 83155521
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-13T00:37:00+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1632007398213269/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-12-1": {
+   "url": "https://www.facebook.com/reel/1836690634294764",
+   "at": "2026-12-13T06:36+03:00",
+   "age_h": 100.9,
+   "kind": "reel",
+   "views": 199,
+   "length": 65.566,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 99153265
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-13T03:36:44+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1836690634294764/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-12-2": {
+   "url": "https://www.facebook.com/reel/1699561781549250",
+   "at": "2026-12-13T09:37+03:00",
+   "age_h": 97.9,
+   "kind": "reel",
+   "views": 235,
+   "length": 65,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 84606386
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-13T06:36:50+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1699561781549250/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-12-3": {
+   "url": "https://www.facebook.com/reel/2091179998509272",
+   "at": "2026-12-13T12:12+03:00",
+   "age_h": 95.3,
+   "kind": "reel",
+   "views": 201,
+   "length": 65.9,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 96626341
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-13T09:12:06+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 2091179998509272/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "C-2026-12-13": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122110778391569627",
+   "at": "2026-12-13T15:36+03:00",
+   "age_h": 91.9,
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122110778391569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-"
+  },
+  "R-2026-12-13-1": {
+   "url": "https://www.facebook.com/reel/2911550939214335",
+   "at": "2026-12-14T00:37+03:00",
+   "age_h": 82.9,
+   "kind": "reel",
+   "views": 232,
+   "length": 63.1,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 92966039
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-13T21:36:47+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 2911550939214335/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-12-4": {
+   "url": "https://www.facebook.com/reel/1476369910639298",
+   "at": "2026-12-14T03:37+03:00",
+   "age_h": 79.9,
+   "kind": "reel",
+   "views": 790,
+   "length": 53.4,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 81207517
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-14T00:36:50+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1476369910639298/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-12-5": {
+   "url": "https://www.facebook.com/reel/30900907082831605",
+   "at": "2026-12-14T09:37+03:00",
+   "age_h": 73.9,
+   "kind": "reel",
+   "views": 208,
+   "length": 49.066,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 71950238
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-14T06:37:31+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 30900907082831605/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OA"
+  },
+  "R-2026-12-13-3": {
+   "url": "https://www.facebook.com/reel/1362130155979892",
+   "at": "2026-12-14T12:37+03:00",
+   "age_h": 70.9,
+   "kind": "reel",
+   "views": 221,
+   "length": 61.533,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 92714729
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-14T09:37:00+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1362130155979892/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "C-2026-12-14": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122111240805569627",
+   "at": "2026-12-14T15:37+03:00",
+   "age_h": 67.9,
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122111240805569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-"
+  },
+  "R-2026-12-13-4": {
+   "url": "https://www.facebook.com/reel/1802147064232609",
+   "at": "2026-12-14T15:38+03:00",
+   "age_h": 67.9,
+   "kind": "reel",
+   "views": 238,
+   "length": 55.8,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 87168549
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-14T12:38:10+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1802147064232609/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-13-5": {
+   "url": "https://www.facebook.com/reel/1749942500093314",
+   "at": "2026-12-15T03:37+03:00",
+   "age_h": 55.9,
+   "kind": "reel",
+   "views": 250,
+   "length": 53.333,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 86226183
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-15T00:36:59+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1749942500093314/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-14-1": {
+   "url": "https://www.facebook.com/reel/1821677568944452",
+   "at": "2026-12-15T06:37+03:00",
+   "age_h": 52.9,
+   "kind": "reel",
+   "views": 239,
+   "length": 58.7,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 86756836
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-15T03:36:53+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1821677568944452/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-14-2": {
+   "url": "https://www.facebook.com/reel/1010054411718095",
+   "at": "2026-12-15T09:37+03:00",
+   "age_h": 49.9,
+   "kind": "reel",
+   "views": 211,
+   "length": 67.3,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 103167092
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-15T06:37:04+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1010054411718095/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-14-3": {
+   "url": "https://www.facebook.com/reel/2590647011435775",
+   "at": "2026-12-15T12:37+03:00",
+   "age_h": 46.9,
+   "kind": "reel",
+   "views": 226,
+   "length": 60.466,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 90021256
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-15T09:37:08+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 2590647011435775/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "C-2026-12-15": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122111663907569627",
+   "at": "2026-12-15T15:37+03:00",
+   "age_h": 43.9,
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122111663907569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-"
+  },
+  "R-2026-12-14-4": {
+   "url": "https://www.facebook.com/reel/3022535124791941",
+   "at": "2026-12-15T15:38+03:00",
+   "age_h": 43.9,
+   "kind": "reel",
+   "views": 209,
+   "length": 62.2,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 89921129
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-15T12:38:31+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 3022535124791941/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-15-1": {
+   "url": "https://www.facebook.com/reel/2266281060590782",
+   "at": "2026-12-16T00:55+03:00",
+   "age_h": 34.6,
+   "kind": "reel",
+   "views": 201,
+   "length": 62.833,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 93287368
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-15T21:55:03+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 2266281060590782/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-15-2": {
+   "url": "https://www.facebook.com/reel/2090044461983710",
+   "at": "2026-12-16T03:37+03:00",
+   "age_h": 31.9,
+   "kind": "reel",
+   "views": 204,
+   "length": 60.3,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 89954342
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-16T00:36:45+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 2090044461983710/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-15-3": {
+   "url": "https://www.facebook.com/reel/1785116376508215",
+   "at": "2026-12-16T06:37+03:00",
+   "age_h": 28.9,
+   "kind": "reel",
+   "views": 209,
+   "length": 64.8,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 91760993
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-16T03:36:56+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1785116376508215/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-15-4": {
+   "url": "https://www.facebook.com/reel/1186821413802852",
+   "at": "2026-12-16T09:37+03:00",
+   "age_h": 25.9,
+   "kind": "reel",
+   "views": 0,
+   "length": 53.633,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 76395755
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-16T06:37:18+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1186821413802852/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-15-5": {
+   "url": "https://www.facebook.com/reel/1645645493910184",
+   "at": "2026-12-16T11:45+03:00",
+   "age_h": 23.8,
+   "kind": "reel",
+   "views": 207,
+   "length": 59.466,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 86012887
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-16T08:44:48+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1645645493910184/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "C-2026-12-16": {
+   "url": "https://www.facebook.com/122095985463569627/posts/122112096381569627",
+   "at": "2026-12-16T15:37+03:00",
+   "age_h": 19.9,
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122112096381569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-"
+  },
+  "R-2026-12-16-1": {
+   "url": "https://www.facebook.com/reel/1921501132349931",
+   "at": "2026-12-17T03:37+03:00",
+   "age_h": 7.9,
+   "kind": "reel",
+   "views": 205,
+   "length": 59.5,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 87800783
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-17T00:37:19+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1921501132349931/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "R-2026-12-16-2": {
+   "url": "https://www.facebook.com/reel/29755667824066149",
+   "at": "2026-12-17T09:37+03:00",
+   "age_h": 1.9,
+   "kind": "reel",
+   "views": 0,
+   "length": 69.633,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 99928208
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-17T06:36:46+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 29755667824066149/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OA"
+  },
+  "V2-A01": {
+   "url": "https://www.facebook.com/reel/1883259342987170",
+   "at": "2026-12-15T17:35+03:00",
+   "age_h": 41.9,
+   "kind": "reel",
+   "views": 2,
+   "length": 47.7,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 68054132
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-15T14:36:11+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 1883259342987170/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  },
+  "V2-A02": {
+   "url": "https://www.facebook.com/reel/29353156010980051",
+   "at": "2026-12-16T10:34+03:00",
+   "age_h": 25.0,
+   "kind": "reel",
+   "views": 1,
+   "length": 45.533,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 70105881
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-16T07:34:58+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 29353156010980051/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OA"
+  },
+  "V2-A03": {
+   "url": "https://www.facebook.com/reel/2148630612427620",
+   "at": "2026-12-17T01:50+03:00",
+   "age_h": 9.7,
+   "kind": "reel",
+   "views": 213,
+   "length": 51.566,
+   "published": true,
+   "status": {
+    "video_status": "ready",
+    "uploading_phase": {
+     "status": "complete",
+     "bytes_transferred": 72334994
+    },
+    "processing_phase": {
+     "status": "complete"
+    },
+    "publishing_phase": {
+     "status": "complete",
+     "publish_status": "published",
+     "publish_time": "2026-12-16T22:50:50+0000"
+    },
+    "copyright_check_status": {
+     "status": "complete",
+     "matches_found": false
+    }
+   },
+   "privacy": {
+    "value": "EVERYONE"
+   },
+   "ins_err": "Meta GET 2148630612427620/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions\\/reference\\/read_insights)\",\"type\":\"OAu"
+  }
+ },
+ "ig_account": {
+  "id": "17841420275131161",
+  "followers_count": 1,
+  "media_count": 40,
+  "username": "qanatalathar",
+  "has_profile_pic": true
+ },
+ "ig_limit": {
+  "data": [
+   {
+    "quota_usage": 4,
+    "config": {
+     "quota_total": 100,
+     "quota_duration": 86400
+    }
+   }
+  ]
+ },
+ "instagram": [
+  {
+   "id": "18019381631969259",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/DhAnvteGrYm/",
+   "timestamp": "2026-12-16T12:38:04+0000",
+   "age_h": 19.9,
+   "ins_err": "Meta GET 18019381631969259/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18275937601305613",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/Dg-C9mGDQtS/",
+   "timestamp": "2026-12-15T12:38:11+0000",
+   "age_h": 43.9,
+   "ins_err": "Meta GET 18275937601305613/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18654919378058606",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/Dg7eIXskgva/",
+   "timestamp": "2026-12-14T12:37:53+0000",
+   "age_h": 67.9,
+   "ins_err": "Meta GET 18654919378058606/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "17918850744473662",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/Dg45U96DcPq/",
+   "timestamp": "2026-12-13T12:37:49+0000",
+   "age_h": 91.9,
+   "ins_err": "Meta GET 17918850744473662/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18132764500896257",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/DgumJa8j__k/",
+   "timestamp": "2026-12-09T12:37:47+0000",
+   "age_h": 187.9,
+   "ins_err": "Meta GET 18132764500896257/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18091760576322235",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/DgsBVBYl74w/",
+   "timestamp": "2026-12-08T12:37:34+0000",
+   "age_h": 211.9,
+   "ins_err": "Meta GET 18091760576322235/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18113303468282866",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/Dgpclg4mqFe/",
+   "timestamp": "2026-12-07T12:38:06+0000",
+   "age_h": 235.9,
+   "ins_err": "Meta GET 18113303468282866/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18152005807492534",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/Dgm3_QMjHAu/",
+   "timestamp": "2026-12-06T12:39:45+0000",
+   "age_h": 259.9,
+   "ins_err": "Meta GET 18152005807492534/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "17993104101119649",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/Dgm3v2UDtOk/",
+   "timestamp": "2026-12-06T12:37:43+0000",
+   "age_h": 259.9,
+   "ins_err": "Meta GET 17993104101119649/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18116264054129668",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/DgkTFvJDSMr/",
+   "timestamp": "2026-12-05T12:38:55+0000",
+   "age_h": 283.9,
+   "ins_err": "Meta GET 18116264054129668/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18391196068226624",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/DgkS5ATjQoX/",
+   "timestamp": "2026-12-05T12:37:06+0000",
+   "age_h": 283.9,
+   "ins_err": "Meta GET 18391196068226624/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18110962481205219",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/DghuMm1GFdQ/",
+   "timestamp": "2026-12-04T12:37:59+0000",
+   "age_h": 307.9,
+   "ins_err": "Meta GET 18110962481205219/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "17993170740088318",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/Dgg3Ojlz8ge/",
+   "timestamp": "2026-12-04T04:38:22+0000",
+   "age_h": 315.9,
+   "ins_err": "Meta GET 17993170740088318/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "17923880352531756",
+   "comments_count": 0,
+   "like_count": 9,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DggHUvmPlHz/",
+   "timestamp": "2026-12-03T21:39:41+0000",
+   "age_h": 322.9,
+   "ins_err": "Meta GET 17923880352531756/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18096059297296019",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/DgfJb1dmhD9/",
+   "timestamp": "2026-12-03T12:38:16+0000",
+   "age_h": 331.9,
+   "ins_err": "Meta GET 18096059297296019/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18113756672252453",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgegLhIseWz/",
+   "timestamp": "2026-12-03T06:38:25+0000",
+   "age_h": 337.9,
+   "ins_err": "Meta GET 18113756672252453/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18649878076058835",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgdioecTB1r/",
+   "timestamp": "2026-12-02T21:40:37+0000",
+   "age_h": 346.9,
+   "ins_err": "Meta GET 18649878076058835/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18072481304685589",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgcleJEt8HR/",
+   "timestamp": "2026-12-02T12:46:12+0000",
+   "age_h": 355.8,
+   "ins_err": "Meta GET 18072481304685589/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18399791074230110",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/DgclYEvDWlT/",
+   "timestamp": "2026-12-02T12:44:47+0000",
+   "age_h": 355.8,
+   "ins_err": "Meta GET 18399791074230110/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18021360905744912",
+   "comments_count": 0,
+   "like_count": 1,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgXbadIoQcz/",
+   "timestamp": "2026-11-30T12:42:02+0000",
+   "age_h": 403.8,
+   "ins_err": "Meta GET 18021360905744912/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18096888362694274",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/DgXbDRmDVeF/",
+   "timestamp": "2026-11-30T12:38:22+0000",
+   "age_h": 403.9,
+   "ins_err": "Meta GET 18096888362694274/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18150467125603111",
+   "comments_count": 0,
+   "like_count": 5,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgXGXW8JwoZ/",
+   "timestamp": "2026-11-30T09:38:12+0000",
+   "age_h": 406.9,
+   "ins_err": "Meta GET 18150467125603111/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18136045636705251",
+   "comments_count": 0,
+   "like_count": 6,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgWxudMg2Pd/",
+   "timestamp": "2026-11-30T06:37:47+0000",
+   "age_h": 409.9,
+   "ins_err": "Meta GET 18136045636705251/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18218754415362809",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgWXcizyvDD/",
+   "timestamp": "2026-11-30T02:48:12+0000",
+   "age_h": 413.7,
+   "ins_err": "Meta GET 18218754415362809/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "17981401191135016",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgVt86JIeoS/",
+   "timestamp": "2026-11-29T20:45:41+0000",
+   "age_h": 419.8,
+   "ins_err": "Meta GET 17981401191135016/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18420072943084148",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgVf7R8TcT3/",
+   "timestamp": "2026-11-29T18:42:56+0000",
+   "age_h": 421.8,
+   "ins_err": "Meta GET 18420072943084148/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18132376954879529",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/DgUzuPsjut7/",
+   "timestamp": "2026-11-29T12:16:08+0000",
+   "age_h": 428.3,
+   "ins_err": "Meta GET 18132376954879529/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "17885145810627567",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgUy7GMOyUU/",
+   "timestamp": "2026-11-29T12:09:46+0000",
+   "age_h": 428.4,
+   "ins_err": "Meta GET 17885145810627567/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18148734736581517",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgTvy6zT14C/",
+   "timestamp": "2026-11-29T02:23:13+0000",
+   "age_h": 438.1,
+   "ins_err": "Meta GET 18148734736581517/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "17911728468569245",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/DgSPhQpDX3c/",
+   "timestamp": "2026-11-28T12:21:24+0000",
+   "age_h": 452.2,
+   "ins_err": "Meta GET 17911728468569245/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18132804944486110",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgR86eKR6uf/",
+   "timestamp": "2026-11-28T09:39:20+0000",
+   "age_h": 454.9,
+   "ins_err": "Meta GET 18132804944486110/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18496401766105118",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgRoIlnB7Dz/",
+   "timestamp": "2026-11-28T06:37:47+0000",
+   "age_h": 457.9,
+   "ins_err": "Meta GET 18496401766105118/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18126089227981942",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgRWbxKS0AS/",
+   "timestamp": "2026-11-28T04:03:08+0000",
+   "age_h": 460.5,
+   "ins_err": "Meta GET 18126089227981942/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18140170033657506",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgQ_gNDvetu/",
+   "timestamp": "2026-11-28T00:42:43+0000",
+   "age_h": 463.8,
+   "ins_err": "Meta GET 18140170033657506/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18399424213201762",
+   "comments_count": 0,
+   "like_count": 0,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgQs5cnpbtn/",
+   "timestamp": "2026-11-27T22:00:07+0000",
+   "age_h": 466.5,
+   "ins_err": "Meta GET 18399424213201762/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18108383786368967",
+   "comments_count": 0,
+   "like_count": 1,
+   "media_product_type": "REELS",
+   "permalink": "https://www.instagram.com/reel/DgQSwlOgKu0/",
+   "timestamp": "2026-11-27T18:11:45+0000",
+   "age_h": 470.3,
+   "ins_err": "Meta GET 18108383786368967/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  },
+  {
+   "id": "18044404145641373",
+   "comments_count": 0,
+   "like_count": 1,
+   "media_product_type": "FEED",
+   "permalink": "https://www.instagram.com/p/DgQSVqwDb9E/",
+   "timestamp": "2026-11-27T18:07:33+0000",
+   "age_h": 470.4,
+   "ins_err": "Meta GET 18044404145641373/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+  }
+ ],
+ "youtube": {
+  "R-LAUNCH-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT47S",
+   "published": "2026-11-27T18:06:41Z",
+   "views": 249,
+   "likes": 49,
+   "comments": 0,
+   "id": "ba7am4cEieU",
+   "age_h": 470.4
+  },
+  "R-2026-11-28-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M11S",
+   "published": "2026-11-27T21:40:16Z",
+   "views": 132,
+   "likes": 13,
+   "comments": 0,
+   "id": "5ZdETcnjAbw",
+   "age_h": 466.9
+  },
+  "R-2026-11-28-2": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M9S",
+   "published": "2026-11-28T00:42:05Z",
+   "views": 49,
+   "likes": 5,
+   "comments": 0,
+   "id": "XglKVFvtU0M",
+   "age_h": 463.8
+  },
+  "L-S1-E01": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT13M8S",
+   "published": "2026-11-28T15:20:21Z",
+   "views": 43,
+   "likes": 1,
+   "comments": 0,
+   "id": "MZQIWiyWVXY",
+   "age_h": 449.2
+  },
+  "R-2026-11-28-3": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M12S",
+   "published": "2026-11-28T04:02:25Z",
+   "views": 60,
+   "likes": 4,
+   "comments": 0,
+   "id": "kagjNA5t8-M",
+   "age_h": 460.5
+  },
+  "R-2026-11-29-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M11S",
+   "published": "2026-11-28T06:37:13Z",
+   "views": 108,
+   "likes": 10,
+   "comments": 0,
+   "id": "DVfq9WA7U3o",
+   "age_h": 457.9
+  },
+  "R-2026-11-29-2": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M20S",
+   "published": "2026-11-28T09:37:11Z",
+   "views": 1,
+   "likes": 0,
+   "comments": 0,
+   "id": "klVIZ0Al-jo",
+   "age_h": 454.9
+  },
+  "R-2026-11-29-3": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M4S",
+   "published": "2026-11-29T02:22:39Z",
+   "views": 64,
+   "likes": 11,
+   "comments": 0,
+   "id": "WWcUBN0QF14",
+   "age_h": 438.1
+  },
+  "R-2026-11-30-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M6S",
+   "published": "2026-11-29T12:09:12Z",
+   "views": 125,
+   "likes": 15,
+   "comments": 0,
+   "id": "GLATOYbku5I",
+   "age_h": 428.4
+  },
+  "R-2026-11-30-2": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M22S",
+   "published": "2026-11-29T15:38:09Z",
+   "views": 77,
+   "likes": 5,
+   "comments": 0,
+   "id": "EQur3xLr9ts",
+   "age_h": 424.9
+  },
+  "R-2026-11-30-3": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M14S",
+   "published": "2026-11-29T18:36:42Z",
+   "views": 117,
+   "likes": 4,
+   "comments": 0,
+   "id": "2b95Vf3vIFo",
+   "age_h": 421.9
+  },
+  "R-2026-12-01-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M17S",
+   "published": "2026-11-29T20:44:35Z",
+   "views": 95,
+   "likes": 9,
+   "comments": 0,
+   "id": "-pI7F9LlNOE",
+   "age_h": 419.8
+  },
+  "R-2026-11-28-4": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M7S",
+   "published": "2026-11-30T02:47:26Z",
+   "views": 45,
+   "likes": 6,
+   "comments": 0,
+   "id": "ilmmGHYSiQ0",
+   "age_h": 413.7
+  },
+  "L-S2-E01": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT13M22S",
+   "published": "2026-11-30T15:20:02Z",
+   "views": 18,
+   "likes": 0,
+   "comments": 0,
+   "id": "_1_YIp3J-yA",
+   "age_h": 401.2
+  },
+  "R-2026-11-28-5": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M10S",
+   "published": "2026-11-30T09:37:13Z",
+   "views": 55,
+   "likes": 9,
+   "comments": 0,
+   "id": "uP65kpFdBOg",
+   "age_h": 406.9
+  },
+  "R-2026-11-29-4": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M12S",
+   "published": "2026-11-30T12:39:18Z",
+   "views": 84,
+   "likes": 7,
+   "comments": 0,
+   "id": "764JFwUp-rA",
+   "age_h": 403.9
+  },
+  "R-2026-11-29-5": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M12S",
+   "published": "2026-11-30T18:37:54Z",
+   "views": 41,
+   "likes": 2,
+   "comments": 0,
+   "id": "FZ0iiLl21Iw",
+   "age_h": 397.9
+  },
+  "R-2026-11-30-4": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M10S",
+   "published": "2026-11-30T21:36:51Z",
+   "views": 48,
+   "likes": 8,
+   "comments": 1,
+   "id": "achxMrAiMhQ",
+   "age_h": 394.9
+  },
+  "R-2026-11-30-5": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M23S",
+   "published": "2026-12-01T00:37:38Z",
+   "views": 28,
+   "likes": 4,
+   "comments": 0,
+   "id": "8pZfGNEdsNU",
+   "age_h": 391.9
+  },
+  "R-2026-12-01-2": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M16S",
+   "published": "2026-12-01T09:37:13Z",
+   "views": 58,
+   "likes": 5,
+   "comments": 0,
+   "id": "ub6xQMBWIaE",
+   "age_h": 382.9
+  },
+  "R-2026-12-01-3": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M13S",
+   "published": "2026-12-01T12:37:58Z",
+   "views": 102,
+   "likes": 11,
+   "comments": 0,
+   "id": "628wvmZW-U8",
+   "age_h": 379.9
+  },
+  "R-2026-12-01-4": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M8S",
+   "published": "2026-12-01T15:41:59Z",
+   "views": 186,
+   "likes": 20,
+   "comments": 0,
+   "id": "-bO_j2cR6dM",
+   "age_h": 376.8
+  },
+  "R-2026-12-01-5": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M11S",
+   "published": "2026-12-01T21:37:47Z",
+   "views": 50,
+   "likes": 5,
+   "comments": 0,
+   "id": "r1X0i9-pYa8",
+   "age_h": 370.9
+  },
+  "L-S3-E01": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT9M42S",
+   "published": "2026-12-02T15:20:23Z",
+   "views": 6,
+   "likes": 1,
+   "comments": 0,
+   "id": "ZBFajZEKvDY",
+   "age_h": 353.2
+  },
+  "R-2026-12-02-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M5S",
+   "published": "2026-12-02T00:37:37Z",
+   "views": 79,
+   "likes": 16,
+   "comments": 0,
+   "id": "VhVyrWMUyg4",
+   "age_h": 367.9
+  },
+  "R-2026-12-02-2": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M15S",
+   "published": "2026-12-02T09:37:04Z",
+   "views": 104,
+   "likes": 8,
+   "comments": 0,
+   "id": "YRzxH2WIecg",
+   "age_h": 358.9
+  },
+  "R-2026-12-02-4": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M9S",
+   "published": "2026-12-02T12:45:37Z",
+   "views": 193,
+   "likes": 19,
+   "comments": 1,
+   "id": "4lHwS1apRsk",
+   "age_h": 355.8
+  },
+  "R-2026-12-02-3": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M13S",
+   "published": "2026-12-02T15:38:22Z",
+   "views": 4,
+   "likes": 0,
+   "comments": 0,
+   "id": "ppzjYexNzIM",
+   "age_h": 352.9
+  },
+  "R-2026-12-04-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M10S",
+   "published": "2026-12-02T21:38:02Z",
+   "views": 151,
+   "likes": 17,
+   "comments": 0,
+   "id": "33Qtr43CrKg",
+   "age_h": 346.9
+  },
+  "R-2026-12-04-2": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT58S",
+   "published": "2026-12-03T00:37:38Z",
+   "views": 61,
+   "likes": 15,
+   "comments": 0,
+   "id": "Y1unTVyguQI",
+   "age_h": 343.9
+  },
+  "R-2026-12-04-3": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M11S",
+   "published": "2026-12-03T02:45:33Z",
+   "views": 6,
+   "likes": 4,
+   "comments": 0,
+   "id": "ovJv-lnj7Wc",
+   "age_h": 341.8
+  },
+  "R-2026-12-04-4": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M14S",
+   "published": "2026-12-03T09:38:04Z",
+   "views": 17,
+   "likes": 6,
+   "comments": 0,
+   "id": "kEcz36oPt0g",
+   "age_h": 334.9
+  },
+  "R-2026-12-04-5": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M9S",
+   "published": "2026-12-03T12:40:28Z",
+   "views": 20,
+   "likes": 6,
+   "comments": 0,
+   "id": "WDFIkfjjeEk",
+   "age_h": 331.9
+  },
+  "R-2026-12-05-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M10S",
+   "published": "2026-12-03T21:38:41Z",
+   "views": 17,
+   "likes": 3,
+   "comments": 0,
+   "id": "XpDmJBou3xA",
+   "age_h": 322.9
+  },
+  "R-2026-12-05-2": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M6S",
+   "published": "2026-12-04T00:37:57Z",
+   "views": 11,
+   "likes": 1,
+   "comments": 0,
+   "id": "C4fh4hIJvc8",
+   "age_h": 319.9
+  },
+  "R-2026-12-05-3": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M3S",
+   "published": "2026-12-04T04:37:28Z",
+   "views": 21,
+   "likes": 2,
+   "comments": 0,
+   "id": "oAu-oi3merg",
+   "age_h": 315.9
+  },
+  "R-2026-12-06-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M8S",
+   "published": "2026-12-04T09:37:03Z",
+   "views": 573,
+   "likes": 19,
+   "comments": 0,
+   "id": "mZpKYtp01Ow",
+   "age_h": 310.9
+  },
+  "R-2026-12-06-3": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M8S",
+   "published": "2026-12-04T12:39:01Z",
+   "views": 9,
+   "likes": 1,
+   "comments": 0,
+   "id": "kP8T1FKWDCM",
+   "age_h": 307.9
+  },
+  "R-2026-12-07-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M8S",
+   "published": "2026-12-04T21:40:18Z",
+   "views": 9,
+   "likes": 1,
+   "comments": 0,
+   "id": "KKJfDSxGu-0",
+   "age_h": 298.9
+  },
+  "R-2026-12-07-2": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M6S",
+   "published": "2026-12-05T03:37:02Z",
+   "views": 3,
+   "likes": 1,
+   "comments": 0,
+   "id": "WAIViUdWKlk",
+   "age_h": 292.9
+  },
+  "L-S1-E02": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT11M38S",
+   "published": "2026-12-05T15:20:34Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "id": "oC_87s00_sA",
+   "age_h": 281.2
+  },
+  "R-2026-12-07-3": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M9S",
+   "published": "2026-12-05T06:37:06Z",
+   "views": 11,
+   "likes": 2,
+   "comments": 0,
+   "id": "LKENQOufT1M",
+   "age_h": 289.9
+  },
+  "R-2026-12-08-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M6S",
+   "published": "2026-12-05T12:39:55Z",
+   "views": 64,
+   "likes": 12,
+   "comments": 0,
+   "id": "JotnornoJOQ",
+   "age_h": 283.9
+  },
+  "R-2026-12-08-2": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M11S",
+   "published": "2026-12-05T15:37:20Z",
+   "views": 24,
+   "likes": 4,
+   "comments": 0,
+   "id": "POZBqPV4IMU",
+   "age_h": 280.9
+  },
+  "R-2026-12-08-3": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M2S",
+   "published": "2026-12-05T21:37:24Z",
+   "views": 16,
+   "likes": 3,
+   "comments": 0,
+   "id": "-vmAKwSl9vw",
+   "age_h": 274.9
+  },
+  "R-2026-12-09-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M8S",
+   "published": "2026-12-06T00:20:01Z",
+   "views": 7,
+   "likes": 1,
+   "comments": 0,
+   "id": "pLSvgkcgyAM",
+   "age_h": 272.2
+  },
+  "R-2026-12-09-2": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M11S",
+   "published": "2026-12-06T03:37:23Z",
+   "views": 24,
+   "likes": 1,
+   "comments": 0,
+   "id": "xdhj5DNt2KA",
+   "age_h": 268.9
+  },
+  "R-2026-12-09-3": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M8S",
+   "published": "2026-12-06T12:40:32Z",
+   "views": 177,
+   "likes": 19,
+   "comments": 0,
+   "id": "iC_GeVT5FQE",
+   "age_h": 259.9
+  },
+  "R-2026-12-10-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M6S",
+   "published": "2026-12-06T15:37:13Z",
+   "views": 142,
+   "likes": 17,
+   "comments": 0,
+   "id": "mfgzHMkmu1U",
+   "age_h": 256.9
+  },
+  "R-2026-12-10-2": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M10S",
+   "published": "2026-12-06T21:37:25Z",
+   "views": 1,
+   "likes": 0,
+   "comments": 0,
+   "id": "kWVIoXH1XKo",
+   "age_h": 250.9
+  },
+  "R-2026-12-10-3": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M9S",
+   "published": "2026-12-07T00:26:29Z",
+   "views": 12,
+   "likes": 4,
+   "comments": 0,
+   "id": "fYqWVpQSHms",
+   "age_h": 248.1
+  },
+  "R-2026-12-05-4": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M",
+   "published": "2026-12-07T03:37:28Z",
+   "views": 7,
+   "likes": 4,
+   "comments": 0,
+   "id": "D9p9WEEeGMY",
+   "age_h": 244.9
+  },
+  "L-S2-E02": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT10M53S",
+   "published": "2026-12-07T15:20:22Z",
+   "views": 8,
+   "likes": 0,
+   "comments": 0,
+   "id": "s_FuPXDnq-4",
+   "age_h": 233.2
+  },
+  "R-2026-12-05-5": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT57S",
+   "published": "2026-12-07T09:37:52Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "id": "V6nyE1tWcxM",
+   "age_h": 238.9
+  },
+  "R-2026-12-06-4": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M1S",
+   "published": "2026-12-07T12:38:54Z",
+   "views": 93,
+   "likes": 14,
+   "comments": 0,
+   "id": "E_RinBMFkzs",
+   "age_h": 235.9
+  },
+  "R-2026-12-06-5": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT57S",
+   "published": "2026-12-07T21:36:50Z",
+   "views": 10,
+   "likes": 2,
+   "comments": 0,
+   "id": "B0PfPd-vyDI",
+   "age_h": 226.9
+  },
+  "R-2026-12-07-4": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M4S",
+   "published": "2026-12-08T00:37:40Z",
+   "views": 9,
+   "likes": 1,
+   "comments": 0,
+   "id": "W0OLUpdqwso",
+   "age_h": 223.9
+  },
+  "R-2026-12-08-4": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M",
+   "published": "2026-12-08T03:37:44Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "id": "esK5bmtFv-M",
+   "age_h": 220.9
+  },
+  "R-2026-12-08-5": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT56S",
+   "published": "2026-12-08T09:37:08Z",
+   "views": 9,
+   "likes": 2,
+   "comments": 0,
+   "id": "FPfqMlvsmz4",
+   "age_h": 214.9
+  },
+  "R-2026-12-09-4": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M",
+   "published": "2026-12-08T12:38:20Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "id": "NLhSeSAW33U",
+   "age_h": 211.9
+  },
+  "R-2026-12-10-4": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT58S",
+   "published": "2026-12-08T21:37:32Z",
+   "views": 9,
+   "likes": 3,
+   "comments": 0,
+   "id": "ROUQ_auzwjU",
+   "age_h": 202.9
+  },
+  "R-2026-12-11-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M6S",
+   "published": "2026-12-09T00:36:56Z",
+   "views": 10,
+   "likes": 3,
+   "comments": 0,
+   "id": "GqcfWOhZgNI",
+   "age_h": 199.9
+  },
+  "R-2026-12-11-2": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M9S",
+   "published": "2026-12-09T03:37:29Z",
+   "views": 12,
+   "likes": 5,
+   "comments": 0,
+   "id": "BCwWTn043h8",
+   "age_h": 196.9
+  },
+  "L-S4-E01": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT10M34S",
+   "published": "2026-12-09T15:20:04Z",
+   "views": 23,
+   "likes": 0,
+   "comments": 0,
+   "id": "IlRWiLQrQoQ",
+   "age_h": 185.2
+  },
+  "R-2026-12-11-3": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M14S",
+   "published": "2026-12-09T09:37:29Z",
+   "views": 23,
+   "likes": 3,
+   "comments": 0,
+   "id": "zI3IF55fnso",
+   "age_h": 190.9
+  },
+  "R-2026-12-10-6": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M6S",
+   "published": "2026-12-09T17:50:13Z",
+   "views": 11,
+   "likes": 1,
+   "comments": 0,
+   "id": "W1FKvL8-69s",
+   "age_h": 182.7
+  },
+  "R-2026-12-11-4": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT58S",
+   "published": "2026-12-12T21:37:20Z",
+   "views": 10,
+   "likes": 0,
+   "comments": 0,
+   "id": "eYavKMdj2zA",
+   "age_h": 106.9
+  },
+  "R-2026-12-11-5": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT53S",
+   "published": "2026-12-13T00:37:19Z",
+   "views": 4,
+   "likes": 1,
+   "comments": 0,
+   "id": "6qGRWjr-u8E",
+   "age_h": 103.9
+  },
+  "R-2026-12-12-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M6S",
+   "published": "2026-12-13T03:37:24Z",
+   "views": 5,
+   "likes": 0,
+   "comments": 0,
+   "id": "8gutewT3kZM",
+   "age_h": 100.9
+  },
+  "L-S1-E03": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT12M13S",
+   "published": "2026-12-13T03:40:05Z",
+   "views": 1,
+   "likes": 0,
+   "comments": 0,
+   "id": "2BjAT2PX8go",
+   "age_h": 100.9
+  },
+  "R-2026-12-12-2": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M6S",
+   "published": "2026-12-13T06:37:56Z",
+   "views": 5,
+   "likes": 0,
+   "comments": 0,
+   "id": "I5KoALbONIo",
+   "age_h": 97.9
+  },
+  "R-2026-12-12-3": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M6S",
+   "published": "2026-12-13T09:12:30Z",
+   "views": 6,
+   "likes": 0,
+   "comments": 0,
+   "id": "dmsAp7TRj-M",
+   "age_h": 95.3
+  },
+  "R-2026-12-13-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M4S",
+   "published": "2026-12-13T21:37:08Z",
+   "views": 472,
+   "likes": 9,
+   "comments": 0,
+   "id": "AlikKFPD7bM",
+   "age_h": 82.9
+  },
+  "R-2026-12-12-4": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT54S",
+   "published": "2026-12-14T00:37:21Z",
+   "views": 15,
+   "likes": 4,
+   "comments": 0,
+   "id": "G8Jl8ABhYIY",
+   "age_h": 79.9
+  },
+  "L-S2-E03": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT13M39S",
+   "published": "2026-12-14T15:20:13Z",
+   "views": 9,
+   "likes": 0,
+   "comments": 0,
+   "id": "MN5IW_jlbLE",
+   "age_h": 65.2
+  },
+  "R-2026-12-12-5": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT50S",
+   "published": "2026-12-14T06:37:49Z",
+   "views": 20,
+   "likes": 5,
+   "comments": 0,
+   "id": "Tp6cFrDZU2Q",
+   "age_h": 73.9
+  },
+  "R-2026-12-13-3": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M2S",
+   "published": "2026-12-14T09:37:29Z",
+   "views": 42,
+   "likes": 4,
+   "comments": 0,
+   "id": "HAa40nmKFl4",
+   "age_h": 70.9
+  },
+  "R-2026-12-13-4": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT56S",
+   "published": "2026-12-14T12:38:40Z",
+   "views": 22,
+   "likes": 2,
+   "comments": 0,
+   "id": "EKcLXn7F9OE",
+   "age_h": 67.9
+  },
+  "R-2026-12-13-5": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT54S",
+   "published": "2026-12-15T00:37:20Z",
+   "views": 6,
+   "likes": 1,
+   "comments": 0,
+   "id": "LxXcfn4uazU",
+   "age_h": 55.9
+  },
+  "R-2026-12-14-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT59S",
+   "published": "2026-12-15T03:37:19Z",
+   "views": 3,
+   "likes": 1,
+   "comments": 0,
+   "id": "n6zGTOeMsrU",
+   "age_h": 52.9
+  },
+  "R-2026-12-14-2": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M8S",
+   "published": "2026-12-15T06:37:39Z",
+   "views": 5,
+   "likes": 1,
+   "comments": 0,
+   "id": "4DBJ4wqlJHY",
+   "age_h": 49.9
+  },
+  "R-2026-12-14-3": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M1S",
+   "published": "2026-12-15T09:37:42Z",
+   "views": 5,
+   "likes": 1,
+   "comments": 0,
+   "id": "Ui59Dgoay08",
+   "age_h": 46.9
+  },
+  "R-2026-12-14-4": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M3S",
+   "published": "2026-12-15T12:39:08Z",
+   "views": 6,
+   "likes": 2,
+   "comments": 0,
+   "id": "ILqeRzskClk",
+   "age_h": 43.9
+  },
+  "R-2026-12-15-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M3S",
+   "published": "2026-12-15T21:55:24Z",
+   "views": 6,
+   "likes": 3,
+   "comments": 0,
+   "id": "196s28hbPK4",
+   "age_h": 34.6
+  },
+  "L-S5-E01": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT12M55S",
+   "published": "2026-12-16T15:20:19Z",
+   "views": 4,
+   "likes": 0,
+   "comments": 0,
+   "id": "0tenUgPn-eM",
+   "age_h": 17.2
+  },
+  "R-2026-12-15-2": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M9S",
+   "published": "2026-12-09T03:37:29Z",
+   "views": 12,
+   "likes": 5,
+   "comments": 0,
+   "id": "BCwWTn043h8",
+   "age_h": 196.9
+  },
+  "R-2026-12-15-3": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M5S",
+   "published": "2026-12-16T03:37:27Z",
+   "views": 1,
+   "likes": 0,
+   "comments": 0,
+   "id": "7ROsvtxMZGU",
+   "age_h": 28.9
+  },
+  "R-2026-12-15-4": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT54S",
+   "published": "2026-12-16T08:45:07Z",
+   "views": 11,
+   "likes": 1,
+   "comments": 0,
+   "id": "nQTpbE9RYtE",
+   "age_h": 23.8
+  },
+  "R-2026-12-15-5": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M",
+   "published": "2026-12-16T12:38:55Z",
+   "views": 6,
+   "likes": 0,
+   "comments": 0,
+   "id": "QVNeABwXthE",
+   "age_h": 19.9
+  },
+  "R-2026-12-16-1": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M",
+   "published": "2026-12-17T00:37:46Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "id": "ZMEjgAxIlUk",
+   "age_h": 7.9
+  },
+  "R-2026-12-16-2": {
+   "privacy": "public",
+   "upload": "processed",
+   "reject": null,
+   "fail": null,
+   "publishAt": null,
+   "kids": false,
+   "embeddable": true,
+   "duration": "PT1M10S",
+   "published": "2026-12-17T06:37:12Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "id": "rywuzvjIN34",
+   "age_h": 1.9
+  }
+ },
+ "yt_channel": {
+  "viewCount": "4480",
+  "subscriberCount": "21",
+  "hiddenSubscriberCount": false,
+  "videoCount": "90",
+  "longUploadsStatus": "eligible",
+  "isLinked": true,
+  "privacyStatus": "public",
+  "madeForKids": null
+ }
+}
