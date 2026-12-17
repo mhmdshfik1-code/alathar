@@ -1,0 +1,1116 @@
+{
+ "taken_utc": "2026-12-17T08:32:32Z",
+ "source": "YouTube Data API v3 (channels/playlistItems/videos)",
+ "channels": {
+  "UCPubBVDCzu7IWWnitlkEsNw": {
+   "title": "Towards Eternity",
+   "handle": "@towardseternity",
+   "lang": "en",
+   "why": "رسوم إسلامية من غير وشوش عن الآخرة والأشراط — أقرب شكل لينا",
+   "url": "https://www.youtube.com/channel/UCPubBVDCzu7IWWnitlkEsNw",
+   "subs": 4170000,
+   "views": 496200478,
+   "videos": 1152,
+   "uploads_per_week_last50": 3.85,
+   "shorts": {
+    "n": 40,
+    "n_age3d": 40,
+    "median_views": 17103.0,
+    "median_sec": 53.5,
+    "like_rate": 0.055,
+    "comment_rate": 0.001,
+    "title_chars": 45.0
+   },
+   "long": {
+    "n": 10,
+    "n_age3d": 10,
+    "median_views": 1031517.0,
+    "median_sec": 1749.5,
+    "like_rate": 0.02,
+    "comment_rate": 0.002,
+    "title_chars": 69.5
+   },
+   "hours_utc": [
+    [
+     12,
+     37
+    ],
+    [
+     13,
+     5
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     11,
+     3
+    ]
+   ],
+   "weekdays": [
+    [
+     "Sat",
+     15
+    ],
+    [
+     "Fri",
+     9
+    ],
+    [
+     "Tue",
+     8
+    ]
+   ],
+   "top_titles": [
+    [
+     12332329,
+     20,
+     "Recharging Your Soul: The Power of Family and Prayer"
+    ],
+    [
+     4090491,
+     1565,
+     "Dajjal Hadiths Coming True: His 40 Days, His Mount & 1 Day Like a Year"
+    ],
+    [
+     2167148,
+     1360,
+     "Universe: 6 Days or 13.8 Billion Years? - Science Keeps Confirming the Quran!"
+    ],
+    [
+     1881928,
+     2352,
+     "How Jesus Was Turned Into a God! - The Forgotten Jesus | Ep. 1"
+    ],
+    [
+     1698145,
+     1816,
+     "\"Stephen Hawking Proved God for Me!\" - Ex-Sikh's Journey to Islam"
+    ]
+   ],
+   "recent": [
+    [
+     "2026-12-11",
+     11167,
+     54,
+     "How Waking Up for Fajr Changes Your Character"
+    ],
+    [
+     "2026-12-05",
+     698836,
+     1271,
+     "Umar's (RA) Name Carved in Rock 1,400 Years Ago! - Proof the Quran Never Changed!"
+    ],
+    [
+     "2026-11-29",
+     14186,
+     89,
+     "Explaining Islam through Media"
+    ],
+    [
+     "2026-11-28",
+     282023,
+     57,
+     "What can fill the emptiness in our hearts? 🤍"
+    ],
+    [
+     "2026-11-28",
+     444691,
+     469,
+     "Surah Al-Fil Visualized by AI - Terrible End of Abraha's Army"
+    ],
+    [
+     "2026-11-28",
+     10007,
+     33,
+     "Plant a Tree in Paradise With Just a Few Words"
+    ],
+    [
+     "2026-11-27",
+     9102,
+     64,
+     "New Prophets Series for Ramadan!"
+    ],
+    [
+     "2026-11-26",
+     18562,
+     52,
+     "How We Make Our AI Videos | Behind the Scenes of God of Atheists"
+    ]
+   ]
+  },
+  "UCHGAqdQBKTVON_FUCIYCh3Q": {
+   "title": "MercifulServant",
+   "handle": "@themercifulservant",
+   "lang": "en",
+   "why": "تذكير إسلامي من غير وش وصوت راوي هادي",
+   "url": "https://www.youtube.com/channel/UCHGAqdQBKTVON_FUCIYCh3Q",
+   "subs": 4730000,
+   "views": 1067284509,
+   "videos": 1406,
+   "uploads_per_week_last50": 1.25,
+   "shorts": {
+    "n": 4,
+    "n_age3d": 4,
+    "median_views": 9981.0,
+    "median_sec": 73.5,
+    "like_rate": 0.056,
+    "comment_rate": 0.002,
+    "title_chars": 51.5
+   },
+   "long": {
+    "n": 46,
+    "n_age3d": 46,
+    "median_views": 25853.0,
+    "median_sec": 739.0,
+    "like_rate": 0.028,
+    "comment_rate": 0.003,
+    "title_chars": 45.5
+   },
+   "hours_utc": [
+    [
+     14,
+     12
+    ],
+    [
+     13,
+     8
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     19,
+     5
+    ]
+   ],
+   "weekdays": [
+    [
+     "Tue",
+     9
+    ],
+    [
+     "Wed",
+     9
+    ],
+    [
+     "Fri",
+     9
+    ]
+   ],
+   "top_titles": [
+    [
+     468876,
+     1114,
+     "WESTERNERS DISCOVERING THE TRUTH ABOUT ISLAM - TUCKER CARLSON, SEAN STONE"
+    ],
+    [
+     201256,
+     783,
+     "STORY OF BAAL & PROPHET ILYAS (POWERFUL STORY)"
+    ],
+    [
+     166182,
+     694,
+     "HOW SATANISTS KNEW THE FUTURE!?"
+    ],
+    [
+     125054,
+     385,
+     "2.5 BILLION MUSLIMS GUIDED - ALLAHU NASHEED"
+    ],
+    [
+     115879,
+     548,
+     "JINN TECHNOLOGY - ARE THESE HUMAN INVENTIONS?"
+    ]
+   ],
+   "recent": [
+    [
+     "2026-11-24",
+     20317,
+     538,
+     "OBSESSED WITH GTA VI #gta6 #gaming"
+    ],
+    [
+     "2026-10-19",
+     24704,
+     1196,
+     "ARE YOUR DREAMS A SIGN? UNDERSTANDING DREAMS"
+    ],
+    [
+     "2026-10-10",
+     82769,
+     376,
+     "REAL HORROR STORY - HE WANTED TO SEE A JINN (DEMONIC ENTITY)"
+    ],
+    [
+     "2026-10-06",
+     22923,
+     641,
+     "QURAN ONLY? THINK AGAIN! MESSAGE TO HADITH REJECTORS"
+    ],
+    [
+     "2026-09-24",
+     19887,
+     872,
+     "THE STAGES OF EXISTENCE (POWERFUL VIDEO)"
+    ],
+    [
+     "2026-09-23",
+     6667,
+     93,
+     "OVERCOME CORN ADDICTION #addiction"
+    ],
+    [
+     "2026-09-22",
+     22552,
+     786,
+     "BREAK THE CYCLE - \"CORN\" ADDICTION AND WHO'S BEHIND IT?"
+    ],
+    [
+     "2026-09-20",
+     4841,
+     84,
+     "DEPRESSION & ANXIETY #depression  #anxiety"
+    ]
+   ]
+  },
+  "UCMmaBzfCCwZ2KqaBJjkj0fw": {
+   "title": "Kings and Generals",
+   "handle": "@KingsandGenerals",
+   "lang": "en",
+   "why": "وثائقي تاريخي بالخرايط من غير وشوش، فيه حلقات إسلامية",
+   "url": "https://www.youtube.com/channel/UCMmaBzfCCwZ2KqaBJjkj0fw",
+   "subs": 4230000,
+   "views": 1120978414,
+   "videos": 2334,
+   "uploads_per_week_last50": 6.14,
+   "shorts": {
+    "n": 25,
+    "n_age3d": 23,
+    "median_views": 47130,
+    "median_sec": 80,
+    "like_rate": 0.038,
+    "comment_rate": 0.001,
+    "title_chars": 71
+   },
+   "long": {
+    "n": 25,
+    "n_age3d": 24,
+    "median_views": 273704.0,
+    "median_sec": 1229,
+    "like_rate": 0.016,
+    "comment_rate": 0.001,
+    "title_chars": 54
+   },
+   "hours_utc": [
+    [
+     14,
+     23
+    ],
+    [
+     13,
+     20
+    ],
+    [
+     12,
+     5
+    ],
+    [
+     20,
+     1
+    ]
+   ],
+   "weekdays": [
+    [
+     "Wed",
+     9
+    ],
+    [
+     "Tue",
+     9
+    ],
+    [
+     "Mon",
+     8
+    ]
+   ],
+   "top_titles": [
+    [
+     589062,
+     170,
+     "10,000 Nubian Archers Destroyed an Entire Arab Army #history #africanhistory #shorts"
+    ],
+    [
+     536255,
+     1360,
+     "The Biggest Rebellion Against the British Empire in History"
+    ],
+    [
+     525559,
+     1193,
+     "Why Spain Collapsed Into Civil War - Kings and Generals Modern"
+    ],
+    [
+     464076,
+     9267,
+     "How the Ottomans Became a Superpower and Tripled in Size"
+    ],
+    [
+     390712,
+     31796,
+     "American Civil War: The Complete Story - EVERY BATTLE EXPLAINED"
+    ]
+   ],
+   "recent": [
+    [
+     "2026-12-16",
+     8382,
+     52,
+     "Why Frontiers Were A Death Trap In 1763 #fear #history"
+    ],
+    [
+     "2026-12-15",
+     219186,
+     1127,
+     "How Ancient Egypt Became a Civilization - The Most Ancient Origins"
+    ],
+    [
+     "2026-12-14",
+     15152,
+     69,
+     "The Secret Meaning Behind The Janissary Kazan #history #ottoman #shorts"
+    ],
+    [
+     "2026-12-13",
+     140464,
+     15472,
+     "Ottoman Empire in the Great War - Fall of the Ottomans"
+    ],
+    [
+     "2026-12-11",
+     51265,
+     106,
+     "Why Genghis Khan Destroyed Tribal Loyalty #history #education #mongolia"
+    ],
+    [
+     "2026-12-10",
+     383298,
+     1183,
+     "How Ukraine Is Taking Back Ground, while Russia Loses Momentum"
+    ],
+    [
+     "2026-12-09",
+     24387,
+     60,
+     "When he ran out of ammo, he used a skull. 💀 #warhistory #facts #shorts"
+    ],
+    [
+     "2026-12-08",
+     244591,
+     1312,
+     "How Napoleon Changed America Without Invading It"
+    ]
+   ]
+  },
+  "@FallofCivilizations": {
+   "title": "Fall of Civilizations",
+   "handle": "@FallofCivilizations",
+   "lang": "en",
+   "why": "وثائقي تاريخي طويل جداً بإيقاع هادي وصوت راوي",
+   "url": "https://www.youtube.com/channel/UCT6Y5JJPKe_JDMivpKgVXew",
+   "subs": 1530000,
+   "views": 229179404,
+   "videos": 47,
+   "uploads_per_week_last50": 0.12,
+   "shorts": {
+    "n": 2,
+    "n_age3d": 2,
+    "median_views": 46894.5,
+    "median_sec": 72.5,
+    "like_rate": 0.07,
+    "comment_rate": 0.006,
+    "title_chars": 58.0
+   },
+   "long": {
+    "n": 45,
+    "n_age3d": 45,
+    "median_views": 3285826,
+    "median_sec": 8188,
+    "like_rate": 0.01,
+    "comment_rate": 0.001,
+    "title_chars": 43
+   },
+   "hours_utc": [
+    [
+     14,
+     7
+    ],
+    [
+     15,
+     6
+    ],
+    [
+     17,
+     5
+    ],
+    [
+     11,
+     5
+    ]
+   ],
+   "weekdays": [
+    [
+     "Wed",
+     8
+    ],
+    [
+     "Sun",
+     8
+    ],
+    [
+     "Fri",
+     7
+    ]
+   ],
+   "top_titles": [
+    [
+     41511227,
+     8869,
+     "8. The Sumerians - Fall of the First Cities"
+    ],
+    [
+     22390599,
+     11125,
+     "13. The Assyrians - Empire of Iron"
+    ],
+    [
+     15194414,
+     14293,
+     "18. Egypt - Fall of the Pharaohs"
+    ],
+    [
+     12817022,
+     13144,
+     "17. Carthage - Empire of the Phoenicians"
+    ],
+    [
+     10760756,
+     8169,
+     "7. The Songhai Empire - Africa's Age of Gold"
+    ]
+   ],
+   "recent": [
+    [
+     "2026-09-25",
+     721745,
+     16344,
+     "21. Majapahit - Empire of the Islands"
+    ],
+    [
+     "2026-07-31",
+     686831,
+     16270,
+     "21. Majapahit - Empire of the Islands"
+    ],
+    [
+     "2025-12-16",
+     1305930,
+     19761,
+     "20. Persia - An Empire in Ashes"
+    ],
+    [
+     "2025-11-12",
+     585417,
+     19719,
+     "20. Persia - An Empire in Ashes"
+    ],
+    [
+     "2025-04-02",
+     2147006,
+     24481,
+     "19. The Mongols - Terror of the Steppe"
+    ],
+    [
+     "2025-03-27",
+     68074,
+     99,
+     "Thank you to everyone on YouTube!"
+    ],
+    [
+     "2025-03-23",
+     25715,
+     46,
+     "Fall of Civilizations: Stories of Greatness and Decline - coming soon in paperback!"
+    ],
+    [
+     "2024-12-04",
+     1165904,
+     24342,
+     "19. The Mongols - Terror of the Steppe"
+    ]
+   ]
+  },
+  "@OverSimplified": {
+   "title": "OverSimplified",
+   "handle": "@OverSimplified",
+   "lang": "en",
+   "why": "أعلى مشاهدات للتاريخ المرسوم — مرجع الهوك والإيقاع (من غير الكوميديا)",
+   "url": "https://www.youtube.com/channel/UCNIuvl7V8zACPpTmmNIqP2A",
+   "subs": 9710000,
+   "views": 1449028577,
+   "videos": 33,
+   "uploads_per_week_last50": 0.08,
+   "shorts": {
+    "n": 1,
+    "n_age3d": 1,
+    "median_views": 2529226,
+    "median_sec": 128,
+    "like_rate": 0.051,
+    "comment_rate": 0.004,
+    "title_chars": 22
+   },
+   "long": {
+    "n": 32,
+    "n_age3d": 32,
+    "median_views": 40791249.0,
+    "median_sec": 1097.0,
+    "like_rate": 0.014,
+    "comment_rate": 0.001,
+    "title_chars": 42.0
+   },
+   "hours_utc": [
+    [
+     23,
+     7
+    ],
+    [
+     19,
+     6
+    ],
+    [
+     18,
+     4
+    ],
+    [
+     17,
+     2
+    ]
+   ],
+   "weekdays": [
+    [
+     "Fri",
+     12
+    ],
+    [
+     "Thu",
+     9
+    ],
+    [
+     "Mon",
+     4
+    ]
+   ],
+   "top_titles": [
+    [
+     106310163,
+     826,
+     "WW2 - OverSimplified (Part 1)"
+    ],
+    [
+     76008209,
+     964,
+     "The Cold War - OverSimplified (Part 1)"
+    ],
+    [
+     73469714,
+     1793,
+     "The American Civil War - OverSimplified (Part 1)"
+    ],
+    [
+     70297330,
+     1782,
+     "The Napoleonic Wars  - OverSimplified (Part 1)"
+    ],
+    [
+     68448348,
+     935,
+     "WW2 - OverSimplified (Part 2)"
+    ]
+   ],
+   "recent": [
+    [
+     "2025-01-18",
+     21586842,
+     2946,
+     "The Second Punic War  - OverSimplified (Part 3)"
+    ],
+    [
+     "2024-01-19",
+     21317607,
+     2257,
+     "The Second Punic War - OverSimplified (Part 2)"
+    ],
+    [
+     "2024-01-19",
+     21078940,
+     1695,
+     "The Second Punic War - OverSimplified (Part 1)"
+    ],
+    [
+     "2024-01-19",
+     2529226,
+     128,
+     "RECAP: First Punic War"
+    ],
+    [
+     "2022-09-02",
+     24308922,
+     1325,
+     "The First Punic War - OverSimplified (Part 2)"
+    ],
+    [
+     "2022-09-02",
+     37951838,
+     1654,
+     "The First Punic War - OverSimplified (Part 1)"
+    ],
+    [
+     "2021-12-06",
+     40404687,
+     2323,
+     "The Pig War - OverSimplified"
+    ],
+    [
+     "2021-05-29",
+     42980126,
+     1873,
+     "The Napoleonic Wars - OverSimplified (Part 2)"
+    ]
+   ]
+  },
+  "@Da7ee7": {
+   "title": "Da7ee7 - الدحيح",
+   "handle": "@Da7ee7",
+   "lang": "ar",
+   "why": "أكبر قناة معرفية عربية — مرجع الإيقاع العربي (فيها وش، ناخد الإيقاع بس)",
+   "url": "https://www.youtube.com/channel/UCqW7G8SmyeEeQYzLOk5tdSg",
+   "subs": 2520000,
+   "views": 61975309,
+   "videos": 236,
+   "uploads_per_week_last50": 0.3,
+   "shorts": {
+    "n": 49,
+    "n_age3d": 49,
+    "median_views": 30857,
+    "median_sec": 58,
+    "like_rate": 0.04,
+    "comment_rate": 0.0,
+    "title_chars": 21
+   },
+   "long": {
+    "n": 1,
+    "n_age3d": 1,
+    "median_views": 770204,
+    "median_sec": 3601,
+    "like_rate": 0.03,
+    "comment_rate": 0.003,
+    "title_chars": 28
+   },
+   "hours_utc": [
+    [
+     18,
+     16
+    ],
+    [
+     16,
+     9
+    ],
+    [
+     17,
+     7
+    ],
+    [
+     19,
+     6
+    ]
+   ],
+   "weekdays": [
+    [
+     "Sun",
+     10
+    ],
+    [
+     "Mon",
+     9
+    ],
+    [
+     "Thu",
+     9
+    ]
+   ],
+   "top_titles": [
+    [
+     770204,
+     3601,
+     "الدحيح | ملخص حياتك في ساعة."
+    ],
+    [
+     202235,
+     83,
+     "Russia two"
+    ],
+    [
+     193725,
+     58,
+     "إستثمارات رونالدو #shorts"
+    ],
+    [
+     134235,
+     88,
+     "شكرا نيوميديا"
+    ],
+    [
+     127278,
+     54,
+     "محمد بن قلاوون #shorts"
+    ]
+   ],
+   "recent": [
+    [
+     "2026-11-02",
+     38413,
+     74,
+     "ثمرة رمان رجعته لبلده!"
+    ],
+    [
+     "2026-11-02",
+     21498,
+     42,
+     "سنة واحدة كانت كفاية لتغيير تاريخ الاندلس"
+    ],
+    [
+     "2026-11-01",
+     12992,
+     78,
+     "نهاية الامويين كانت بداية المجزرة"
+    ],
+    [
+     "2026-11-01",
+     86973,
+     174,
+     "صندوق قدام الخليفه قلب الدنيا!"
+    ],
+    [
+     "2026-10-29",
+     10290,
+     46,
+     "الحريه..انك تختار معنى لحياتك بنفسك"
+    ],
+    [
+     "2026-10-28",
+     21752,
+     45,
+     "احنا هنا ليه!"
+    ],
+    [
+     "2026-10-28",
+     18647,
+     136,
+     "احنا مين وعايشين ليه؟"
+    ],
+    [
+     "2026-10-27",
+     68823,
+     108,
+     "موجود..بس حاسس انك مش موجود!"
+    ]
+   ]
+  },
+  "@aljazeeradocumentary": {
+   "title": "Al Jazeera Documentary الجزيرة الوثائقية",
+   "handle": "@aljazeeradocumentary",
+   "lang": "ar",
+   "why": "وثائقي عربي مؤسسي",
+   "url": "https://www.youtube.com/channel/UC0LSnqrwqtMwl2YwfUpO66g",
+   "subs": 3610000,
+   "views": 635812587,
+   "videos": 8546,
+   "uploads_per_week_last50": 112.9,
+   "shorts": {
+    "n": 44,
+    "n_age3d": 5,
+    "median_views": 4193,
+    "median_sec": 39.5,
+    "like_rate": 0.022,
+    "comment_rate": 0.001,
+    "title_chars": 45.5
+   },
+   "long": {
+    "n": 6,
+    "n_age3d": 1,
+    "median_views": 940996,
+    "median_sec": 2860.5,
+    "like_rate": 0.007,
+    "comment_rate": 0.001,
+    "title_chars": 60.0
+   },
+   "hours_utc": [
+    [
+     16,
+     10
+    ],
+    [
+     15,
+     8
+    ],
+    [
+     18,
+     6
+    ],
+    [
+     17,
+     5
+    ]
+   ],
+   "weekdays": [
+    [
+     "Tue",
+     18
+    ],
+    [
+     "Wed",
+     15
+    ],
+    [
+     "Mon",
+     12
+    ]
+   ],
+   "top_titles": [
+    [
+     940996,
+     2947,
+     "آخر نصف ساعة | ماذا حدث في دمشق ليلة سقوط الأسد؟.. تفاصيل تروى أول مرة"
+    ],
+    [
+     190430,
+     23,
+     "ذكرى اغتيال المهندس التونسي الذي طور مسيرات القسام"
+    ],
+    [
+     45766,
+     82,
+     "كيف كسبت هذه المرأة ثقة أمجد يوسف مرتكب مجزرة التضامن؟"
+    ],
+    [
+     29316,
+     2698,
+     "جريمة في الغابة 5 | قناع وكاميرات صراف آلي.. كيف سقط قاتل الغابات المتسلسل؟"
+    ],
+    [
+     23219,
+     49,
+     "مَن هذا المقنع؟"
+    ]
+   ],
+   "recent": [
+    [
+     "2026-12-16",
+     2152,
+     10,
+     "فيلم \"آخر نصف ساعة\" متاح الآن على يوتيوب"
+    ],
+    [
+     "2026-12-16",
+     1808,
+     82,
+     "ضربوه بالحجارة في شوارع تونس بسبب كتابه عن المرأة"
+    ],
+    [
+     "2026-12-16",
+     3558,
+     2802,
+     "لماذا يغادر هؤلاء السكان منازلهم ليلا ويعودون إليها صباحا؟"
+    ],
+    [
+     "2026-12-16",
+     3551,
+     8,
+     "ثغرة أنهت آخر قوات هتلر"
+    ],
+    [
+     "2026-12-16",
+     3408,
+     109,
+     "\"ثعلب الصحراء\" 1998.. البداية الحقيقية لسقوط نظام صدام حسين"
+    ],
+    [
+     "2026-12-16",
+     2780,
+     8,
+     "تفجير الديناميت بالبحر"
+    ],
+    [
+     "2026-12-16",
+     4026,
+     107,
+     "أضخم دبابة في التاريخ راهن عليها هتلر لتغيير موازين الحرب"
+    ],
+    [
+     "2026-12-16",
+     21914,
+     2617,
+     "أضخم دبابة في التاريخ.. كيف صنع هتلر وحشه الأسطوري؟"
+    ]
+   ]
+  },
+  "@AJArabicDoc": {
+   "error": "not found"
+  },
+  "@thmanyahdoc": {
+   "error": "not found"
+  },
+  "@qanatalathar": {
+   "title": "الأثر",
+   "handle": "@qanatalathar",
+   "lang": "ar",
+   "why": "إحنا — للمقارنة",
+   "url": "https://www.youtube.com/channel/UCa7RjRrZXqTvteZKMU1aoAA",
+   "subs": 21,
+   "views": 4480,
+   "videos": 90,
+   "uploads_per_week_last50": 29.17,
+   "shorts": {
+    "n": 44,
+    "n_age3d": 32,
+    "median_views": 10.5,
+    "median_sec": 63.0,
+    "like_rate": 0.151,
+    "comment_rate": 0.0,
+    "title_chars": 31.5
+   },
+   "long": {
+    "n": 6,
+    "n_age3d": 4,
+    "median_views": 4.5,
+    "median_sec": 715.5,
+    "like_rate": 0.0,
+    "comment_rate": 0.0,
+    "title_chars": 70.0
+   },
+   "hours_utc": [
+    [
+     0,
+     8
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     15,
+     7
+    ],
+    [
+     12,
+     7
+    ]
+   ],
+   "weekdays": [
+    [
+     "Tue",
+     11
+    ],
+    [
+     "Mon",
+     11
+    ],
+    [
+     "Sun",
+     11
+    ]
+   ],
+   "top_titles": [
+    [
+     472,
+     64,
+     "مَا لَمْ تَرَهُ عَيْنٌ #Shorts"
+    ],
+    [
+     177,
+     68,
+     "أَيْنَ مُلُوكُ الْأَرْضِ؟ #Shorts"
+    ],
+    [
+     142,
+     66,
+     "عَظْمٌ لَا يَبْلَى #Shorts"
+    ],
+    [
+     93,
+     61,
+     "مَنْ يَبْقَى مَعَكَ؟ #Shorts"
+    ],
+    [
+     64,
+     66,
+     "حِينَ يَيْأَسُ الشَّيْطَانُ #Shorts"
+    ]
+   ],
+   "recent": [
+    [
+     "2026-12-17",
+     0,
+     70,
+     "عِشْرُونَ شَعْرَةً بَيْضَاءَ #Shorts"
+    ],
+    [
+     "2026-12-17",
+     0,
+     60,
+     "الْمَدِينَةُ كَالْكِيرِ #Shorts"
+    ],
+    [
+     "2026-12-16",
+     4,
+     775,
+     "مِنَ الْقَبْرِ إِلَى الْقَنْطَرَةِ | اليوم الآخر الحلقة الأولى من عشرة"
+    ],
+    [
+     "2026-12-16",
+     6,
+     60,
+     "جُحْرُ ضَبٍّ #Shorts"
+    ],
+    [
+     "2026-12-16",
+     11,
+     54,
+     "فَلَا كِسْرَى بَعْدَهُ #Shorts"
+    ],
+    [
+     "2026-12-16",
+     1,
+     65,
+     "مِثْقَالُ خَرْدَلَةٍ #Shorts"
+    ],
+    [
+     "2026-12-15",
+     6,
+     63,
+     "ثَلَاثَةُ أَحْرُفٍ بَيْنَ عَيْنَيْهِ #Shorts"
+    ],
+    [
+     "2026-12-15",
+     6,
+     63,
+     "أَفْلَاذُ كَبِدِهَا #Shorts"
+    ]
+   ]
+  }
+ }
+}
