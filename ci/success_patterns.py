@@ -1,0 +1,39 @@
+# جدول الأنماط لـ «النجاح يتعاد» (مؤشر بس). تشغيل: python3 ci/success_patterns.py  — بيقرا آخر ملف json (عدّل التاريخ تحت).
+import json,glob,re,statistics as st,sys
+sys.path.insert(0,'ci')
+from success_repeat import meta_of
+D=sys.argv[1] if len(sys.argv)>1 else sorted(glob.glob('متابعة/النجاح_يتعاد/2*.json'))[-1][-15:-5]
+d=json.load(open(f'متابعة/النجاح_يتعاد/{D}.json'))
+dd=json.load(open(f'متابعة/النجاح_يتعاد/data/{D}.json'))
+pub=json.load(open('vault/published.json'))
+def iso(s):
+    m=re.match(r'PT(?:(\d+)M)?(?:(\d+)S)?',s or '');return int(m[1] or 0)*60+int(m[2] or 0) if m else None
+dur={}
+for p in dd['posts']:
+    if p.get('duration'): dur[p['cid']]=iso(p['duration'])
+def strip(s): return re.sub(r'[\u064B-\u0652\u0670]','',s or '')
+rows=[]
+for r in d['ranked']:
+    m=meta_of(r['cid']); e=json.load(open(m['file']))
+    narr=[s['text'] for s in e['segments'] if s.get('type')=='narration']
+    hook=strip(narr[0]); last=strip(narr[-1]); kinds=[s['type'] for s in e['segments'] if s['type'] in('hadith','history')]
+    rows.append(dict(cid=r['cid'],score=r['score'],hook=hook,last=last,history='history' in kinds,
+      count=bool(re.search(r'ثلاث|ستة|ست |سبع|أربع|خمس|اثن|واحد|خطة',hook)),
+      q='؟' in hook, rewaya=hook.find('رواية تاريخية')>=0,
+      ling=bool(re.search(r'في معنى|هو شدة',last)),
+      action=bool(re.search(r'هذا الأسبوع|اليوم|في وقتها|فلا تؤجل|أصلح|تواضع|تعلم|صل ',last)),
+      isnad=bool(re.search(r' عن [^ ]+ أن|نقل عبد',last)),
+      dur=dur.get(r['cid']), fb=pub['facebook'].get(r['cid'],{}).get('at'), yt=pub['youtube'].get(r['cid'],{}).get('at')))
+json.dump(rows,open('/tmp/success_rows.json','w'),ensure_ascii=False,indent=1)
+def tab(name,f):
+    a=[x['score'] for x in rows if f(x)]; b=[x['score'] for x in rows if not f(x)]
+    print(f"| {name} | {len(a)} | {st.median(a) if a else 0:.1f} | {len(b)} | {st.median(b) if b else 0:.1f} |")
+print('| النمط | عدد (فيه) | وسيط النقاط | عدد (مش فيه) | وسيط النقاط |')
+tab('هوك فيه وعد بعدد/شيء واحد',lambda x:x['count'])
+tab('رواية تاريخية (الطبري) بدل حديث',lambda x:x['history'])
+tab('هوك بيعلن «رواية تاريخية»',lambda x:x['rewaya'])
+tab('هوك بينتهي بسؤال «؟»',lambda x:x['q'])
+tab('سطر الشرح تعريف لغوي لكلمة',lambda x:x['ling'])
+tab('ختام فيه فعل صغير محدد',lambda x:x['action'])
+tab('نزل فيسبوك 12:00–17:59 الكويت',lambda x:12<=int((x['fb'] or 'T00')[11:13])<18)
+for x in rows: print(x['cid'],round(x['score'],2),x['count'],x['history'],x['q'],x['ling'],x['action'],x['dur'],x['fb'],x['yt'],x['hook'][:50])

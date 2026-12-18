@@ -1,0 +1,756 @@
+{
+ "date": "2026-12-15",
+ "taken_utc": "2026-12-15T14:37:06Z",
+ "window_utc": [
+  "2026-12-01T14:37",
+  "2026-12-12T14:37"
+ ],
+ "days_publishing": 17,
+ "baseline_only": false,
+ "avg_views": 225.6,
+ "median_views": 219,
+ "n_posts": 106,
+ "n_failed": 8,
+ "n_content_scored": 45,
+ "n_ranked": 31,
+ "n_excluded_small": 9,
+ "small_posts": [
+  "R-2026-12-04-2@facebook=3",
+  "R-2026-12-07-3@facebook=1",
+  "R-2026-12-02-3@youtube=4",
+  "R-2026-12-07-2@youtube=3",
+  "L-S1-E02@youtube=0",
+  "R-2026-12-10-2@youtube=1",
+  "R-2026-12-05-5@youtube=0",
+  "R-2026-12-08-4@youtube=0",
+  "R-2026-12-09-4@youtube=0"
+ ],
+ "platform_avg_views": {
+  "facebook": 198.7,
+  "youtube": 49.3
+ },
+ "pool": "facebook+youtube",
+ "outside_pool": [
+  "R-2026-12-02-3",
+  "R-2026-12-02-5",
+  "R-2026-12-07-2",
+  "R-2026-12-10-2",
+  "R-2026-12-05-5",
+  "R-2026-12-08-4",
+  "R-2026-12-09-4",
+  "R-2026-12-01-4",
+  "R-2026-12-01-5",
+  "L-S3-E01",
+  "R-2026-12-04-2",
+  "R-2026-12-07-3",
+  "L-S2-E02",
+  "L-S4-E01"
+ ],
+ "no_views": [
+  "C-2026-12-02",
+  "C-2026-12-03",
+  "C-2026-12-04",
+  "C-2026-12-05",
+  "C-2026-12-06",
+  "C-2026-12-07",
+  "C-2026-12-08",
+  "C-2026-12-09",
+  "R-2026-11-30-4",
+  "R-2026-12-01-3"
+ ],
+ "interactions_total": {
+  "shares": 2,
+  "comments": 1,
+  "likes": 311
+ },
+ "platforms": {
+  "facebook": {
+   "posts": 40,
+   "with_views": 40,
+   "views": 7946,
+   "zero": 0,
+   "not_public": 0
+  },
+  "instagram": {
+   "posts": 13,
+   "with_views": 0,
+   "views": 0,
+   "zero": 0,
+   "not_public": 0
+  },
+  "youtube": {
+   "posts": 45,
+   "with_views": 45,
+   "views": 2218,
+   "zero": 4,
+   "not_public": 0
+  }
+ },
+ "errors": {
+  "yt_analytics": "403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 613260325875 before or it is disabled. Enable it by visit"
+ },
+ "delivery": {
+  "meta_token": {
+   "valid": true,
+   "expires_at": 0,
+   "scopes": [
+    "business_management",
+    "instagram_basic",
+    "instagram_content_publish",
+    "pages_manage_posts",
+    "pages_read_engagement",
+    "pages_show_list",
+    "public_profile"
+   ]
+  },
+  "ig_account": {
+   "id": "17841420275131161",
+   "followers_count": 1,
+   "media_count": 39,
+   "username": "qanatalathar"
+  },
+  "fb_page": {
+   "followers_count": 49,
+   "fan_count": 49,
+   "is_published": true,
+   "id": "1496126846915323"
+  }
+ },
+ "top": [
+  {
+   "cid": "R-2026-12-02-1",
+   "platforms": [
+    "facebook",
+    "youtube"
+   ],
+   "views": 293,
+   "shares": 0,
+   "saves": 0,
+   "comments": 0,
+   "likes": 19,
+   "completion": [],
+   "at_utc": "2026-12-01T21:37",
+   "urls": [
+    "https://www.facebook.com/reel/1106856225711418",
+    "https://youtu.be/VhVyrWMUyg4"
+   ],
+   "missing": [
+    "saves@facebook",
+    "saves@youtube",
+    "shares@youtube"
+   ],
+   "base": 32.42320819112628,
+   "completion_w": null,
+   "score": 32.42320819112628,
+   "small": false,
+   "rank": 1,
+   "meta": {
+    "file": "batch/archive/batch-2026-W48-28/R-2026-12-02-1.json",
+    "title": "أَيَّامٌ يُرْفَعُ فِيهَا الْعِلْمُ",
+    "series": "أشراط الساعة الصغرى",
+    "hook": "بَيْنَ يَدَيِ السَّاعَةِ أَيَّامٌ، لَهَا ثَلَاثُ صِفَاتٍ تَصِفُ زَمَانًا كَامِلًا. رَوَاهُ الْبُخَارِيُّ.",
+    "refs": [
+     "H0146"
+    ],
+    "format": "reel"
+   }
+  },
+  {
+   "cid": "R-2026-12-08-1",
+   "platforms": [
+    "facebook",
+    "youtube"
+   ],
+   "views": 267,
+   "shares": 0,
+   "saves": 0,
+   "comments": 0,
+   "likes": 17,
+   "completion": [],
+   "at_utc": "2026-12-05T12:39",
+   "urls": [
+    "https://www.facebook.com/reel/1721309309327741",
+    "https://youtu.be/JotnornoJOQ"
+   ],
+   "missing": [
+    "saves@facebook",
+    "saves@youtube",
+    "shares@youtube"
+   ],
+   "base": 31.835205992509366,
+   "completion_w": null,
+   "score": 31.835205992509366,
+   "small": false,
+   "rank": 2,
+   "meta": {
+    "file": "batch/archive/batch-2026-W49-32/R-2026-12-08-1.json",
+    "title": "حِينَ يَيْأَسُ الشَّيْطَانُ",
+    "series": "الفتن وأشراط الساعة (كتاب الفتن)",
+    "hook": "يَئِسَ الشَّيْطَانُ مِنْ أَمْرٍ، فَانْتَقَلَ إِلَى خُطَّةٍ أُخْرَى أَخْبَرَنَا بِهَا النَّبِيُّ ﷺ. وَالْحَدِيثُ فِي صَحِيحِ مُسْلِمٍ.",
+    "refs": [
+     "H0135"
+    ],
+    "format": "reel"
+   }
+  },
+  {
+   "cid": "R-2026-12-09-3",
+   "platforms": [
+    "facebook",
+    "youtube"
+   ],
+   "views": 369,
+   "shares": 0,
+   "saves": 0,
+   "comments": 0,
+   "likes": 21,
+   "completion": [],
+   "at_utc": "2026-12-06T06:36",
+   "urls": [
+    "https://www.facebook.com/reel/1856480872331764",
+    "https://youtu.be/iC_GeVT5FQE"
+   ],
+   "missing": [
+    "saves@facebook",
+    "saves@youtube",
+    "shares@youtube"
+   ],
+   "base": 28.455284552845526,
+   "completion_w": null,
+   "score": 28.455284552845526,
+   "small": false,
+   "rank": 3,
+   "meta": {
+    "file": "batch/archive/batch-2026-W49-32/R-2026-12-09-3.json",
+    "title": "أَيْنَ مُلُوكُ الْأَرْضِ؟",
+    "series": "اليوم الآخر",
+    "hook": "يَوْمَ الْقِيَامَةِ، تُطْوَى السَّمَاءُ، وَتُقْبَضُ الْأَرْضُ، ثُمَّ يَسْأَلُ الْمَلِكُ سُبْحَانَهُ سُؤَالًا وَاحِدًا عَنْ مُلُوكِهَا. وَالْحَدِيثُ فِي صَحِيحِ الْبُخَارِيِّ.",
+    "refs": [
+     "H0081"
+    ],
+    "format": "reel"
+   }
+  }
+ ],
+ "bottom": [
+  {
+   "cid": "R-2026-12-05-2",
+   "platforms": [
+    "facebook",
+    "youtube"
+   ],
+   "views": 217,
+   "shares": 0,
+   "saves": 0,
+   "comments": 0,
+   "likes": 1,
+   "completion": [],
+   "at_utc": "2026-12-04T00:37",
+   "urls": [
+    "https://www.facebook.com/reel/28894461840231237",
+    "https://youtu.be/C4fh4hIJvc8"
+   ],
+   "missing": [
+    "saves@facebook",
+    "saves@youtube",
+    "shares@youtube"
+   ],
+   "base": 2.304147465437788,
+   "completion_w": null,
+   "score": 2.304147465437788,
+   "small": false,
+   "rank": 31,
+   "meta": {
+    "file": "batch/archive/batch-2026-W49-32/R-2026-12-05-2.json",
+    "title": "أَحْدَثُهُمْ سِنًّا",
+    "series": "السيرة النبوية",
+    "hook": "أَمِيرٌ مِنْ أَحْدَثِ الْقَوْمِ سِنًّا. فَلِمَاذَا اخْتَارَهُ النَّبِيُّ ﷺ؟ رِوَايَةٌ تَارِيخِيَّةٌ عِنْدَ الطَّبَرِيِّ.",
+    "refs": [
+     "R0021"
+    ],
+    "format": "reel"
+   }
+  },
+  {
+   "cid": "R-2026-12-09-1",
+   "platforms": [
+    "facebook",
+    "youtube"
+   ],
+   "views": 210,
+   "shares": 0,
+   "saves": 0,
+   "comments": 0,
+   "likes": 2,
+   "completion": [],
+   "at_utc": "2026-12-06T00:19",
+   "urls": [
+    "https://www.facebook.com/reel/1089771674079555",
+    "https://youtu.be/pLSvgkcgyAM"
+   ],
+   "missing": [
+    "saves@facebook",
+    "saves@youtube",
+    "shares@youtube"
+   ],
+   "base": 4.761904761904763,
+   "completion_w": null,
+   "score": 4.761904761904763,
+   "small": false,
+   "rank": 30,
+   "meta": {
+    "file": "batch/archive/batch-2026-W49-32/R-2026-12-09-1.json",
+    "title": "رَجُلٌ مِنْ قَحْطَانَ",
+    "series": "أشراط الساعة الكبرى",
+    "hook": "رَجُلٌ يَخْرُجُ قَبْلَ قِيَامِ السَّاعَةِ، يَسُوقُ النَّاسَ بِعَصَاهُ. فَمَا مَعْنَى الْعَصَا هُنَا؟ وَالْحَدِيثُ فِي صَحِيحِ الْبُخَارِيِّ.",
+    "refs": [
+     "H0071"
+    ],
+    "format": "reel"
+   }
+  },
+  {
+   "cid": "R-2026-12-08-5",
+   "platforms": [
+    "facebook",
+    "youtube"
+   ],
+   "views": 243,
+   "shares": 0,
+   "saves": 0,
+   "comments": 0,
+   "likes": 3,
+   "completion": [],
+   "at_utc": "2026-12-08T09:36",
+   "urls": [
+    "https://www.facebook.com/reel/1663614265203134",
+    "https://youtu.be/FPfqMlvsmz4"
+   ],
+   "missing": [
+    "saves@facebook",
+    "saves@youtube",
+    "shares@youtube"
+   ],
+   "base": 6.172839506172839,
+   "completion_w": null,
+   "score": 6.172839506172839,
+   "small": false,
+   "rank": 29,
+   "meta": {
+    "file": "batch/archive/batch-2026-W49-35/R-2026-12-08-5.json",
+    "title": "مِنْ أَيْنَ بَدَأَ الْعَدُّ؟",
+    "series": "السيرة النبوية",
+    "hook": "مِنْ أَيْنَ بَدَأَ الْمُسْلِمُونَ عَدَّ السِّنِينَ؟ رِوَايَةٌ تَارِيخِيَّةٌ عِنْدَ الطَّبَرِيِّ.",
+    "refs": [
+     "R0008"
+    ],
+    "format": "reel"
+   }
+  }
+ ],
+ "ranked": [
+  {
+   "rank": 1,
+   "cid": "R-2026-12-02-1",
+   "score": 32.42320819112628,
+   "views": 293,
+   "shares": 0,
+   "comments": 0,
+   "likes": 19,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 2,
+   "cid": "R-2026-12-08-1",
+   "score": 31.835205992509366,
+   "views": 267,
+   "shares": 0,
+   "comments": 0,
+   "likes": 17,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 3,
+   "cid": "R-2026-12-09-3",
+   "score": 28.455284552845526,
+   "views": 369,
+   "shares": 0,
+   "comments": 0,
+   "likes": 21,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 4,
+   "cid": "R-2026-12-02-4",
+   "score": 25.700934579439252,
+   "views": 428,
+   "shares": 0,
+   "comments": 1,
+   "likes": 19,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 5,
+   "cid": "R-2026-12-04-1",
+   "score": 25.35211267605634,
+   "views": 355,
+   "shares": 0,
+   "comments": 0,
+   "likes": 18,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 6,
+   "cid": "R-2026-12-10-1",
+   "score": 24.079320113314445,
+   "views": 353,
+   "shares": 0,
+   "comments": 0,
+   "likes": 17,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 7,
+   "cid": "R-2026-12-06-4",
+   "score": 24.054982817869416,
+   "views": 291,
+   "shares": 0,
+   "comments": 0,
+   "likes": 14,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 8,
+   "cid": "R-2026-12-06-1",
+   "score": 18.439716312056735,
+   "views": 705,
+   "shares": 1,
+   "comments": 0,
+   "likes": 20,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 9,
+   "cid": "R-2026-12-06-5",
+   "score": 16.393442622950822,
+   "views": 244,
+   "shares": 0,
+   "comments": 0,
+   "likes": 8,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 10,
+   "cid": "R-2026-12-04-5",
+   "score": 16.355140186915886,
+   "views": 214,
+   "shares": 0,
+   "comments": 0,
+   "likes": 7,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 11,
+   "cid": "R-2026-12-02-2",
+   "score": 16.07717041800643,
+   "views": 311,
+   "shares": 0,
+   "comments": 0,
+   "likes": 10,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 12,
+   "cid": "R-2026-12-04-4",
+   "score": 15.217391304347826,
+   "views": 230,
+   "shares": 0,
+   "comments": 0,
+   "likes": 7,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 13,
+   "cid": "R-2026-12-11-2",
+   "score": 14.830508474576272,
+   "views": 236,
+   "shares": 0,
+   "comments": 0,
+   "likes": 7,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 14,
+   "cid": "R-2026-12-08-3",
+   "score": 14.563106796116505,
+   "views": 206,
+   "shares": 0,
+   "comments": 0,
+   "likes": 6,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 15,
+   "cid": "R-2026-12-05-4",
+   "score": 12.82051282051282,
+   "views": 195,
+   "shares": 0,
+   "comments": 0,
+   "likes": 5,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 16,
+   "cid": "R-2026-12-04-3",
+   "score": 12.135922330097086,
+   "views": 206,
+   "shares": 0,
+   "comments": 0,
+   "likes": 5,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 17,
+   "cid": "R-2026-12-07-1",
+   "score": 12.135922330097086,
+   "views": 206,
+   "shares": 0,
+   "comments": 0,
+   "likes": 5,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 18,
+   "cid": "R-2026-12-08-2",
+   "score": 11.320754716981131,
+   "views": 265,
+   "shares": 0,
+   "comments": 0,
+   "likes": 6,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 19,
+   "cid": "R-2026-12-06-3",
+   "score": 10.309278350515465,
+   "views": 194,
+   "shares": 0,
+   "comments": 0,
+   "likes": 4,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 20,
+   "cid": "R-2026-12-10-3",
+   "score": 9.1324200913242,
+   "views": 219,
+   "shares": 0,
+   "comments": 0,
+   "likes": 4,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 21,
+   "cid": "R-2026-12-10-4",
+   "score": 9.04977375565611,
+   "views": 221,
+   "shares": 0,
+   "comments": 0,
+   "likes": 4,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 22,
+   "cid": "R-2026-12-05-1",
+   "score": 8.849557522123893,
+   "views": 226,
+   "shares": 0,
+   "comments": 0,
+   "likes": 4,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 23,
+   "cid": "R-2026-12-11-3",
+   "score": 8.474576271186441,
+   "views": 236,
+   "shares": 0,
+   "comments": 0,
+   "likes": 4,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 24,
+   "cid": "R-2026-12-10-6",
+   "score": 7.0754716981132075,
+   "views": 212,
+   "shares": 0,
+   "comments": 0,
+   "likes": 3,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 25,
+   "cid": "R-2026-12-05-3",
+   "score": 6.976744186046512,
+   "views": 215,
+   "shares": 0,
+   "comments": 0,
+   "likes": 3,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 26,
+   "cid": "R-2026-12-11-1",
+   "score": 6.8493150684931505,
+   "views": 219,
+   "shares": 0,
+   "comments": 0,
+   "likes": 3,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 27,
+   "cid": "R-2026-12-09-2",
+   "score": 6.302521008403361,
+   "views": 238,
+   "shares": 0,
+   "comments": 0,
+   "likes": 3,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 28,
+   "cid": "R-2026-12-07-4",
+   "score": 6.2761506276150625,
+   "views": 239,
+   "shares": 0,
+   "comments": 0,
+   "likes": 3,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 29,
+   "cid": "R-2026-12-08-5",
+   "score": 6.172839506172839,
+   "views": 243,
+   "shares": 0,
+   "comments": 0,
+   "likes": 3,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 30,
+   "cid": "R-2026-12-09-1",
+   "score": 4.761904761904763,
+   "views": 210,
+   "shares": 0,
+   "comments": 0,
+   "likes": 2,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "rank": 31,
+   "cid": "R-2026-12-05-2",
+   "score": 2.304147465437788,
+   "views": 217,
+   "shares": 0,
+   "comments": 0,
+   "likes": 1,
+   "platforms": [
+    "facebook",
+    "youtube"
+   ]
+  }
+ ]
+}
