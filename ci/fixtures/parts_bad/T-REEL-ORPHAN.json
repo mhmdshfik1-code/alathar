@@ -1,0 +1,34 @@
+{
+ "id": "T-REEL-ORPHAN",
+ "format": "reel",
+ "title": "علامة من علامات الساعة",
+ "series": "أشراط الساعة الصغرى",
+ "segments": [
+  {
+   "type": "bismillah"
+  },
+  {
+   "type": "title"
+  },
+  {
+   "type": "narration",
+   "text": "أَخْبَرَ النَّبِيُّ ﷺ بِأُمُورٍ تَقَعُ قَبْلَ السَّاعَةِ. فَتَعَالَ نَسْمَعِ الْحَدِيثَ كَمَا رَوَاهُ الْبُخَارِيُّ.",
+   "scenes": [
+    "night_desert",
+    "hourglass"
+   ]
+  },
+  {
+   "type": "hadith",
+   "id": "H0001"
+  },
+  {
+   "type": "closing"
+  }
+ ],
+ "part": {
+  "n": 1,
+  "of": 2,
+  "next": "T-REEL-MISSING"
+ }
+}

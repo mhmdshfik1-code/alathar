@@ -8,6 +8,7 @@ sys.path.insert(0, str(HERE))
 import design as D
 from cinema import Cine, wspan
 from render import split_hadith, BANK
+import follow as FW
 e = html.escape
 
 def still(scene, kw, W, H, overlay, out, t=4.0, seed=7):
@@ -88,7 +89,7 @@ def carousel(c, out_dir):
         still(name, kw, 1080, 1350, SHOW + sl + AI + BR(52), out / f'{c["id"]}-{i+1}.png', seed=11 + i)
     src = h.get('dorar_url') or h['source_url']
     cap = (f'{c["hook"]}\n\n{D.takhrij_line(h)}\n{D.grade_line(h)}\nالمصدر: {src}\nتاريخ التحقق: {h.get("verified_on","")}\n'
-           + (('صور: ' + ' · '.join(r[0] for r in credits) + '\n') if credits else '') + ((c['cta'] + '\n') if c.get('cta') else '') + f'\n{D.AI_LABEL}\nوالله أعلم\n\n#الأثر #حديث_صحيح ' + c.get('tag', '#أشراط_الساعة'))
+           + (('صور: ' + ' · '.join(r[0] for r in credits) + '\n') if credits else '') + ((c['cta'] + '\n') if c.get('cta') else '') + f'\n{FW.caption_line(c)}\n\n{D.AI_LABEL}\nوالله أعلم\n\n#الأثر #حديث_صحيح ' + c.get('tag', '#أشراط_الساعة'))
     (out / f'{c["id"]}-caption.txt').write_text(cap); print(out)
 
 def question(c, out_dir):
