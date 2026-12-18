@@ -15,7 +15,8 @@
   المونتاج: المدة، المقاس، وجود الصوت، علو الصوت (LUFS) والذروة، أول كلمة بتتقال إمتى، الفراغات الميتة (صمت مش جوه حديث مكتوب)،
            الذيل الصامت في الآخر، الكادر الواقف، الشاشة السودا، نسبة الصمت.
   الترجمة: موجودة، مفيش سطر بيلمع أقل من 0.7 ثانية، سرعة القراية.
-  الكافر والكابشن: المقاس، الإضاءة، الحجم، إفصاح الذكاء الاصطناعي، التخريج، تاريخ التحقق، اللينك، حد الحروف.
+  الكافر والكابشن: المقاس، الإضاءة، الحجم، إفصاح الذكاء الاصطناعي، التخريج، تاريخ التحقق، اللينك، حد الحروف، دعوة المتابعة.
+  دعوة المتابعة (2026-12-18): في آخر كل ريل بعد «والله أعلم» (F1) وفي الكابشن (C5).
 """
 import argparse, json, pathlib, re, statistics, subprocess, sys
 
@@ -23,6 +24,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'rules'))
 sys.path.insert(0, str(ROOT / 'ci'))
 import check_script as CS  # noqa: E402
+sys.path.insert(0, str(ROOT / 'production' / 'tools'))
+import follow as FW  # noqa: E402  دعوة المتابعة (🔒 2026-12-18)
 
 HARAKAT = re.compile('[\u064B-\u0652\u0670]')
 LETTER = re.compile('[\u0621-\u064A]')
@@ -145,9 +148,11 @@ def caption_checks(ep, out, folder):
                         (r'https?://', 'رابط المصدر'), (r'تاريخ التحقق', 'تاريخ التحقق')):
             if not re.search(rx, cap):
                 add(out, 'block', 'C2', f'الكابشن ناقصه {why} (بند 1.3)')
+    if ep.get('format') in ('reel', 'long', 'carousel') and not FW.caption_has(FW.ensure_caption(cap, ep)):
+        add(out, 'warn', 'C5', 'الكابشن من غير دعوة متابعة (5.4)')
     if len(cap) > 2200:
         add(out, 'block', 'C3', f'الكابشن {len(cap)} حرف — حد إنستجرام 2200')
-    yt_title = ep.get('title', '') + (' #Shorts' if ep.get('format') == 'reel' else f" | {ep.get('series','')} {ep.get('ep_label','')}")
+    yt_title = ep.get('title', '') + (f' ({FW.part_label(ep)})' if FW.part_label(ep) else '') + (' #Shorts' if ep.get('format') == 'reel' else f" | {ep.get('series','')} {ep.get('ep_label','')}")
     if ep.get('format') in ('reel', 'long') and len(yt_title) > 100:
         add(out, 'block', 'C4', f'عنوان يوتيوب {len(yt_title)} حرف — الحد 100')
 
@@ -219,14 +224,14 @@ def classify_subs(ep, subs):
             while i < len(subs) and ks[i] and target.startswith((acc + ks[i])):
                 acc += ks[i]; kind[i] = 'narr'; i += 1
         elif sg['type'] == 'closing':
-            while i < len(subs) and ks[i].startswith('واللهاعلم'):
+            while i < len(subs) and (ks[i].startswith('واللهاعلم') or FW.is_follow(subs[i][2])):
                 kind[i] = 'close'; i += 1
         else:
             nxt = segs[j + 1] if j + 1 < len(segs) else None
             nt = _k(nxt.get('text', '')) if nxt and nxt['type'] == 'narration' else ''
             while i < len(subs):
                 k = ks[i]
-                if ks[i].startswith('واللهاعلم'):
+                if ks[i].startswith('واللهاعلم') or FW.is_follow(subs[i][2]):
                     break
                 if nt and k and nt.startswith(k) and (i + 1 >= len(subs) or nt.startswith(k + ks[i + 1]) or len(k) >= len(nt) - 1):
                     break
@@ -304,6 +309,12 @@ def media_checks(ep, out, folder, subs, pron, by_id, hist, metrics):  # noqa: C9
         add(out, 'warn', 'E1', f'أول كلمة بتتقال عند الثانية {first_voice:.1f} — الريل بيتحكم عليه في أول 3 ثواني (البسملة + العنوان صامتين)')
     tl = folder / f"{ep['id']}.timeline.json"
     tline = json.loads(tl.read_text(encoding='utf-8')) if tl.exists() else None
+    if fmt == 'reel' and tline and 'follow' in tline:  # الرندر من 2026-12-18 بيكتب المفتاح ده
+        # 🔒 2026-12-18: كل ريل بيخلص بدعوة متابعة بعد «والله أعلم» (5.4). الرندر القديم قبل القرار مابيتحاسبش عليها.
+        if not tline.get('follow') or not any(FW.is_follow(t) for a, b, t in subs):
+            add(out, 'block', 'F1', 'الريل من غير دعوة المتابعة بعد «والله أعلم» (مكتوبة + في الترجمة)')
+        elif not tline['follow'].get('voiced'):
+            add(out, 'warn', 'F2', 'دعوة المتابعة اتعرضت مكتوبة بس (فحص نطق كريم فشل 3 مرات)')
     if tline:
         wins = [{'id': g.get('id'), 'voiced': bool(g.get('voiced')), 'a': g['start'], 'b': g['end'], 'parts': len(g.get('silent_text') or []) or 1}
                 for g in tline.get('segments', []) if g['type'] in ('hadith', 'history')]
