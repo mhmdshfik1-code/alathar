@@ -52,9 +52,11 @@ jobs:
           json.dump(b, open('t/R-2026-12-19-3.json', 'w'), ensure_ascii=False)
           P
           python3 ci/reviews.py t
+          rm t/R-2026-12-19-1.json t/R-2026-12-19-3.json
           for f in t/R-*.json; do python production/tools/cinema.py "$f" out/; python production/tools/cine_still.py cover "$(realpath $f)" "$(realpath out)"; done
           python ci/qa.py out/ --src t --out out/qa.json | tee out/qa.txt
-          for f in out/*.mp4; do d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); ffmpeg -v error -y -sseof -2.0 -i $f -frames:v 1 "${f%.mp4}-end.png"; echo "$f $d"; done
+          for f in out/*.mp4; do d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); ffmpeg -v error -y -sseof -1.2 -i $f -frames:v 1 "${f%.mp4}-end.png"; echo "$f $d"; done
           tail -n 12 out/*.srt
+          for f in out/*-end.png; do ffmpeg -v error -y -i $f -vf scale=360:-1 -q:v 4 /tmp/s.jpg; echo "B64START $f"; base64 -w0 /tmp/s.jpg; echo; echo B64END; done
       - uses: actions/upload-artifact@v4
         with: { name: follow-test, path: out/, retention-days: 7 }
