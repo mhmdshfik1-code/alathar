@@ -184,6 +184,26 @@ def review(ep, bank, by_id, hist, rules):
     return r
 
 
+def part_problems(ep, all_eps):
+    """سلاسل «جزء 1/2» (🔒 2026-12-18، ARCHITECTURE 5.4): دعوة المتابعة في الجزء الأول بتقول «الجزء الثاني يكمل الحكاية»،
+    فلازم الجزء التاني يكون موجود فعلاً في نفس الدفعة ومربوط بيه في الاتجاهين، وإلا الوعد يبقى كذب."""
+    p = ep.get('part')
+    if p is None:
+        return []
+    if ep.get('format') != 'reel' or not isinstance(p, dict) or p.get('of') != 2 or p.get('n') not in (1, 2):
+        return ['part: جزئين بس في الريل — {"n":1|2,"of":2,"next"/"prev":"<id>"}']
+    key, back = ('next', 'prev') if p['n'] == 1 else ('prev', 'next')
+    mate = all_eps.get(p.get(key) or '')
+    if not mate:
+        return [f'part: الجزء {"التاني" if p["n"] == 1 else "الأول"} ({p.get(key)}) مش موجود في نفس الدفعة — دعوة المتابعة هتبقى وعد كاذب']
+    mp = mate.get('part') or {}
+    if mp.get('n') != 3 - p['n'] or mp.get(back) != ep.get('id'):
+        return [f'part: {mate.get("id")} مش مربوط بـ {ep.get("id")} في الاتجاه التاني']
+    if p['n'] == 1 and str(ep.get('id')) > str(mate.get('id')):
+        return [f'part: الجزء الأول لازم يسبق التاني في ترتيب النشر (اسم الملف) — {ep.get("id")} بعد {mate.get("id")}']
+    return []
+
+
 def episodes(folder):
     return sorted(p for p in pathlib.Path(folder).glob('*.json') if p.name not in ('review.json', 'plan.json'))
 
@@ -200,9 +220,12 @@ def main():
     eps = episodes(a.batch)
     reserves = [(p, json.load(open(p, encoding='utf-8'))) for p in (episodes(a.reserve) if a.reserve else [])]
     used_reserve = set()
+    all_eps = {p.stem: json.load(open(p, encoding='utf-8')) for p in eps}
     for p in eps:
         ep = json.load(open(p, encoding='utf-8'))
         rv = review(ep, bank, by_id, hist, rules)
+        for e in part_problems(ep, all_eps):
+            rv['aqeedah'].append(e); rv['pass'] = False
         if ep.get('id') != p.stem:
             rv['aqeedah'].append(f"id جوه الملف ({ep.get('id')}) لازم يساوي اسم الملف ({p.stem}) — علشان النشر يلاقي الملفات")
             rv['pass'] = False

@@ -29,7 +29,7 @@ def main():
     files = []
     for name, r in rv['episodes'].items():
         files.append(swaps[name] if name in swaps else batch / name)
-    want = set(a.only.split(',')); timing = {}
+    want = set(a.only.split(',')); timing = {}; failed = []
     done = set()
     if a.skip_published and (ROOT / 'vault' / 'published.json').exists():
         st = json.loads((ROOT / 'vault' / 'published.json').read_text(encoding='utf-8'))
@@ -43,6 +43,20 @@ def main():
             continue  # اتنشر خلاص (الكاروسيل بيتنشر في يومه، فمفيش إعادة)
         if fmt not in want and not (fmt == 'question' and 'carousel' in want):
             continue
+        try:
+            render_one(ep, fmt, p, out, timing)
+        except subprocess.CalledProcessError as ex:  # حلقة واحدة بايظة ماتوقفش الدفعة كلها؛ مراجع الجودة والاحتياطي بيغطّوها
+            failed.append(ep['id']); print(f'⛔ {ep["id"]}: الرندر وقع ({ex.returncode}) — هتتساب ويتنزل احتياطي مكانها', flush=True)
+            continue
+        print(f'⏱ {ep["id"]}: {timing[ep["id"]]} ثانية', flush=True)
+    (out / 'timing.json').write_text(json.dumps(timing, ensure_ascii=False, indent=1))
+    if failed:
+        print(f'⚠️ رندر وقع في {len(failed)}: {", ".join(failed)}', flush=True)
+        if not timing:
+            raise SystemExit('ولا حلقة اترندرت')
+
+
+def render_one(ep, fmt, p, out, timing):
         if fmt == 'question':
             timing[ep['id']] = run(TOOLS / 'cine_still.py', 'question', p.resolve(), out.resolve())
         elif fmt == 'carousel':
@@ -53,8 +67,6 @@ def main():
                 run(TOOLS / 'cine_still.py', 'cover', p.resolve(), out.resolve())
             if fmt == 'long':
                 timing[ep['id'] + '-thumb'] = run(TOOLS / 'cine_still.py', 'thumb', p.resolve(), out.resolve())
-        print(f'⏱ {ep["id"]}: {timing[ep["id"]]} ثانية', flush=True)
-    (out / 'timing.json').write_text(json.dumps(timing, ensure_ascii=False, indent=1))
 
 
 if __name__ == '__main__':

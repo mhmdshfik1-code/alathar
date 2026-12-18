@@ -12,6 +12,7 @@ from voice import synth, duration
 from pron_check import check_audio
 from arabic_norm import spoken
 from render import chunks, split_hadith, BANK, HIST
+import follow as FW
 e = html.escape
 FPS = 30
 CYCLE = ['night_desert', 'hourglass', 'geometric', 'ruins', 'stars', 'dawn_dunes']
@@ -80,7 +81,7 @@ class Cine:
         self.hist = {r['id']: r for r in (hist if isinstance(hist, list) else hist.get('items', []))}
         self.clips, self.srt, self.t, self.k = [], [], 0.0, 0
         self.used_h, self.used_r, self.used_a, self.pron = [], [], [], {}
-        self.credits = []; self.wavs = []; self.timeline = []; self.reveal = []
+        self.credits = []; self.wavs = []; self.timeline = []; self.reveal = []; self.follow = None
 
     def clip(self, scene, dur, overlay, audio=None, caption=None, adelay=150, **kw):
         dur = round(dur * FPS) / FPS  # المدة على شبكة الفريمات علشان الصوت والصورة مايفلتوش
@@ -226,6 +227,8 @@ class Cine:
         elif typ == 'closing':
             wav, d = self.tts('وَاللَّهُ أَعْلَمُ.')
             src = [D.takhrij_line(h) for h in self.used_h][:4]
+            if f == 'reel':
+                return self.closing_follow(wav, d, src, n_src=4, rule_at=1.0, src_at=1.3, desc_at=1.8)
             inner = ('<div id="tx" class="big hl" style="font-size:110px"><span class="w">وَاللَّهُ</span> <span class="w">أَعْلَمُ</span></div>'
                      '<div class="rule fade" data-at="1" style="width:420px;margin:30px 0"></div>'
                      f'<div class="sand fade" data-at="1.3" style="font-size:30px;line-height:1.8">{"<br>".join(e(x) for x in src)}</div>'
@@ -233,6 +236,33 @@ class Cine:
             self.clip('dawn_dunes', max(5.0, d + 3.5) if self.fmt == 'long' else max(4.0, d + 2.2), ov_center(f, inner), wav, 'وَاللَّهُ أَعْلَمُ', t0=.2, t1=1.0)
         else:
             raise SystemExit(f'نوع مقطع مش معروف: {typ}')
+
+    def closing_follow(self, wav, d, src, n_src=4, rule_at=1.0, src_at=1.3, desc_at=1.8, tail=1.3, font=110):
+        """ختام الريل (🔒 قرار محمد 2026-12-18، ARCHITECTURE 5.4): «والله أعلم» + المصدر زي ما هما، وبعدهم على طول
+        دعوة متابعة هادية بصوت كريم ومكتوبة على نفس الشاشة. صمت تام تحت الصوت (مفيش أي موسيقى).
+        لو فحص النطق فشل 3 مرات، الدعوة بتتعرض مكتوبة بس (نفس قاعدة الأحاديث)."""
+        f = self.fmt; said, shown = FW.cta(self.ep); gap = 0.35
+        fwav, fd, rep = self.tts_checked(said)
+        at = 0.15 + d + gap  # الدعوة بتبدأ بعد «والله أعلم» بوقفة قصيرة
+        if rep['pass']:
+            self.pron['narration_follow'] = {'text': said, **rep}  # بيتفحص في مراجع الجودة زي أي سرد (V1)
+            both = str(self.tmp / 'closing_follow.wav')
+            sh('ffmpeg', '-y', '-i', wav, '-i', fwav, '-filter_complex',
+               f'[0:a]aresample=48000,apad=pad_dur={gap}[a0];[1:a]aresample=48000[a1];[a0][a1]concat=n=2:v=0:a=1', '-ac', '1', both)
+            audio, dur = both, at + fd + tail
+        else:
+            self.pron['follow_silent'] = {'text': said, **rep}
+            audio, dur = wav, at + 2.6
+        inner = (f'<div id="tx" class="big hl" style="font-size:{font}px"><span class="w">وَاللَّهُ</span> <span class="w">أَعْلَمُ</span></div>'
+                 f'<div class="rule fade" data-at="{rule_at}" style="width:420px;margin:26px 0"></div>'
+                 f'<div class="sand fade" data-at="{src_at}" style="font-size:30px;line-height:1.8">{"<br>".join(e(x) for x in src[:n_src])}</div>'
+                 f'<div class="fade" data-at="{desc_at}" style="font-size:28px;margin-top:16px;color:#efe6d2">التخريج الكامل في الوصف</div>'
+                 f'<div class="tag fade" data-at="{at:.2f}" style="font-size:44px;margin-top:46px;padding:10px 30px;line-height:1.6">{e(shown)}</div>')
+        t = self.t
+        self.srt.append((t + 0.15, t + min(at, 0.15 + d + 0.3), 'وَاللَّهُ أَعْلَمُ'))
+        self.srt.append((t + at, t + dur - 0.15, shown))
+        self.clip('dawn_dunes', dur, ov_center(f, inner), audio, None, t0=.05, t1=.5)
+        self.follow = {'text': shown, 'voiced': bool(rep['pass']), 'at': round(t + at, 2)}
 
     def build(self):
         for s in self.ep['segments']:  # الخط الزمني لكل مقطع (لمراجع الجودة ci/qa.py)
@@ -251,7 +281,7 @@ class Cine:
         def ts(x): return f'{int(x//3600):02d}:{int(x%3600//60):02d}:{int(x%60):02d},{int(x*1000%1000):03d}'
         (self.out / f'{name}.srt').write_text('\n'.join(f'{i+1}\n{ts(a)} --> {ts(b)}\n{c}\n' for i, (a, b, c) in enumerate(self.srt)))
         (self.out / f'{name}.pron.json').write_text(json.dumps(self.pron, ensure_ascii=False, indent=1))
-        (self.out / f'{name}.timeline.json').write_text(json.dumps({'tool': 'cinema-2026-11-30', 'segments': self.timeline}, ensure_ascii=False, indent=1))
+        (self.out / f'{name}.timeline.json').write_text(json.dumps({'tool': 'cinema-2026-12-18', 'segments': self.timeline, 'follow': self.follow}, ensure_ascii=False, indent=1))
         total = duration(str(mp4)); lim = {'long': (480, 900), 'reel': (45, 75)}[self.fmt]
         print(f'{mp4} {total:.1f}s' + ('' if lim[0] <= total <= lim[1] else f' ⚠️ برّه المدة المطلوبة {lim}'))
         if self.credits:  # نسب الصور (CC BY لازم) — بيتحط في الوصف

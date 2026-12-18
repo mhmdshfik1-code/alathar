@@ -15,6 +15,17 @@ T=$(mktemp -d); cp -r ci/fixtures/. "$T"/
 python3 ci/reviews.py "$T/good" >/dev/null
 if python3 ci/reviews.py "$T/bad" >/dev/null; then echo "الحلقة الغلط عدّت! المراجعة بايظة"; exit 1; fi
 python3 ci/reviews.py "$T/bad" --reserve "$T/reserve" >/dev/null
+if python3 ci/reviews.py "$T/parts_bad" >/dev/null; then echo "«جزء 1/2» من غير جزء تاني عدّى! (5.4)"; exit 1; fi
+echo "== دعوة المتابعة (5.4)"
+python3 -I -c "
+import sys, json; sys.path[:0] = ['production/tools', 'ci']; import follow as F; from caption import caption
+assert F.is_follow(F.cta({})[1]) and F.is_follow(F.cta({'part': {'n': 1, 'of': 2}})[1]) and F.is_follow(F.cta({'part': {'n': 2, 'of': 2}})[1])
+assert 'الْجُزْءُ الثَّانِي' in F.cta({'part': {'n': 1, 'of': 2}})[0]
+assert 'الجزء الثاني' not in F.cta({})[1] and 'الجزء' not in F.cta({'part': {'n': 2, 'of': 2}})[1]
+for f in ('T-REEL-1', 'T-REEL-P1', 'T-REEL-P2', 'T-CAR-1'):
+    c = caption(json.load(open('ci/fixtures/good/' + f + '.json'))); assert F.caption_has(c) and 'بمساعدة الذكاء الاصطناعي' in c, f
+    assert c.index('تابِع') < c.index('بمساعدة الذكاء الاصطناعي'), f
+print('ok')"
 echo "== مراجع الجودة الدائم (النص)"
 python3 ci/qa.py "$T/good" --text >/dev/null
 if python3 ci/qa.py "$T/bad" --text >/dev/null; then echo "الحلقة الغلط عدّت مراجع الجودة! المراجع بايظ"; exit 1; fi

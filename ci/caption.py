@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""كابشن كل منشور من البنك بس (بند 1.3): التخريج والحكم، وتاريخ التحقق، ورابط المصدر، وإفصاح الذكاء الاصطناعي، و«والله أعلم»."""
-import json, pathlib
+"""كابشن كل منشور من البنك بس (بند 1.3): التخريج والحكم، وتاريخ التحقق، ورابط المصدر، ودعوة المتابعة (5.4)، وإفصاح الذكاء الاصطناعي، و«والله أعلم»."""
+import json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'production' / 'tools'))
+import follow as FW  # noqa: E402  دعوة المتابعة (🔒 2026-12-18، ARCHITECTURE 5.4)
 AI = '🤖 محتوى مُعدّ بمساعدة الذكاء الاصطناعي'
 TAGS = {'أشراط الساعة الصغرى': '#أشراط_الساعة', 'أشراط الساعة الكبرى': '#أشراط_الساعة', 'قصص الأمم السابقة': '#قصص_الأمم_السابقة',
         'الملاحم الكبرى وفتح القسطنطينية': '#الملاحم', 'اليوم الآخر': '#اليوم_الآخر'}
@@ -38,6 +40,8 @@ def hadith_ids(ep):
 def caption(ep, pdf_url=None, credits=None, extra=None):
     B = bank(); hs = [B[i] for i in hadith_ids(ep) if i in B]
     title = ep.get('hook') or ep.get('title') or ''
+    if FW.part_label(ep):
+        title = f'({FW.part_label(ep)}) {title}'
     lines = [title, '']
     if ep.get('format') == 'carousel' and ep.get('lesson'):
         lines += [ep['lesson'], '']
@@ -53,7 +57,7 @@ def caption(ep, pdf_url=None, credits=None, extra=None):
     if extra:
         lines += ['', extra]
     tag = TAGS.get(ep.get('series', ''), '#الأثر')
-    lines += ['', AI, 'والله أعلم', '', ' '.join(dict.fromkeys(['#الأثر', tag, '#حديث_صحيح']))]
+    lines += ['', FW.caption_line(ep), '', AI, 'والله أعلم', '', ' '.join(dict.fromkeys(['#الأثر', tag, '#حديث_صحيح']))]
     return '\n'.join(lines).strip()
 
 

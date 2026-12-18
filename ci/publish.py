@@ -7,7 +7,7 @@
 """
 import argparse, datetime as dt, json, os, pathlib, re, subprocess, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from caption import caption
+from caption import caption, FW
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STATE = ROOT / 'vault' / 'published.json'
@@ -142,8 +142,8 @@ def pick_reserve(rsv, kind, done):
 
 def cap_of(i, ep):
     for f in (i['dir'] / f"{i['id']}-caption.txt", ROOT / 'reserve' / f"{i['id']}.caption.txt"):
-        if f.exists():
-            return f.read_text(encoding='utf-8')
+        if f.exists():  # كابشن مكتوب قبل كده: نضمن دعوة المتابعة (🔒 2026-12-18)
+            return FW.ensure_caption(f.read_text(encoding='utf-8'), ep)
     return caption(ep)
 
 
@@ -249,7 +249,7 @@ def yt_upload(i, st, report, L, when=None):
     ep = json.loads((i['dir'] / f"{i['id']}.json").read_text(encoding='utf-8'))
     mp4 = i['dir'] / f"{i['id']}.mp4"
     cred = i['dir'] / f"{i['id']}.credits.txt"
-    title = ep['title'] + (' #Shorts' if ep['format'] == 'reel' else f" | {ep.get('series','')} {ep.get('ep_label','')}")
+    title = ep['title'] + (f' ({FW.part_label(ep)})' if FW.part_label(ep) else '') + (' #Shorts' if ep['format'] == 'reel' else f" | {ep.get('series','')} {ep.get('ep_label','')}")
     pdf, pdf_url = i['dir'] / f"{i['id']}-takhrij.pdf", None
     if L.get('drive') and pdf.exists():
         pdir = gapi.drive_folder('PDF التخريجات', gapi.drive_folder('الأثر — الحزم اليومية')['id'])
@@ -281,6 +281,21 @@ def reel_queue(items):
         if i['id'].startswith('R-'):
             rs.setdefault(i['id'], i)
     return sorted(rs.values(), key=lambda i: (i['day'] or '9999', i['id']))
+
+
+def part_ok(i, done, ready):
+    """سلاسل «جزء 1/2» (🔒 2026-12-18، ARCHITECTURE 5.4): دعوة المتابعة بتوعد بالجزء التاني، فالوعد لازم يتحقق:
+    الجزء الأول مايتنشرش إلا لو التاني اترندر وعدّى مراجع الجودة، والتاني مايتنشرش إلا بعد الأول على نفس المنصة."""
+    if not i['id'].startswith('R-'):
+        return True
+    try:
+        ep = json.loads(fetch(i['tag'], [f"{i['id']}.json"], i['dir'])[0].read_text(encoding='utf-8'))
+    except Exception:
+        return True
+    p = FW.part(ep)
+    if not p:
+        return True
+    return p.get('next') in ready if p['n'] < p['of'] else p.get('prev') in done
 
 
 def rolling_reels(items, st, report, now=None, rsv=None):
@@ -327,7 +342,10 @@ def rolling_reels(items, st, report, now=None, rsv=None):
                     why += ' — والاحتياطي المترندر خلص'
             if not left:
                 report.append(f'⏸️ ريل {plat}: {why}'); continue
-        i = left[0]
+        ready = {x['id'] for x in q if f"{x['id']}.mp4" in x['assets']}
+        i = next((x for x in left if part_ok(x, done, ready)), None)
+        if not i:
+            report.append(f'⏸️ ريل {plat}: الجاهز كله أجزاء مستنية الجزء التاني/الأول'); continue
         cov = cover_of(i)
         if not cov:
             report.append(f"⏸️ ريل {plat} {i['id']}: مستني الكافر (covers.yml)"); continue
