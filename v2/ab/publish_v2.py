@@ -62,9 +62,9 @@ def run(plat):
             except (SystemExit, Exception) as e: print('⚠️ كافر يوتيوب:', str(e)[:150])
     else:
         # v1 بينشر ريلز فيسبوك كل 3 ساعات عند :37 ما عدا 13–21 UTC. ريلين قريبين من بعض أخدوا ~0 مشاهدة (15–16/12)،
-        # فـ v2 بينشر بس في الفجوة دي (15:00–19:59 UTC) علشان مايزاحمش v1 ولا يتزاحم.
-        if not 15 <= now.hour <= 19:
-            print('facebook: برّه فجوة v1 (15:00–19:59 UTC)'); return 0
+        # فـ v2 بينشر بس في الفجوة دي (14:00–20:59 UTC) علشان مايزاحمش v1 ولا يتزاحم.
+        if not 14 <= now.hour <= 20:
+            print('facebook: برّه فجوة v1 (14:00–20:59 UTC)'); return 0
         if dry: print('DRY facebook', k); return 0
         import meta
         if 'facebook' in meta.paused(): print('facebook: متوقف مؤقتاً (pause.json)'); return 0
