@@ -74,6 +74,8 @@ def is_sahabi(nid):
     try: t = plain(re.sub(r'(?is)<(script|style).*?</\1>', ' ', _cached('N' + u, f)))
     except Exception: _sahabi[nid] = False; return False
     m = re.search(r'طبقة رواة التقريب\s*:\s*(.{0,60})', t); m2 = re.search(r'الرتبة عند ابن حجر\s*:\s*(.{0,60})', t)
-    seg = (m.group(1) if m else '') + ' ' + (m2.group(1) if m2 else '')
-    _sahabi[nid] = bool(re.search(r'صحاب', seg))
+    # 2026-12-24: ابن حجر بيكتب «أم المؤمنين» و«أحد العشرة» و«أسلم عام خيبر وصحب» من غير كلمة صحابي، فكانت أحاديث
+    # عائشة وأم سلمة وعلي وسعد وعمران كلها بتتشال غلط. الشرط إن الوصف يكون أول القيمة (مش «مولى أم المؤمنين»).
+    segs = [x.group(1).strip() for x in (m, m2) if x]
+    _sahabi[nid] = any('صحاب' in s or re.match(r'أم المؤمنين|أحد العشرة', s) or re.search(r'(?<!\S)(وصحب|له صحبة|لها صحبة)(?!\S)', s) for s in segs)
     return _sahabi[nid]

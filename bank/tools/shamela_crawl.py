@@ -66,7 +66,7 @@ def main(outp):
                     parts.append(ps[j][2]); plist.append(ps[j][0]); j += 1
                 full = PG.sub(' ', ' '.join(parts)); full = re.sub(r'\s+', ' ', full).strip()
                 body = re.sub(r'^[٠-٩0-9]+\s*-\s*(\([٠-٩0-9]+\)\s*)?', '', full)
-                links = [(x.get_text().strip(' :،,'), x['href'].rstrip('/').split('/')[-1]) for q in plist for x in q.find_all('a', href=re.compile(r'/narrator/\d+'))]
+                links = [(x.get_text().strip(' :،,«'), x['href'].rstrip('/').split('/')[-1]) for q in plist for x in q.find_all('a', href=re.compile(r'/narrator/\d+'))]
                 joined = False
                 if body.count('«') > body.count('»') and j == len(ps):
                     nxt = continuation(book, pid)
@@ -154,7 +154,28 @@ EXTRA14 = [('bukhari', 1681, 1039, 1066, 'S1', S1N),   # مفاتيح الغيب
            ('muslim', 711, 244, 251, 'S5', S5N), ('muslim', 711, 804, 805, 'S5', S5N),
            ('muslim', 711, 850, 867, 'S1', S1N), ('muslim', 711, 901, 915, 'S5', S5N),
            ('muslim', 711, 2620, 2626, 'S5', S5N)]
+S2N, S4N, S6N = 'قصص الأمم السابقة', 'أشراط الساعة الكبرى', 'الفتن وأشراط الساعة (كتاب الفتن)'
+EXTRA15 = [('bukhari', 1681, 7048, 7136, 'S6', S6N), ('muslim', 711, 2880, 2955, 'S6', S6N),   # 2026-12-24 حصر كامل: الفتن والأشراط
+           ('bukhari', 1681, 3571, 3648, 'S6', 'الفتن وأشراط الساعة (علامات النبوة)'),
+           ('muslim', 711, 155, 160, 'S4', S4N), ('muslim', 711, 2669, 2674, 'S1', S1N), ('muslim', 711, 2532, 2536, 'S3', S3N),
+           ('muslim', 711, 1920, 1925, 'S3', S3N), ('muslim', 711, 1843, 1857, 'S6', S6N), ('muslim', 711, 141, 149, 'S6', S6N),
+           ('bukhari', 1681, 7311, 7320, 'S1', S1N), ('bukhari', 1681, 2924, 2929, 'S3', S3N), ('bukhari', 1681, 2118, 2118, 'S3', S3N),
+           ('bukhari', 1681, 3120, 3121, 'S3', S3N), ('bukhari', 1681, 1876, 1882, 'S4', S4N), ('bukhari', 1681, 2222, 2222, 'S4', S4N)]
+EXTRA16 = [('bukhari', 1681, 3326, 3488, 'S2', S2N), ('muslim', 711, 2342, 2380, 'S2', S2N),   # 2026-12-24 قصص الأمم
+           ('muslim', 711, 2742, 2743, 'S2', S2N), ('muslim', 711, 2766, 2767, 'S2', S2N), ('muslim', 711, 2963, 2964, 'S2', S2N),
+           ('muslim', 711, 3005, 3005, 'S2', S2N), ('muslim', 711, 2241, 2245, 'S2', S2N), ('muslim', 711, 2550, 2550, 'S2', S2N),
+           ('muslim', 711, 1720, 1720, 'S2', S2N), ('muslim', 711, 1747, 1747, 'S2', S2N), ('muslim', 711, 1560, 1562, 'S2', S2N),
+           ('bukhari', 1681, 3124, 3124, 'S2', S2N), ('bukhari', 1681, 2070, 2078, 'S2', S2N), ('bukhari', 1681, 2215, 2217, 'S2', S2N),
+           ('bukhari', 1681, 2272, 2272, 'S2', S2N), ('bukhari', 1681, 2291, 2291, 'S2', S2N), ('bukhari', 1681, 278, 279, 'S2', S2N),
+           ('bukhari', 1681, 7506, 7508, 'S2', S2N), ('bukhari', 1681, 5189, 5189, 'S2', S2N)]
+EXTRA17 = [('bukhari', 1681, n, n, s, nm) for n, s, nm in   # 2026-12-24 علامات متفرقة في أبواب تانية
+           [(115, 'S6', S6N), (1126, 'S6', S6N), (1593, 'S4', S4N), (3027, 'S3', S3N), (5590, 'S1', S1N), (5231, 'S1', S1N), (2476, 'S4', S4N)]]
+EXTRA17 += [('muslim', 711, n, n, s, nm) for n, s, nm in
+            [(706, 'S6', S6N), (1381, 'S1', S1N), (1822, 'S3', S3N), (1918, 'S3', S3N), (2083, 'S6', S6N), (2857, 'S1', S1N), (144, 'S6', S6N), (1924, 'S4', S4N)]]
 if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[2] == 'extra17': RANGES[:] = EXTRA17
+    if len(sys.argv) > 2 and sys.argv[2] == 'extra15': RANGES[:] = EXTRA15
+    if len(sys.argv) > 2 and sys.argv[2] == 'extra16': RANGES[:] = EXTRA16
     if len(sys.argv) > 2 and sys.argv[2] == 'extra14': RANGES[:] = EXTRA14
     if len(sys.argv) > 2 and sys.argv[2] == 'extra12': RANGES[:] = EXTRA12
     if len(sys.argv) > 2 and sys.argv[2] == 'extra13': RANGES[:] = EXTRA13

@@ -101,7 +101,7 @@ def main(topics_path, outp):
                             key = (book, num, norm(body)[:120])
                             if key in seen: continue
                             seen.add(key)
-                            links = [(a.get_text().strip(' :،,'), a['href'].rstrip('/').split('/')[-1]) for a in p.find_all('a', href=re.compile(r'/narrator/\d+'))]
+                            links = [(a.get_text().strip(' :،,«'), a['href'].rstrip('/').split('/')[-1]) for a in p.find_all('a', href=re.compile(r'/narrator/\d+'))]
                             joined = False
                             if body.count('«') > body.count('»') and p.find_next_sibling('p') is None:
                                 nxt = continuation(book, hit['pid'])
