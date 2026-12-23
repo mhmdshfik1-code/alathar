@@ -22,19 +22,19 @@ def _cached(key, fn):
     CACHE.mkdir(parents=True, exist_ok=True)
     p = CACHE / (hashlib.sha1(key.encode()).hexdigest()[:16] + '.html')
     if p.exists() and p.stat().st_size > 200: return p.read_text()
-    for i in range(3):
+    for i in range(5):
         try:
             _wait(); t = fn(); p.write_text(t); return t
         except urllib.error.HTTPError as e:
             if e.code == 404: break
-            time.sleep(3 * (i + 1))
+            time.sleep(1 + i)
         except Exception:
-            time.sleep(3 * (i + 1))
+            time.sleep(1 + i)
     raise RuntimeError('fetch failed: ' + key)
 def page(book, pid):
     u = f'{BASE}/book/{book}/{pid}'
     def f():
-        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40) as r:
+        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=12) as r:
             return r.read().decode('utf-8', 'replace')
     return _cached('P' + u, f)
 def search(book, term, pg=1):
@@ -42,7 +42,7 @@ def search(book, term, pg=1):
     body = urllib.parse.urlencode(data).encode()
     def f():
         req = urllib.request.Request(BASE + '/ajax/search', data=body, headers=UA)
-        with urllib.request.urlopen(req, timeout=40) as r:
+        with urllib.request.urlopen(req, timeout=12) as r:
             return r.read().decode('utf-8', 'replace')
     t = _cached(f'S{book}|{term}|{pg}', f)
     out = []
@@ -69,7 +69,7 @@ def is_sahabi(nid):
     if nid in _sahabi: return _sahabi[nid]
     u = f'{BASE}/narrator/{nid}'
     def f():
-        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40) as r:
+        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=12) as r:
             return r.read().decode('utf-8', 'replace')
     try: t = plain(re.sub(r'(?is)<(script|style).*?</\1>', ' ', _cached('N' + u, f)))
     except Exception: _sahabi[nid] = False; return False

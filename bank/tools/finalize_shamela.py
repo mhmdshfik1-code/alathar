@@ -38,7 +38,7 @@ def main(inp, outp, exclp):
         if not marfu_ok(r['text']): excl.append({'reason': 'مش مرفوع صريح (ممكن كلام صحابي)', 'book': r['book'], 'number': r['number'], 'url': r['source_url']}); continue
         if r.get('topic_source') != 'bab' and not relevant(TOPICS[r['topic_id']], matn): excl.append({'reason': 'جملة البحث مش موجودة متتالية في المتن (مش من الموضوع)', 'book': r['book'], 'number': r['number'], 'url': r['source_url']}); continue
         if r.get('sharh') and (len(r['sharh']['excerpt']) < 150 or REFER.search(r['sharh']['excerpt'][:160])): r['sharh'] = None
-        if r.get('sharh') and not lemma_ok(lemma_of(r['sharh']['excerpt']), matn): r['sharh'] = None   # الجملة المشروحة لازم تكون من نفس المتن
+        if r.get('sharh') and not lemma_ok(r['sharh']['lemma'] if 'sharh_options' in r['sharh'].get('number_check', '') else lemma_of(r['sharh']['excerpt']), matn): r['sharh'] = None   # الجملة المشروحة لازم تكون من نفس المتن
         if not r.get('sharh'): excl.append({'reason': 'مفيش شرح مؤكد لنفس رقم الحديث', 'book': r['book'], 'number': r['number'], 'url': r['source_url']}); continue
         r['sharh'].setdefault('lemma', lemma_of(r['sharh']['excerpt']))
         bank.append(r)
