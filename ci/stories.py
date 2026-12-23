@@ -72,6 +72,11 @@ def main():
     label = f"{item['id']}{'' if n is None else f' شريحة {n}'}"
     def slide_alt():
         sl = next((c for c in cands if c[0] == 'slide'), None)
+        if not sl:  # مفيش كاروسيل النهارده (اتساب في الرندر مثلاً) ← شريحة من آخر كاروسيل اتنشر فعلاً
+            done = set(st.get('instagram', {})) | set(st.get('facebook', {}))
+            old = sorted((i for i in items if i['id'].startswith('C-') and i['id'] in done and i['day'] <= today),
+                         key=lambda i: i['day'])
+            sl = ('slide', old[-1], 2) if old else None
         if not sl:
             return None, None
         P.fetch(sl[1]['tag'], sl[1]['assets'], sl[1]['dir'])
