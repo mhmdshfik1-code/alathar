@@ -4,7 +4,7 @@
 2) يدوّر على المتن في طبعة تانية مستقلة (البخاري ت البغا / مسلم ت عبد الباقي) ويتأكد إن المتن والراوي موجودين،
    ولمسلم كمان إن رقم الحديث نفسه موجود.
 أي فرق = «غير مطابق». الاستخدام: python3 -I shamela_verify2.py in.json out.json"""
-import json, re, sys, time, datetime, pathlib, html as H, urllib.parse, urllib.request
+import difflib, json, re, sys, time, datetime, pathlib, html as H, urllib.parse, urllib.request
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from arabic import norm
 UA = {'User-Agent': 'Mozilla/5.0 (athar-verify2)', 'X-Requested-With': 'XMLHttpRequest'}
@@ -34,6 +34,26 @@ def phrases(matn):
 def coverage(matn, txt):
     a = norm(matn).split(); b = set(norm(txt).split())
     return sum(1 for x in a if x in b) / max(1, len(a))
+def window(matn, txt):
+    """أعلى تطابق للمتن بترتيب كلماته جوه نافذة واحدة (مش كلمات متفرقة في الصفحتين)."""
+    a = norm(matn).split(); b = norm(txt).split(); n = int(len(a) * 1.4) + 4; best = 0
+    for i in range(0, max(1, len(b) - n + 1), 5):
+        seg = b[i:i + n]
+        if len(set(a) & set(seg)) / len(set(a)) <= best: continue
+        sm = difflib.SequenceMatcher(None, a, seg, autojunk=False)
+        best = max(best, sum(x.size for x in sm.get_matching_blocks()) / len(a))
+    return best
+def snippets(text, pid, book2):
+    """2026-12-23: صفحات كتير في طبعة البغا متنها فاضي على الموقع (الهامش بس)، والنص موجود في فهرس البحث لنفس الصفحة.
+    بنجمع مقتطفات الفهرس لنفس رقم الصفحة بجمل من أول الحديث لآخره. حد التطابق نفسه (90٪)."""
+    t = norm(text.replace('ﷺ', ' ')).split(); out = []
+    starts = sorted(set(list(range(0, max(1, len(t) - 4), 7)) + [max(0, len(t) - 5)]))
+    for i in starts:
+        res = fetch('https://shamela.ws/ajax/search', urllib.parse.urlencode([('term', ' '.join(t[i:i + 5])), ('books[]', str(book2))]).encode())
+        for art in re.findall(r'(?s)<article class="srch-result">.*?</article>', res):
+            if 'srch-footnote-badge' in art or not re.search(rf'/book/{book2}/{pid}(?!\d)', art): continue
+            x = re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', '', art))); out.append(re.split(r'ص\s*\d+\)', x, maxsplit=1)[-1])
+    return ' '.join(out)
 def check(r):
     probs = []
     # 1) الصفحة الأساسية
@@ -65,6 +85,10 @@ def check(r):
     if not book2: return probs + ['الكتاب مش من الصحيحين']
     matn = ' '.join(re.findall(r'«([^»]*)»', r['text']))
     best = (0, None)
+    pages = {}; empties = 0
+    def ptxt(q):
+        if q not in pages: pages[q] = ' '.join(body_text(fetch(f'https://shamela.ws/book/{book2}/{q}'))) if q > 0 else ''
+        return pages[q]
     for ph in phrases(matn):
         res = fetch('https://shamela.ws/ajax/search', urllib.parse.urlencode([('term', ph), ('books[]', str(book2))]).encode())
         for art in re.findall(r'(?s)<article class="srch-result">.*?</article>', res)[:6]:
@@ -72,14 +96,24 @@ def check(r):
             m = re.search(rf'/book/{book2}/(\d+)', art)
             if not m: continue
             pid = int(m.group(1)); u = f'https://shamela.ws/book/{book2}/{pid}'
-            txt = ' '.join(body_text(fetch(u)))
-            c = coverage(matn, txt)
+            c = coverage(matn, ptxt(pid)); txt = ptxt(pid)
+            if 0.2 <= c < 0.9:   # 2026-12-23: الحديث مقسوم على صفحتين في الطبعة التانية. نفس حد الـ 90٪، بس متتالي في نافذة بطول المتن
+                for a in (pid - 1, pid):
+                    both = ptxt(a) + ' ' + ptxt(a + 1); w = window(matn, both)
+                    if w > c: c = w; txt = both
+            if len(norm(ptxt(pid))) < 40 and empties < 2:   # صفحة متنها فاضي على الموقع
+                empties += 1; x = snippets(r['text'], pid, book2); c = coverage(matn, x); txt = x
             if c > best[0]: best = (c, u, pid, txt)
+            if best[0] >= 0.9: break
         if best[0] >= 0.9: break
     if best[0] < 0.9: probs.append(f'المتن مش موجود في الطبعة التانية (أعلى تطابق {best[0]:.2f})')
     else:
         u, pid, txt = best[1], best[2], best[3]
-        if norm(r['narrator']).split()[-1] not in norm(txt): probs.append('الراوي مش في الطبعة التانية')
+        nar = norm(r['narrator']).split()[-1]
+        first = norm(r['narrator']).split()[0]   # «أنس بن مالك» ممكن تبقى «أنس» بس في الطبعة التانية
+        if nar not in norm(txt) and not (first not in ('ابن', 'ابي', 'ابو', 'ابا', 'ام', 'عبد', 'بنت', 'ابيه') and first in norm(txt).split()):   # السند ممكن يبقى في آخر الصفحة اللي قبلها
+            tail = ' '.join(norm(ptxt(pid - 1)).split()[-40:])
+            if not (nar in tail or nar in norm(snippets(' '.join(r['text'].split()[:9]), pid - 1, book2))): probs.append('الراوي مش في الطبعة التانية')
         if r['book'] == 'صحيح مسلم':
             pat = re.compile(rf'\(\s*({num_ar}|{r["number"]})\s*\)')
             ok = bool(pat.search(txt))
