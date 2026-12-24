@@ -1,5 +1,5 @@
 {
- "taken_utc": "2026-12-24T22:51:44Z",
+ "taken_utc": "2026-12-24T22:53:49Z",
  "rule": "x = views / channel median; last 20, age >= 3d, >= 8 videos",
  "channels": {
   "@towardseternity": {
@@ -15,7 +15,7 @@
    "url": "https://www.youtube.com/channel/UCHGAqdQBKTVON_FUCIYCh3Q",
    "lang": "en",
    "subs": 4730000,
-   "median": 22134.5,
+   "median": 22134.0,
    "n": 18
   },
   "@FreeQuranEducation": {
@@ -23,16 +23,8 @@
    "url": "https://www.youtube.com/channel/UCNdUFOtzSx3FS71pHkQLxhQ",
    "lang": "en",
    "subs": 2150000,
-   "median": 6744,
+   "median": 6740,
    "n": 15
-  },
-  "UCn0VgQhsWL2nbgzzxceNRzw": {
-   "title": "تاريخ بالعربي",
-   "url": "https://www.youtube.com/channel/UCn0VgQhsWL2nbgzzxceNRzw",
-   "lang": "ar",
-   "subs": 317,
-   "median": 492.5,
-   "n": 16
   },
   "UCj-ltBCipvZOk5rjnPGyoaw": {
    "title": "منجم التاريخ",
@@ -40,6 +32,22 @@
    "lang": "ar",
    "subs": 66300,
    "median": 1797.5,
+   "n": 20
+  },
+  "@astoor": {
+   "title": "أسطُر",
+   "url": "https://www.youtube.com/channel/UCbXZOJeuTomghxLMa10x8rw",
+   "lang": "ar",
+   "subs": 1230000,
+   "median": 49166.0,
+   "n": 18
+  },
+  "UCV7-yd_N-G__iD7FiMYB6Ig": {
+   "title": "حروب وملوك",
+   "url": "https://www.youtube.com/channel/UCV7-yd_N-G__iD7FiMYB6Ig",
+   "lang": "ar",
+   "subs": 1260,
+   "median": 1441.0,
    "n": 20
   },
   "@KingsandGenerals": {
@@ -50,37 +58,25 @@
    "median": 62250,
    "n": 17
   },
-  "UCQJSBBWPWUqjWOOQs1ELCmg": {
-   "title": "ميديا العرب",
-   "url": "https://www.youtube.com/channel/UCQJSBBWPWUqjWOOQs1ELCmg",
-   "lang": "ar",
-   "subs": 1410,
-   "median": 177.0,
-   "n": 20
-  },
   "@FallofCivilizations": {
    "title": "Fall of Civilizations",
    "url": "https://www.youtube.com/channel/UCT6Y5JJPKe_JDMivpKgVXew",
    "lang": "en",
    "subs": 1530000,
-   "median": 1705573.0,
+   "median": 1705572.5,
    "n": 20
   }
  },
  "dropped": {
-  "@Sardiyat-Documentary": {
-   "title": "سرديّات وثائقية - Sardiyat",
-   "url": "https://www.youtube.com/channel/UCbqJXJHYgR6u2nJgMWr50hQ",
-   "lang": "ar",
-   "subs": 49,
-   "error": "أقل من 8 فيديوهات صالحة"
+  "@faycalmuhammad": {
+   "error": "القناة مش موجودة"
   },
-  "@riwaqaltarikh": {
-   "title": "رواق التاريخ",
-   "url": "https://www.youtube.com/channel/UCtXpvY8JgXQbO40iDJeEC6Q",
+  "@AmaanArabia": {
+   "title": "Amaan Arabia - منصة أمان ",
+   "url": "https://www.youtube.com/channel/UCLMa5zoYP_67NkJrlZir7hw",
    "lang": "ar",
-   "subs": 0,
-   "error": "أقل من 8 فيديوهات صالحة"
+   "subs": 77700,
+   "error": "وسيط القناة 519 مشاهدة (أقل من 1000)"
   }
  },
  "top": [
@@ -92,10 +88,10 @@
    "age_d": 30.5,
    "sec": 20,
    "short": true,
-   "views": 15456430,
+   "views": 15457070,
    "comments": 155,
-   "x": 1039.93,
-   "x_same_format": 1220.94,
+   "x": 1039.97,
+   "x_same_format": 1220.99,
    "channel": "Towards Eternity",
    "channel_median": 14863.0,
    "hook": null
@@ -117,6 +113,56 @@
    "hook": null
   },
   {
+   "id": "1nIA6VaXYwQ",
+   "url": "https://www.youtube.com/watch?v=1nIA6VaXYwQ",
+   "title": "الحملة الصليبية على مكة والمدينة | أخطر خطة صليبية في التاريخ",
+   "published": "2026-05-31",
+   "age_d": 207.3,
+   "sec": 797,
+   "short": false,
+   "views": 47810,
+   "comments": 96,
+   "x": 26.6,
+   "x_same_format": 4.47,
+   "channel": "منجم التاريخ",
+   "channel_median": 1797.5,
+   "hook": null
+  },
+  {
+   "id": "J8tVW8A5QOM",
+   "url": "https://www.youtube.com/watch?v=J8tVW8A5QOM",
+   "title": "الغزو المغولي لليابان: 1274-1281",
+   "published": "2025-05-08",
+   "age_d": 595.2,
+   "sec": 1996,
+   "short": false,
+   "views": 34881,
+   "comments": 140,
+   "x": 24.21,
+   "x_same_format": 32.81,
+   "channel": "حروب وملوك",
+   "channel_median": 1441.0,
+   "hook": null
+  },
+  {
+   "id": "nz5o0hmm2yI",
+   "url": "https://www.youtube.com/watch?v=nz5o0hmm2yI",
+   "title": "معركة موهاكس ⚔️ (932 هـ - 1526 م) | مقبرة المجريين الصليبيين في وسط بلادهم",
+   "published": "2022-11-02",
+   "age_d": 1513.4,
+   "sec": 733,
+   "short": false,
+   "views": 27005,
+   "comments": 62,
+   "x": 15.02,
+   "x_same_format": 2.53,
+   "channel": "منجم التاريخ",
+   "channel_median": 1797.5,
+   "hook": null
+  }
+ ],
+ "runners_up": [
+  {
    "id": "tJAgJ8x-6NU",
    "url": "https://www.youtube.com/watch?v=tJAgJ8x-6NU",
    "title": "Umar's (RA) Name Carved in Rock 1,400 Years Ago! - Proof the Quran Never Changed!",
@@ -129,24 +175,7 @@
    "x": 61.35,
    "x_same_format": null,
    "channel": "Towards Eternity",
-   "channel_median": 14863.0,
-   "hook": null
-  },
-  {
-   "id": "Il4Qc31JtCc",
-   "url": "https://www.youtube.com/watch?v=Il4Qc31JtCc",
-   "title": "قصة القعقاع بن عمرو التميمي",
-   "published": "2026-09-15",
-   "age_d": 100.7,
-   "sec": 17990,
-   "short": false,
-   "views": 6845,
-   "comments": 2,
-   "x": 38.67,
-   "x_same_format": 53.06,
-   "channel": "ميديا العرب",
-   "channel_median": 177.0,
-   "hook": null
+   "channel_median": 14863.0
   },
   {
    "id": "7cvjzoJ33eE",
@@ -161,25 +190,7 @@
    "x": 37.69,
    "x_same_format": null,
    "channel": "Towards Eternity",
-   "channel_median": 14863.0,
-   "hook": null
-  }
- ],
- "runners_up": [
-  {
-   "id": "1nIA6VaXYwQ",
-   "url": "https://www.youtube.com/watch?v=1nIA6VaXYwQ",
-   "title": "الحملة الصليبية على مكة والمدينة | أخطر خطة صليبية في التاريخ",
-   "published": "2026-05-31",
-   "age_d": 207.3,
-   "sec": 797,
-   "short": false,
-   "views": 47810,
-   "comments": 96,
-   "x": 26.6,
-   "x_same_format": 4.47,
-   "channel": "منجم التاريخ",
-   "channel_median": 1797.5
+   "channel_median": 14863.0
   },
   {
    "id": "TXARkw0Xdrs",
@@ -212,21 +223,6 @@
    "channel_median": 14863.0
   },
   {
-   "id": "nz5o0hmm2yI",
-   "url": "https://www.youtube.com/watch?v=nz5o0hmm2yI",
-   "title": "معركة موهاكس ⚔️ (932 هـ - 1526 م) | مقبرة المجريين الصليبيين في وسط بلادهم",
-   "published": "2022-11-02",
-   "age_d": 1513.4,
-   "sec": 733,
-   "short": false,
-   "views": 27007,
-   "comments": 62,
-   "x": 15.02,
-   "x_same_format": 2.53,
-   "channel": "منجم التاريخ",
-   "channel_median": 1797.5
-  },
-  {
    "id": "jpAphcaVJIs",
    "url": "https://www.youtube.com/watch?v=jpAphcaVJIs",
    "title": "13. The Assyrians - Empire of Iron",
@@ -239,7 +235,7 @@
    "x": 13.14,
    "x_same_format": 11.2,
    "channel": "Fall of Civilizations",
-   "channel_median": 1705573.0
+   "channel_median": 1705572.5
   },
   {
    "id": "yI7eRzNAkL0",
@@ -257,21 +253,6 @@
    "channel_median": 1797.5
   },
   {
-   "id": "RbV3VsNmWgY",
-   "url": "https://www.youtube.com/watch?v=RbV3VsNmWgY",
-   "title": "حرب داحس والغبراء | المأساة التي أكلت الأخضر واليابس في صحراء نجد (الفيلم الكامل)",
-   "published": "2026-08-26",
-   "age_d": 120.4,
-   "sec": 1356,
-   "short": false,
-   "views": 2087,
-   "comments": 0,
-   "x": 11.79,
-   "x_same_format": 16.18,
-   "channel": "ميديا العرب",
-   "channel_median": 177.0
-  },
-  {
    "id": "YpKej05RgsY",
    "url": "https://www.youtube.com/watch?v=YpKej05RgsY",
    "title": "18. Egypt - Fall of the Pharaohs",
@@ -284,7 +265,22 @@
    "x": 8.93,
    "x_same_format": 7.61,
    "channel": "Fall of Civilizations",
-   "channel_median": 1705573.0
+   "channel_median": 1705572.5
+  },
+  {
+   "id": "aqYhMxyrl3g",
+   "url": "https://www.youtube.com/watch?v=aqYhMxyrl3g",
+   "title": "مصير قتلة عثمان بن عفان .. ما مات منهم رجل طبيعيا",
+   "published": "2026-12-08",
+   "age_d": 16.3,
+   "sec": 1008,
+   "short": false,
+   "views": 424060,
+   "comments": 531,
+   "x": 8.63,
+   "x_same_format": 8.63,
+   "channel": "أسطُر",
+   "channel_median": 49166.0
   },
   {
    "id": "mpc0qYXjFfE",
@@ -329,7 +325,7 @@
    "x": 7.53,
    "x_same_format": 6.42,
    "channel": "Fall of Civilizations",
-   "channel_median": 1705573.0
+   "channel_median": 1705572.5
   },
   {
    "id": "0S6OiiRvAZk",
@@ -345,21 +341,6 @@
    "x_same_format": 1.6,
    "channel": "Kings and Generals",
    "channel_median": 62250
-  },
-  {
-   "id": "rXWJw3Wlqlk",
-   "url": "https://www.youtube.com/watch?v=rXWJw3Wlqlk",
-   "title": "الصبر ليس استسلاماً… بل صفاء",
-   "published": "2026-12-05",
-   "age_d": 19.2,
-   "sec": 70,
-   "short": true,
-   "views": 1252,
-   "comments": 0,
-   "x": 7.07,
-   "x_same_format": null,
-   "channel": "ميديا العرب",
-   "channel_median": 177.0
   },
   {
    "id": "16X8x9WBZBk",
@@ -384,12 +365,102 @@
    "age_d": 12.5,
    "sec": 12,
    "short": true,
-   "views": 42025,
+   "views": 42018,
    "comments": 28,
    "x": 6.23,
    "x_same_format": 6.16,
    "channel": "FreeQuranEducation",
-   "channel_median": 6744
+   "channel_median": 6740
+  },
+  {
+   "id": "coI2qw9aiG4",
+   "url": "https://www.youtube.com/watch?v=coI2qw9aiG4",
+   "title": "I'm Best Muslim - Forgotten Sunnah #4 - Not All Heroes Wear Capes",
+   "published": "2026-12-18",
+   "age_d": 6.5,
+   "sec": 375,
+   "short": false,
+   "views": 38525,
+   "comments": 24,
+   "x": 5.72,
+   "x_same_format": null,
+   "channel": "FreeQuranEducation",
+   "channel_median": 6740
+  },
+  {
+   "id": "uFOj7KOjXEk",
+   "url": "https://www.youtube.com/watch?v=uFOj7KOjXEk",
+   "title": "How Ancient Egypt Became a Civilization - The Most Ancient Origins",
+   "published": "2026-12-15",
+   "age_d": 9.4,
+   "sec": 1127,
+   "short": false,
+   "views": 334276,
+   "comments": 353,
+   "x": 5.37,
+   "x_same_format": 1.17,
+   "channel": "Kings and Generals",
+   "channel_median": 62250
+  },
+  {
+   "id": "Gnx8nlloxXM",
+   "url": "https://www.youtube.com/watch?v=Gnx8nlloxXM",
+   "title": "Iran vs Iraq War: The 8-Year Nightmare",
+   "published": "2026-12-20",
+   "age_d": 4.4,
+   "sec": 3797,
+   "short": false,
+   "views": 310081,
+   "comments": 371,
+   "x": 4.98,
+   "x_same_format": 1.09,
+   "channel": "Kings and Generals",
+   "channel_median": 62250
+  },
+  {
+   "id": "2cuh1oxLHDU",
+   "url": "https://www.youtube.com/watch?v=2cuh1oxLHDU",
+   "title": "18. Egypt - Fall of the Pharaohs",
+   "published": "2024-02-01",
+   "age_d": 1057.3,
+   "sec": 14304,
+   "short": false,
+   "views": 8235928,
+   "comments": 3050,
+   "x": 4.83,
+   "x_same_format": 4.12,
+   "channel": "Fall of Civilizations",
+   "channel_median": 1705572.5
+  },
+  {
+   "id": "NyuLoq9Dr_A",
+   "url": "https://www.youtube.com/watch?v=NyuLoq9Dr_A",
+   "title": "سلطان شهواني زير نساء أم سلطان بطل أخضع الشرق والغرب؟ سليمان القانوني بين حريم السلطان و الحقيقة",
+   "published": "2022-09-19",
+   "age_d": 1557.4,
+   "sec": 419,
+   "short": false,
+   "views": 7604,
+   "comments": 92,
+   "x": 4.23,
+   "x_same_format": 0.71,
+   "channel": "منجم التاريخ",
+   "channel_median": 1797.5
+  },
+  {
+   "id": "b2L000Cw1iY",
+   "url": "https://www.youtube.com/watch?v=b2L000Cw1iY",
+   "title": "How Napoleon Changed America Without Invading It",
+   "published": "2026-12-08",
+   "age_d": 16.4,
+   "sec": 1312,
+   "short": false,
+   "views": 261168,
+   "comments": 322,
+   "x": 4.2,
+   "x_same_format": 0.91,
+   "channel": "Kings and Generals",
+   "channel_median": 62250
   }
  ]
 }
