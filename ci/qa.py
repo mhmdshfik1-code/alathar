@@ -390,6 +390,20 @@ def cover_checks(ep, out, folder, metrics):
         add(out, 'block', 'K1', f'مقاس الكافر {im.size} مش {want}')
     g = im.convert('L'); st = ImageStat.Stat(g)
     mean, sd = st.mean[0], st.stddev[0]; metrics['cover'] = {'mean': round(mean), 'contrast': round(sd)}
+    # تباين الكتابة مع الخلفية (معادلة WCAG)، ونسبة البكسلات فاقعة اللون (الكافر المكسّر الألوان 2026-12-25)
+    lin = lambda v: ((v / 255 + .055) / 1.055) ** 2.4 if v > 10 else v / 3294.6
+    hist = g.histogram(); tot = sum(hist); acc = 0; q = {}
+    for v, n in enumerate(hist):
+        acc += n
+        for k in (.5, .985):
+            if k not in q and acc >= k * tot:
+                q[k] = v
+    metrics['cover']['text_ratio'] = round((lin(q[.985]) + .05) / (lin(q[.5]) + .05), 1)
+    h_, s_, v_ = im.convert('RGB').resize((270, 480), 0).convert('HSV').split()
+    loud = sum(1 for s, v in zip(s_.tobytes(), v_.tobytes()) if s > 150 and v > 90) / (270 * 480)
+    metrics['cover']['loud'] = round(loud, 3)
+    if ep.get('engine') == 'v3' and loud > .03:
+        add(out, 'block', 'K5', f'ألوان الكافر مكسّرة ({loud:.0%} من الصورة ألوان فاقعة)')
     if mean < 18 or sd < 18:
         add(out, 'warn', 'K2', f'الكافر غامق أو باهت (إضاءة {mean:.0f}، تباين {sd:.0f}) — مش هيبان في الفيد')
     if fmt == 'long' and f.stat().st_size > 2_000_000:

@@ -4,7 +4,8 @@
 الفرق عن v2:
   one_ask    (بدل soft_cta)    طلب واحد بس في الريل: دعوة المتابعة في الختام. أي «احفظه/انشره/اكتب في التعليقات» في السرد = صفر.
   cover_unit (بدل series_hook) الغلاف 1–3 كلمات ومابيكررش العنوان.
-  والرفض المباشر: ورق ناقص (5 هوكات، 10 عناوين، سطرين بحث)، أو 5 ريلز ورا بعض بنفس الافتتاح.
+  cover_contrast               تباين الكتابة مع الخلفية ≥ 7 (بدل الانحراف المعياري اللي كان بيكافئ الكافر المكسّر).
+  والرفض المباشر: أول كلمة بعد الثانية 1 أو ذيل صامت فوق 1.5 ث، أو ورق ناقص (5 هوكات، 10 عناوين، سطرين بحث)، أو 5 ريلز ورا بعض بنفس الافتتاح.
   python3 v3/reviewer/score_v3.py <الدفعة> --text                 ← للكاتب قبل الرندر (المونتاج مفترض سليم، فالدرجة هنا أقصى درجة ممكنة)
   python3 v3/reviewer/score_v3.py <الدفعة> --media out --qa out/qa-reels.json --out out/score-reels.json"""
 import argparse, json, pathlib, re, sys
@@ -13,7 +14,8 @@ sys.path.insert(0, str(ROOT / 'v2/qa'))
 from score import score as score_v2, TASHKEEL, MIN  # noqa: E402
 
 ASK = re.compile(r'(احفظ|انشر|أرسل|ارسل|شارك|تابع|علق|اكتب|اشترك|التعليقات)')
-IDEAL = {'first_word_at': 0.8, 'duration': 55, 'silence_share': 0.2, 'text_holds': [1.2], 'silent_tail': 0.9, 'cover': {'contrast': 40}}
+IDEAL = {'first_word_at': 0.8, 'duration': 55, 'silence_share': 0.2, 'text_holds': [1.2], 'silent_tail': 0.9, 'cover': {'text_ratio': 10}}
+LIMITS = {'first_word_at': 1.0, 'silent_tail': 1.5}  # تصليح الأسبوع 25/12: مش بيتعوّض بدرجات تانية
 SAME_OPENING = 5  # سياسة يوتيوب عن المحتوى المكرر: 5 ورا بعض مايبقوش بنفس الافتتاح
 STOP = {'في', 'من', 'على', 'عن', 'الى', 'يا', 'لا', 'ما', 'هل', 'ثم', 'او', 'هو', 'هي'}
 
@@ -54,8 +56,11 @@ def score(ep, metrics, timeline=None):
     of = val.pop('series_hook')['of']; cov, tit = words(ep.get('cover_text')), words(ep.get('yt_title'))
     ok = 1 <= len((ep.get('cover_text') or '').split()) <= 3 and not cov & tit
     val['cover_unit'] = {'got': of if ok else 0, 'of': of, 'note': '' if ok else f'الغلاف فاضي أو طويل أو بيكرر العنوان: {sorted(cov & tit)}'}
+    pk = r['detail']['packaging']['cover_contrast']; tr = (metrics.get('cover') or {}).get('text_ratio') or 0
+    pk.update(got=pk['of'] if tr >= 7 else 0, note=f'تباين الكتابة {tr}')
     tot = round(sum(x['got'] for g in r['detail'].values() for x in g.values()), 2)
     bad = paperwork(ep)
+    bad += [f'{k} = {metrics[k]} ث (الحد {v})' for k, v in LIMITS.items() if (metrics.get(k) or 0) > v]
     lost = {k: x['note'] or '-' for g in r['detail'].values() for k, x in g.items() if x['got'] < x['of']}
     return {'id': ep['id'], 'score': tot, 'pass': tot >= MIN and not bad, 'min': MIN, 'reject': bad, 'lost': lost}
 

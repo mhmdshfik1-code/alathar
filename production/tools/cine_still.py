@@ -43,6 +43,8 @@ def cover(ep, out_dir):
     if ep.get('engine') == 'v3':  # الفريق v3 (§16): الغلاف 3 كلمات بالكتير ومن غير تكرار العنوان أو الهوك
         tl, hook = ep['cover_text'], ''
     fs = 150 if len(tl) <= 16 else 124 if len(tl) <= 24 else 104
+    if ep.get('engine') == 'v3':  # الكلمات القليلة لازم تتقرا والكافر صغير في الفيد (الطول من غير التشكيل)
+        n = len(re.sub(r'[\u064B-\u0652\u0670]', '', tl)); fs = 230 if n <= 10 else 180 if n <= 15 else 140
     ov = SHOW + (f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(11,14,19,.30),rgba(11,14,19,.78) 70%)"></div>'
           f'<div style="position:absolute;top:300px;width:100%;display:flex;justify-content:center;align-items:center;gap:16px">{D.mark(w=84)}<span class="gold" style="font-family:Amiri;font-weight:700;font-size:58px">الأثر</span></div>'
           f'<div class="c" style="padding:0 80px"><div class="tag" style="font-size:34px;margin-bottom:40px;background:rgba(11,14,19,.65)">{e(ep.get("series","حديث صحيح"))}</div>'

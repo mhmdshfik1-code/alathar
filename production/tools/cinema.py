@@ -237,7 +237,7 @@ class Cine:
         else:
             raise SystemExit(f'نوع مقطع مش معروف: {typ}')
 
-    def closing_follow(self, wav, d, src, n_src=4, rule_at=1.0, src_at=1.3, desc_at=1.8, tail=1.3, font=110):
+    def closing_follow(self, wav, d, src, n_src=4, rule_at=1.0, src_at=1.3, desc_at=1.8, tail=1.3, font=110, silent=None):
         """ختام الريل (🔒 قرار محمد 2026-12-18، ARCHITECTURE 5.4): «والله أعلم» + المصدر زي ما هما، وبعدهم على طول
         دعوة متابعة هادية بصوت كريم ومكتوبة على نفس الشاشة. صمت تام تحت الصوت (مفيش أي موسيقى).
         لو فحص النطق فشل 3 مرات، الدعوة بتتعرض مكتوبة بس (نفس قاعدة الأحاديث)."""
@@ -253,14 +253,17 @@ class Cine:
         else:
             self.pron['follow_silent'] = {'text': said, **rep}
             audio, dur = wav, at + 2.6
+            if silent:  # (ميعاد ظهور الدعوة، الذيل): الدعوة المكتوبة بتظهر مع «والله أعلم» بدل ذيل صامت بعدها
+                at, dur = silent[0], 0.15 + d + silent[1]
         inner = (f'<div id="tx" class="big hl" style="font-size:{font}px"><span class="w">وَاللَّهُ</span> <span class="w">أَعْلَمُ</span></div>'
                  f'<div class="rule fade" data-at="{rule_at}" style="width:420px;margin:26px 0"></div>'
                  f'<div class="sand fade" data-at="{src_at}" style="font-size:30px;line-height:1.8">{"<br>".join(e(x) for x in src[:n_src])}</div>'
                  f'<div class="fade" data-at="{desc_at}" style="font-size:28px;margin-top:16px;color:#efe6d2">التخريج الكامل في الوصف</div>'
                  f'<div class="tag fade" data-at="{at:.2f}" style="font-size:44px;margin-top:46px;padding:10px 30px;line-height:1.6">{e(shown)}</div>')
         t = self.t
-        self.srt.append((t + 0.15, t + min(at, 0.15 + d + 0.3), 'وَاللَّهُ أَعْلَمُ'))
-        self.srt.append((t + at, t + dur - 0.15, shown))
+        cut = 0.15 + d if at < d else at  # سطرين الترجمة مايدخلوش في بعض
+        self.srt.append((t + 0.15, t + min(cut, 0.15 + d + 0.3), 'وَاللَّهُ أَعْلَمُ'))
+        self.srt.append((t + cut, t + dur - 0.05 if silent else t + dur - 0.15, shown))
         self.clip('dawn_dunes', dur, ov_center(f, inner), audio, None, t0=.05, t1=.5)
         self.follow = {'text': shown, 'voiced': bool(rep['pass']), 'at': round(t + at, 2)}
 

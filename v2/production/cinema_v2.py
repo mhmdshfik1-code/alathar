@@ -32,7 +32,7 @@ class CineV2(C.Cine):
         elif typ == 'closing':  # + دعوة المتابعة (🔒 2026-12-18) بنفس توقيت v2 المضغوط
             wav, d = self.tts('وَاللَّهُ أَعْلَمُ.')
             src = [C.D.takhrij_line(h) for h in self.used_h][:2]
-            self.closing_follow(wav, d, src, n_src=2, rule_at=.3, src_at=.4, desc_at=.5, tail=0.9, font=104)
+            self.closing_follow(wav, d, src, n_src=2, rule_at=.3, src_at=.4, desc_at=.5, tail=0.9, font=104, silent=(0.3, 1.2))
         else:
             C.silent_timing = silent_timing_v2
             try:
