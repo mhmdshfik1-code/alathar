@@ -4,14 +4,14 @@
 
 | # | الدور | السكريبتات والبرومبتات | بيسلّم إيه | بيشتغل إمتى |
 |---|---|---|---|---|
-| 1 | مدير القناة | القسم «مدير القناة» تحت، و`v2/plan/30_DAYS.md` | `متابعة/الفريق_v3/تصليح_الأسبوع.md`: تصليح واحد | الجمعة، بعد المحلل |
+| 1 | مدير القناة | القسم «مدير القناة» تحت، و`v2/plan/30_DAYS.md` | `متابعة/الفريق_v3/تصليح_الأسبوع.md`: تصليح واحد | كل أحد |
 | 2 | الكشّاف | `v3/scout/scout.py` + `channels.json`، و`v2/bench/yt_bench.py` (مقارنة شهرية) | `كشاف_<تاريخ>.md` و`أفكار.json` | الخميس |
 | 3 | الكاتب | `ci/WRITER.md`، و`v2/roles/02_writer.md`، والباحث `v2/roles/01_researcher.md` + `v2/research/reel_fit.py` + `bank/tools/` | ريلز بـ 5 هوكات لكل فكرة | الخميس والاتنين |
 | 4 | مسؤول الواجهة | القسم «مسؤول الواجهة» في `ci/WRITER.md`، و`production/tools/cine_still.py` + `v2/production/cover_v2.py`، و`ci/caption.py`، والفصول في `ci/publish.py` | 10 عناوين ← 2، وغلاف 1–3 كلمات، وسطرين بحث، وفصول | مع كل دفعة |
 | 5 | المونتير | `v3/editor/shorts_from_long.py`، و`v2/production/cinema_v2.py`، و`production/tools/cinema.py`، و`ci/render_batch.py`، والراوي `v2/roles/03_narrator.md` + `production/tools/voice.py` + `pron_check.py` | 3 ريلز من كل حلقة طويلة، والرندر | مع كل دفعة |
 | 6 | المراجع المستقل | المراجعات التلاتة `ci/reviews.py` + `rules/`، و`ci/qa.py`، و`v3/reviewer/score_v3.py` (بيبني على `v2/qa/score.py`) | قبول أو رفض، حد 8.5 | قبل الرندر وبعده |
 | 7 | الناشر | `ci/publish.py`، و`ci/stories.py`، و`ci/gapi.py`، و`ci/meta.py`، و`v2/ab/publish_v2.py` (لحد 29/12) | نشر أوتوماتيك بعد المراجعات بس | زي ما هو |
-| 8 | محلل الاحتفاظ والجمهور | `v3/analyst/retention.py` + `kpi.py`، و`ci/success_repeat.py` + `success_patterns.py`، و`v2/measure/collect.py`، و`ci/ig_insights.py`، وردود `صوت_المشروع.md` | سطر واحد: «الناس مشيت عند الثانية س علشان ص، والتصليح ع» | الجمعة، مع «النجاح يتعاد» |
+| 8 | محلل الاحتفاظ والجمهور | `v3/analyst/retention.py` + `kpi.py`، و`ci/success_repeat.py` + `success_patterns.py`، و`v2/measure/collect.py`، و`ci/ig_insights.py`، وردود `صوت_المشروع.md` | سطر واحد: «الناس مشيت عند الثانية س علشان ص، والتصليح ع» | الجمعة والأحد |
 
 ## مدير القناة
 1. اقرا سطر المحلل، و«النجاح يتعاد»، وتقرير الكشّاف.
