@@ -1,0 +1,29 @@
+{
+ "_note": "أفكار الكشّاف وأسئلة الكومنتات. الكاتب بيستخدم status=ready الأول ويغيّرها لـ done ومعاها file.",
+ "ideas": [
+  {
+   "id": "S-2026-12-25-1",
+   "source": "كشاف_2026-12-25",
+   "hadith": "H0290",
+   "idea": "جيش يغزو الكعبة",
+   "draft": "v3/pilot/R-V3-P1.json",
+   "status": "ready"
+  },
+  {
+   "id": "S-2026-12-25-2",
+   "source": "كشاف_2026-12-25",
+   "hadith": "H0293",
+   "idea": "أول من سن القتل",
+   "draft": "v3/pilot/R-V3-P2.json",
+   "status": "ready"
+  },
+  {
+   "id": "S-2026-12-25-3",
+   "source": "كشاف_2026-12-25",
+   "hadith": "H0286",
+   "idea": "الحج بعد يأجوج ومأجوج",
+   "draft": "v3/pilot/R-V3-P3.json",
+   "status": "ready"
+  }
+ ]
+}

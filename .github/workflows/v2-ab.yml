@@ -12,7 +12,7 @@ permissions:
 concurrency: { group: v2-ab, cancel-in-progress: false }
 env:
   V2_BRANCH: claude/project-thread-ppa23u
-  AB_END: '2027-01-01'
+  AB_END: '2026-12-30'   # 🔒 محمد 2026-12-24: التجربة لحد 29/12 (الفريق v3، §16)
 jobs:
   run:
     runs-on: ubuntu-latest
