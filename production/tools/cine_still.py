@@ -39,7 +39,10 @@ def cover(ep, out_dir):
     t = ep.get('thumbnail', {}); name, kw, cr = resolve(t.get('scene', 'manuscript'))
     hook = re.split(r'(?<=[.؟!])\s', (ep.get('hook') or '').strip())[0] if ep.get('hook') else ''
     hook = re.sub(r'\s*رَوَاهُ\s+\S+\.?$', '', hook)
-    tl = t.get('title', ep['title']); fs = 150 if len(tl) <= 16 else 124 if len(tl) <= 24 else 104
+    tl = t.get('title', ep['title'])
+    if ep.get('engine') == 'v3':  # الفريق v3 (§16): الغلاف 3 كلمات بالكتير ومن غير تكرار العنوان أو الهوك
+        tl, hook = ep['cover_text'], ''
+    fs = 150 if len(tl) <= 16 else 124 if len(tl) <= 24 else 104
     ov = SHOW + (f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(11,14,19,.30),rgba(11,14,19,.78) 70%)"></div>'
           f'<div style="position:absolute;top:300px;width:100%;display:flex;justify-content:center;align-items:center;gap:16px">{D.mark(w=84)}<span class="gold" style="font-family:Amiri;font-weight:700;font-size:58px">الأثر</span></div>'
           f'<div class="c" style="padding:0 80px"><div class="tag" style="font-size:34px;margin-bottom:40px;background:rgba(11,14,19,.65)">{e(ep.get("series","حديث صحيح"))}</div>'

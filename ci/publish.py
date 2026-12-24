@@ -69,6 +69,10 @@ def ready_items(tmp):
         qa = {}
         for qn in sorted(a for a in assets if a.startswith('qa') and a.endswith('.json')):
             qa.update(json.loads(fetch(r['tag_name'], [qn], d)[0].read_text(encoding='utf-8')).get('items', {}))
+        marks = {}  # درجات المراجع المستقل (v3/reviewer/score_v3.py) — لريلز v3 بس
+        for sn in sorted(a for a in assets if a.startswith('score-') and a.endswith('.json')):
+            marks.update(json.loads(fetch(r['tag_name'], [sn], d)[0].read_text(encoding='utf-8')).get('items', {}))
+        rejected = {k: f"{m['score']} من 10 — {'؛ '.join(m['reject']) or 'تحت الحد'}" for k, m in marks.items() if not m['pass']}
         for name, res in rv['episodes'].items():
             eid = pathlib.Path(name).stem
             if eid in seen or not res.get('pass') or plan.get('quality', {}).get(eid, 0) < MIN_Q or f'{eid}.json' not in assets:
@@ -79,9 +83,12 @@ def ready_items(tmp):
                 QA_BLOCKED.append(f"{eid} ({r['tag_name']}): {why}")
                 BLOCKED_DAY.setdefault(eid, next((k for k, v in plan.get('schedule', {}).items() if eid in v or name in v), None))
                 continue
+            if eid in rejected:
+                QA_BLOCKED.append(f"{eid} ({r['tag_name']}): المراجع المستقل {rejected[eid]}"); continue
             seen.add(eid)
             day = next((k for k, v in plan.get('schedule', {}).items() if eid in v or name in v), None)
-            out.append({'id': eid, 'tag': r['tag_name'], 'day': day, 'assets': sorted(a for a in assets if a.startswith(eid)), 'dir': d})
+            out.append({'id': eid, 'tag': r['tag_name'], 'day': day, 'assets': sorted(a for a in assets if a.startswith(eid)), 'dir': d,
+                        'v3': eid in marks, 'score': marks.get(eid, {}).get('score')})
     blocked = [b for b in QA_BLOCKED if b.split(' ')[0] not in seen]
     if blocked:
         msg = f'⛔ مراجع الجودة موقف {len(blocked)}:\n' + '\n'.join(f'- {b}' for b in blocked[:40])
@@ -198,7 +205,30 @@ IG_REELS_PER_DAY, IG_MIN_GAP = 2, dt.timedelta(hours=6)
 IG_REELS_PAUSED = True
 
 
+# 🔒 قرار محمد 2026-12-24 (الفريق v3، §16): يوتيوب شورت واحد في اليوم لمدة 14 يوم = أحسن واحد بدرجة المراجع (≥ 8.5).
+# الطويل وباقي المنصات زي ما هم. الرجوع للكمية القديمة = تفضّي القايمة: YT_ONE_A_DAY = []
+YT_ONE_A_DAY = [('2026-12-30', '2027-01-13')]  # [من، لحد) بتوقيت الكويت
+# ريلز المونتاج الجديد ("engine": "v3") ماتنزلش قبل ما تجربة v2 تخلص، علشان المقارنة ماتبوظش
+V3_START = dt.datetime(2026, 12, 30, tzinfo=KW)
+
+
+def yt_best_only(now):
+    return any(a <= now.astimezone(KW).strftime('%Y-%m-%d') < b for a, b in YT_ONE_A_DAY)
+
+
+def pick_best(left, ready, done, part_of):
+    """أحسن ريل بدرجة المراجع. لو جزء أول نزل على يوتيوب، التاني بييجي الأول (الوعد لازم يتحقق)، والجزء الأول بيستنى لحد ما التاني يعدّي 8.5."""
+    ok = {x['id']: x for x in left if x.get('score') is not None}
+    owed = [x for x in ok.values() if (p := part_of(x)) and p['n'] > 1 and p.get('prev') in done]
+    if owed:
+        return owed[0]
+    free = [x for x in ok.values() if not (p := part_of(x)) or (p['n'] == 1 and p.get('next') in ok and p['next'] in ready)]
+    return max(free, key=lambda x: x['score'], default=None)  # التعادل = الأقدم في الدور
+
+
 def limits(plat, now):
+    if plat == 'youtube' and yt_best_only(now):
+        return 1, MIN_GAP
     if plat == 'instagram' and IG_REELS_PAUSED:
         return 0, IG_MIN_GAP
     if plat == 'instagram' and now < IG_SLOW_UNTIL:
@@ -249,13 +279,13 @@ def yt_upload(i, st, report, L, when=None):
     ep = json.loads((i['dir'] / f"{i['id']}.json").read_text(encoding='utf-8'))
     mp4 = i['dir'] / f"{i['id']}.mp4"
     cred = i['dir'] / f"{i['id']}.credits.txt"
-    title = ep['title'] + (f' ({FW.part_label(ep)})' if FW.part_label(ep) else '') + (' #Shorts' if ep['format'] == 'reel' else f" | {ep.get('series','')} {ep.get('ep_label','')}")
+    title = (ep.get('yt_title') or ep['title']) + (f' ({FW.part_label(ep)})' if FW.part_label(ep) else '') + (' #Shorts' if ep['format'] == 'reel' else f" | {ep.get('series','')} {ep.get('ep_label','')}")
     pdf, pdf_url = i['dir'] / f"{i['id']}-takhrij.pdf", None
     if L.get('drive') and pdf.exists():
         pdir = gapi.drive_folder('PDF التخريجات', gapi.drive_folder('الأثر — الحزم اليومية')['id'])
         pdf_url = gapi.drive_public_link(pdf, pdir['id'])
     old = gapi.youtube_find(title)  # اترفع قبل كده في تشغيل وقع قبل ما يحفظ الحالة؟ ماترفعهوش تاني
-    v = old or gapi.youtube_upload(mp4, title, caption(ep, pdf_url=pdf_url, credits=cred.read_text(encoding='utf-8') if cred.exists() else None),
+    v = old or gapi.youtube_upload(mp4, title, caption(ep, pdf_url=pdf_url, credits=cred.read_text(encoding='utf-8') if cred.exists() else None, extra=chapters(i, ep)),
                             privacy='public', short=ep['format'] == 'reel',
                             publish_at=when.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ') if when else None)
     now = dt.datetime.now(KW).isoformat(timespec='minutes')
@@ -266,6 +296,20 @@ def yt_upload(i, st, report, L, when=None):
         yt[i['id']]['thumb'] = yt_thumb(v['id'], cov, report, i['id'])
     report.append(f"▶️ يوتيوب {i['id']}: {yt[i['id']]['url']}" + (' (أول بوست)' if yt[i['id']]['first'] else ''))
     save(st)
+
+
+def chapters(i, ep):
+    """فصول الحلقة الطويلة من الخط الزمني للرندر + موضوع الحديث من البنك (مسؤول الواجهة، §16).
+    شروط يوتيوب: أول فصل 0:00، و3 فصول على الأقل، وكل فصل 10 ثواني على الأقل. غير كده مفيش فصول."""
+    f = i['dir'] / f"{i['id']}.timeline.json"
+    if ep['format'] != 'long' or not f.exists():
+        return None
+    topic = {h['id']: h['topic'] for h in json.loads((ROOT / 'bank' / 'hadith.json').read_text(encoding='utf-8'))}
+    out = [(0, 'المقدمة')]
+    for s in json.loads(f.read_text(encoding='utf-8'))['segments']:
+        if s['type'] == 'hadith' and s['start'] - out[-1][0] >= 10 and topic.get(s['id']) not in {t for _, t in out}:
+            out.append((int(s['start']), topic[s['id']]))
+    return 'الفصول:\n' + '\n'.join(f'{t // 60}:{t % 60:02d} {name}' for t, name in out) if len(out) >= 3 else None
 
 
 def _long_hold(items, st, now):
@@ -283,16 +327,19 @@ def reel_queue(items):
     return sorted(rs.values(), key=lambda i: (i['day'] or '9999', i['id']))
 
 
+def part_of(i):
+    try:
+        return FW.part(json.loads(fetch(i['tag'], [f"{i['id']}.json"], i['dir'])[0].read_text(encoding='utf-8')))
+    except Exception:
+        return None
+
+
 def part_ok(i, done, ready):
     """سلاسل «جزء 1/2» (🔒 2026-12-18، ARCHITECTURE 5.4): دعوة المتابعة بتوعد بالجزء التاني، فالوعد لازم يتحقق:
     الجزء الأول مايتنشرش إلا لو التاني اترندر وعدّى مراجع الجودة، والتاني مايتنشرش إلا بعد الأول على نفس المنصة."""
     if not i['id'].startswith('R-'):
         return True
-    try:
-        ep = json.loads(fetch(i['tag'], [f"{i['id']}.json"], i['dir'])[0].read_text(encoding='utf-8'))
-    except Exception:
-        return True
-    p = FW.part(ep)
+    p = part_of(i)
     if not p:
         return True
     return p.get('next') in ready if p['n'] < p['of'] else p.get('prev') in done
@@ -302,7 +349,7 @@ def rolling_reels(items, st, report, now=None, rsv=None):
     """ريل واحد بالكتير لكل منصة في التشغيل. بيرجّع True لو فيه فشل.
     لو مفيش ريل عادي جاهز وفيه ريلز مراجع الجودة وقفها: ريل احتياطي (واحد في اليوم بالكتير لكل منصة)."""
     now = now or dt.datetime.now(KW); failed = False
-    q = reel_queue(items)
+    q = [i for i in reel_queue(items) if now >= V3_START or not i.get('v3')]
     stuck = blocked(items, 'R-')
     plats = []
     if (ROOT / 'vault' / 'google.enc').exists() and os.environ.get('ATHAR_VAULT_KEY') and linked()['youtube']:
@@ -317,7 +364,8 @@ def rolling_reels(items, st, report, now=None, rsv=None):
         last = max((_t(v.get('up') or v['at']) for v in reels), default=None)
         today_n = sum(1 for v in reels if _t(v.get('up') or v['at']).astimezone(KW).date() == now.date())
         why = None
-        short = len(left) <= RESERVE
+        best = plat == 'youtube' and yt_best_only(now)  # أحسن واحد بس: من غير احتياطي قديم ومن غير حد أدنى للمخزون
+        short = len(left) <= RESERVE and not best
         per_day, gap = limits(plat, now)
         if last and now - last < gap:
             why = f'آخر ريل من {int((now - last).total_seconds() // 60)} دقيقة'
@@ -332,7 +380,7 @@ def rolling_reels(items, st, report, now=None, rsv=None):
         if not left:
             why = f'فاضل {len([i for i in q if i["id"] not in done])} بس (الاحتياطي {RESERVE})' if short else 'مفيش ريل متريندر جاهز'
             mine = [b for b in stuck if b not in done]
-            if mine and reserve_today(st, plat, 'reel', now) < RSV_REEL_PER_DAY:
+            if mine and not best and reserve_today(st, plat, 'reel', now) < RSV_REEL_PER_DAY:
                 if rsv is None:
                     rsv = reserve_items(pathlib.Path(tempfile.mkdtemp()))
                 r, n = pick_reserve(rsv, 'reel', done)
@@ -343,7 +391,9 @@ def rolling_reels(items, st, report, now=None, rsv=None):
             if not left:
                 report.append(f'⏸️ ريل {plat}: {why}'); continue
         ready = {x['id'] for x in q if f"{x['id']}.mp4" in x['assets']}
-        i = next((x for x in left if part_ok(x, done, ready)), None)
+        i = pick_best(left, ready, done, part_of) if best else next((x for x in left if part_ok(x, done, ready)), None)
+        if best and not i:
+            report.append('⏸️ ريل youtube: مفيش ريل واخد 8.5 من المراجع المستقل'); continue
         if not i:
             report.append(f'⏸️ ريل {plat}: الجاهز كله أجزاء مستنية الجزء التاني/الأول'); continue
         cov = cover_of(i)

@@ -123,7 +123,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
           python -m venv ~/athar-venv && . ~/athar-venv/bin/activate
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -q beautifulsoup4 piper-tts faster-whisper transformers safetensors edge-tts numpy
+          pip install -q beautifulsoup4 piper-tts faster-whisper transformers safetensors edge-tts numpy pillow
           mkdir -p production/models
           M=production/models
           [ -f $M/kareem.onnx ] || curl -sfL -o $M/kareem.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx
@@ -149,6 +149,13 @@ jobs:
           . ~/athar-venv/bin/activate && pip install -q pillow
           python ci/qa.py out/ --src "$BATCH" reserve --out "out/qa-${{ matrix.part == 'long' && 'long' || 'reels' }}.json" | tee qa.txt
           { echo '### مراجع الجودة'; echo '```'; cat qa.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      # 🔒 الفريق v3 (§16): المراجع المستقل، حد 8.5 وحق الرفض لريلز "engine": "v3". لو الخطوة دي وقعت مفيش رفع = مفيش نشر.
+      - name: المراجع المستقل (v3)
+        if: matrix.part != 'long'
+        run: |
+          . ~/athar-venv/bin/activate
+          python v3/reviewer/score_v3.py "$BATCH" --media out --qa out/qa-reels.json --out out/score-reels.json | tee score.txt
+          { echo '### المراجع المستقل (v3)'; echo '```'; cat score.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: رفع على Release الأسبوع
         if: matrix.part != 'long' || (inputs.render || 'all') == 'all'
         env:

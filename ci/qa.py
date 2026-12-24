@@ -104,7 +104,7 @@ def text_checks(ep, out):
     if re.search(r'[0-9\u0660-\u0669]', allt):
         add(out, 'block', 'T2', 'رقم مكتوب بالأرقام في السرد — لازم بالحروف')
     hook = nar[0] if nar else ''
-    head = ' '.join([ep.get('title', ''), hook, ep.get('hook', '')])
+    head = ' '.join([ep.get('title', ''), hook, ep.get('hook', ''), ep.get('yt_title', ''), ep.get('cover_text', '')])
     for rx in HYPE_BLOCK:
         m = re.search(rx, N(head))
         if m:
@@ -118,7 +118,7 @@ def text_checks(ep, out):
         nw = len(first.split())
         if nw > (22 if fmt == 'reel' else 35):
             add(out, 'warn', 'T4', f'أول جملة في الهوك {nw} كلمة — طويلة، المشاهد بيقرر في أول 3 ثواني')
-    if fmt == 'reel' and not re.search(r'احفظ|انشر|أرسل|ارسل|شارك', N(nar[-1] if nar else '')):
+    if fmt == 'reel' and ep.get('engine') != 'v3' and not re.search(r'احفظ|انشر|أرسل|ارسل|شارك', N(nar[-1] if nar else '')):
         add(out, 'warn', 'T5', 'آخر سرد مافيهوش «احفظه/انشره» — الحفظ والمشاركة هما مقياس النجاح الأول')
     if re.search(r'[؟?]\s*(رواه|أخرجه|اخرجه)', allt):
         add(out, 'warn', 'T6', '«رواه …» بعد سؤال على طول بيبان غريب — الأحسن «وَالْحَدِيثُ فِي صَحِيحِ …»')
@@ -152,7 +152,7 @@ def caption_checks(ep, out, folder):
         add(out, 'warn', 'C5', 'الكابشن من غير دعوة متابعة (5.4)')
     if len(cap) > 2200:
         add(out, 'block', 'C3', f'الكابشن {len(cap)} حرف — حد إنستجرام 2200')
-    yt_title = ep.get('title', '') + (f' ({FW.part_label(ep)})' if FW.part_label(ep) else '') + (' #Shorts' if ep.get('format') == 'reel' else f" | {ep.get('series','')} {ep.get('ep_label','')}")
+    yt_title = (ep.get('yt_title') or ep.get('title', '')) + (f' ({FW.part_label(ep)})' if FW.part_label(ep) else '') + (' #Shorts' if ep.get('format') == 'reel' else f" | {ep.get('series','')} {ep.get('ep_label','')}")
     if ep.get('format') in ('reel', 'long') and len(yt_title) > 100:
         add(out, 'block', 'C4', f'عنوان يوتيوب {len(yt_title)} حرف — الحد 100')
 

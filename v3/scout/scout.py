@@ -10,6 +10,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'ci'))
 Y = 'https://www.googleapis.com/youtube/v3/'
 LAST, MIN_VIDEOS, MIN_AGE_D, WANT, TOP, MIN_X = 20, 8, 3, 8, 5, 3.0
+MIN_MEDIAN = 1000  # قناة وسيطها أقل من كده: المضاعف بتاعها ضوضاء (6 آلاف مشاهدة بتبان «39×»)
+PER_CHANNEL = 2  # في أعلى 5: علشان النتيجة نمط بين القنوات، مش قناة واحدة
 NOW = dt.datetime.now(dt.timezone.utc)
 KW = dt.timezone(dt.timedelta(hours=3))
 
@@ -54,17 +56,23 @@ def channel(c, api):
                      'views': int(v['statistics']['viewCount']), 'comments': int(v['statistics'].get('commentCount', 0) or 0)})
     base = {'title': it['snippet']['title'], 'url': 'https://www.youtube.com/channel/' + it['id'], 'lang': c['lang'], 'subs': int(it['statistics'].get('subscriberCount', 0))}
     r = rank(vids)
-    return {**base, **r} if r else {**base, 'error': f'أقل من {MIN_VIDEOS} فيديوهات صالحة'}
+    if not r:
+        return {**base, 'error': f'أقل من {MIN_VIDEOS} فيديوهات صالحة'}
+    if r['median'] < MIN_MEDIAN:
+        return {**base, 'error': f"وسيط القناة {r['median']:.0f} مشاهدة (أقل من {MIN_MEDIAN})"}
+    return {**base, **r}
 
 
 def hook_text(url):
     """أول 15 ثانية من الترجمة العامة. فشل yt-dlp (يوتيوب بيرفض سيرفرات السحابة أحياناً) = None."""
     with tempfile.TemporaryDirectory() as d:
         try:
-            subprocess.run(['yt-dlp', '-q', '--skip-download', '--write-subs', '--write-auto-subs', '--sub-langs', 'ar.*,en.*', '--sub-format', 'json3',
+            r = subprocess.run(['yt-dlp', '-q', '--skip-download', '--write-subs', '--write-auto-subs', '--sub-langs', 'ar.*,en.*', '--sub-format', 'json3',
                             '-o', d + '/%(id)s', url], capture_output=True, text=True, timeout=90)
         except (OSError, subprocess.TimeoutExpired):
             return None
+        if r.returncode:
+            print('yt-dlp:', r.stderr.strip()[-200:])
         for f in sorted(pathlib.Path(d).glob('*.json3')):
             ev = json.loads(f.read_text()).get('events', [])
             t = ''.join(s.get('utf8', '') for x in ev if x.get('tStartMs', 0) < 15000 for s in x.get('segs', []))
@@ -86,11 +94,15 @@ def main():
             r = {'error': str(e)[:200]}
         (dropped if r.get('error') else used)[key] = r
     pool = sorted(({**v, 'channel': r['title'], 'channel_median': r['median']} for r in used.values() for v in r['videos']), key=lambda v: -v['x'])
-    top = [v for v in pool if v['x'] >= MIN_X][:TOP]
+    top, seen = [], {}
+    for v in pool:
+        if v['x'] >= MIN_X and len(top) < TOP and seen.get(v['channel'], 0) < PER_CHANNEL:
+            top.append(v); seen[v['channel']] = seen.get(v['channel'], 0) + 1
+    ids = {v['id'] for v in top}
     for v in top:
         v['hook'] = hook_text(v['url'])
     out = {'taken_utc': NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), 'rule': f'x = views / channel median; last {LAST}, age >= {MIN_AGE_D}d, >= {MIN_VIDEOS} videos',
-           'channels': {k: {a: b for a, b in r.items() if a != 'videos'} for k, r in used.items()}, 'dropped': dropped, 'top': top, 'runners_up': pool[len(top):len(top) + 15]}
+           'channels': {k: {a: b for a, b in r.items() if a != 'videos'} for k, r in used.items()}, 'dropped': dropped, 'top': top, 'runners_up': [v for v in pool if v['id'] not in ids][:20]}
     p = ROOT / 'متابعة/الفريق_v3' / f'كشاف_{NOW.astimezone(KW):%Y-%m-%d}.json'; p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
     print(p, 'channels', len(used), 'dropped', list(dropped))
