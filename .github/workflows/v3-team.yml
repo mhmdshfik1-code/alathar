@@ -1,0 +1,45 @@
+# «الفريق v3» (ARCHITECTURE §16): الكشّاف كل خميس، ومحلل الاحتفاظ كل جمعة. قراية بس من يوتيوب، ومابينشرش حاجة.
+# التحليل واختيار «تصليح الأسبوع» بتعملهم مهام Claude المجدولة بعد الأرقام.
+name: الفريق v3
+on:
+  schedule:
+    - cron: '20 9 * * 4'   # الخميس 12:20 الكويت: الكشّاف
+    - cron: '35 5 * * 5'   # الجمعة 08:35 الكويت: المحلل (قبل مهمة «النجاح يتعاد» 10:10)
+  workflow_dispatch:
+    inputs:
+      job: { type: choice, options: [all, scout, analyst], default: all, description: الشغلانة }
+  push:
+    branches: ['claude/**']
+    paths: ['v3/RUN']
+permissions:
+  contents: write
+concurrency: { group: v3-team, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ATHAR_VAULT_KEY: ${{ secrets.ATHAR_VAULT_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with: { ref: claude/project-thread-ppa23u, path: _v2 }
+      - name: الكشّاف
+        if: github.event.schedule != '35 5 * * 5' && (inputs.job || 'all') != 'analyst'
+        run: |
+          pip install -q yt-dlp
+          python3 v3/scout/scout.py
+      - name: محلل الاحتفاظ
+        if: github.event.schedule != '20 9 * * 4' && (inputs.job || 'all') != 'scout'
+        run: |
+          python3 v3/analyst/retention.py
+          python3 v3/analyst/kpi.py _v2/v2/measure/snapshots --from 2026-12-16 --to 2026-12-30 > متابعة/الفريق_v3/مؤشرات_قبل.json
+          python3 v3/analyst/kpi.py _v2/v2/measure/snapshots --from 2026-12-30 --to 2027-01-13 > متابعة/الفريق_v3/مؤشرات_بعد.json
+      - name: حفظ النتيجة
+        run: |
+          git config user.name athar-bot; git config user.email athar-bot@users.noreply.github.com
+          git add متابعة/الفريق_v3
+          ! grep -rlE 'EAA[A-Za-z0-9]{20}|access_token=|ya29\.|AIza[A-Za-z0-9_-]{20}' متابعة/الفريق_v3 || { echo 'token-like text found, not committing'; exit 1; }
+          git commit -m "الفريق v3: أرقام $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin HEAD:"$GITHUB_REF_NAME" && break; sleep 5; done
