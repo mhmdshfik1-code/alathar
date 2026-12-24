@@ -15,6 +15,7 @@ LAST_PART = ('تَابِعِ الْأَثَرَ، لِتَصِلَكَ الْح�
 
 ORD = {1: 'الأول', 2: 'الثاني', 3: 'الثالث'}
 CAPTION_DEFAULT = '🔔 تابِع «الأثر» ليصلك الحديث القادم، واحفظه وانشره لمن تحب.'
+CAPTION_V3 = '🔔 تابِع «الأثر» ليصلك الحديث القادم.'  # الفريق v3 (§16): طلب واحد بس في الريل = المتابعة
 CAPTION_NEXT = '⏭️ الجزء الثاني ينزل بعده على «الأثر» — تابِعنا حتى لا يفوتك.'
 CAPTION_PREV = '⏮️ هذا هو الجزء {n} — والجزء الأول منشور على «الأثر». تابِعنا ليصلك القادم.'
 
@@ -40,7 +41,7 @@ def caption_line(ep):
         return CAPTION_NEXT
     if p and p['n'] > 1:
         return CAPTION_PREV.format(n=ORD.get(p['n'], str(p['n'])))
-    return CAPTION_DEFAULT
+    return CAPTION_V3 if ep.get('engine') == 'v3' else CAPTION_DEFAULT
 
 
 def part_label(ep):

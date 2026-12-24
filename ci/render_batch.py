@@ -7,6 +7,7 @@ import argparse, json, pathlib, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TOOLS = ROOT / 'production' / 'tools'
+ENGINE_V3 = ROOT / 'v2' / 'production'  # 🔒 v3 (2026-12-25، §16): أول كلمة قبل الثانية 1 ومن غير ذيل صامت — لريلز "engine": "v3"
 
 
 def run(*a):
@@ -62,9 +63,12 @@ def render_one(ep, fmt, p, out, timing):
         elif fmt == 'carousel':
             timing[ep['id']] = run(TOOLS / 'cine_still.py', 'carousel', p.resolve(), out.resolve())
         else:
-            timing[ep['id']] = run(TOOLS / 'cinema.py', p.resolve(), out.resolve())
+            v3 = fmt == 'reel' and ep.get('engine') == 'v3'
+            timing[ep['id']] = run(ENGINE_V3 / 'cinema_v2.py' if v3 else TOOLS / 'cinema.py', p.resolve(), out.resolve())
             if fmt == 'reel':  # 🔒 كافر احترافي لكل ريل (طلب محمد 2026-11-29)
                 run(TOOLS / 'cine_still.py', 'cover', p.resolve(), out.resolve())
+                if v3:
+                    run(ENGINE_V3 / 'cover_v2.py', (out / f"{ep['id']}-cover.jpg").resolve())  # تباين الكافر
             if fmt == 'long':
                 timing[ep['id'] + '-thumb'] = run(TOOLS / 'cine_still.py', 'thumb', p.resolve(), out.resolve())
 

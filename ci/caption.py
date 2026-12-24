@@ -43,6 +43,8 @@ def caption(ep, pdf_url=None, credits=None, extra=None):
     if FW.part_label(ep):
         title = f'({FW.part_label(ep)}) {title}'
     lines = [title, '']
+    if ep.get('engine') == 'v3':  # مسؤول الواجهة (§16): أول سطرين بكلام البحث
+        lines = [*ep['search_lines'], '', title, '']
     if ep.get('format') == 'carousel' and ep.get('lesson'):
         lines += [ep['lesson'], '']
     for h in hs:
@@ -50,6 +52,9 @@ def caption(ep, pdf_url=None, credits=None, extra=None):
         lines.append(f"📜 {h['book']} · رقم {h['number']} · {who} — الحكم: {h['grade']} ({h['graded_by']})")
         lines.append(f"🔗 {h.get('dorar_url') or h['source_url']}")
         lines.append(f"✅ تاريخ التحقق: {h['verified_on']}")
+        s = h.get('sharh') or {}
+        if ep.get('engine') == 'v3' and s.get('url'):  # الهدية من غير ما نطلب كومنت (سياسة Meta عن comment baiting، §16)
+            lines.append(f"🎁 هديتك — شرح الحديث كاملاً: {s['book']}، ج{s['juz']} ص{s['page']}\n{s['url']}")
     if pdf_url:
         lines += ['', f'📄 التخريج الكامل (PDF): {pdf_url}']
     if credits:

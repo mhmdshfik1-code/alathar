@@ -82,10 +82,15 @@ def walk_keys(o):
             yield from walk_keys(v)
 
 
+def shown_v3(ep):
+    """نصوص مسؤول الواجهة (الفريق v3، §16) اللي بتظهر للناس: لازم تعدّي نفس المراجعات."""
+    return [ep.get(k) or '' for k in ('hook', 'yt_title', 'yt_title_alt', 'cover_text')] + list(ep.get('search_lines') or [])
+
+
 def episode_script(ep, by_id, hist):
     """سكربت نصي للحلقة بصيغة check_script: السرد برّه، ونص البنك جوه [[HADITH]]."""
     out = [ep.get('title', ''), ep.get('series', ''), (ep.get('thumbnail') or {}).get('title', ''),
-           (ep.get('thumbnail') or {}).get('accent', ''), ep.get('caption', '')]
+           (ep.get('thumbnail') or {}).get('accent', ''), ep.get('caption', ''), *shown_v3(ep)]
     for s in ep.get('segments', []):
         t = s.get('type')
         if t in ('narration', 'title'):
@@ -139,7 +144,7 @@ def review(ep, bank, by_id, hist, rules):
             elif hist[s['id']].get('hold'):
                 r['hadith'].append(f"{s['id']}: الرواية موقوفة ({hist[s['id']].get('hold_reason') or 'hold'})")
     narr = '\n'.join((s.get('text') or '') for s in segs if s.get('type') == 'narration')
-    narr_all = '\n'.join([narr, ep.get('title', ''), ep.get('caption', '')])
+    narr_all = '\n'.join([narr, ep.get('title', ''), ep.get('caption', ''), *shown_v3(ep)])
     r['hadith'] += [f'السرد: {e}' for e in match_check(bank, narr_all)]
     # ===== 2) العقيدة والضوابط =====
     types = [s.get('type') for s in segs]
