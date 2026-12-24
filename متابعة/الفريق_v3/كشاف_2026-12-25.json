@@ -1,5 +1,5 @@
 {
- "taken_utc": "2026-12-24T22:53:49Z",
+ "taken_utc": "2026-12-24T23:35:28Z",
  "rule": "x = views / channel median; last 20, age >= 3d, >= 8 videos",
  "channels": {
   "@towardseternity": {
@@ -7,7 +7,7 @@
    "url": "https://www.youtube.com/channel/UCPubBVDCzu7IWWnitlkEsNw",
    "lang": "en",
    "subs": 4180000,
-   "median": 14863.0,
+   "median": 14863.5,
    "n": 20
   },
   "@themercifulservant": {
@@ -15,7 +15,7 @@
    "url": "https://www.youtube.com/channel/UCHGAqdQBKTVON_FUCIYCh3Q",
    "lang": "en",
    "subs": 4730000,
-   "median": 22134.0,
+   "median": 22135.0,
    "n": 18
   },
   "@FreeQuranEducation": {
@@ -23,7 +23,7 @@
    "url": "https://www.youtube.com/channel/UCNdUFOtzSx3FS71pHkQLxhQ",
    "lang": "en",
    "subs": 2150000,
-   "median": 6740,
+   "median": 6745,
    "n": 15
   },
   "UCj-ltBCipvZOk5rjnPGyoaw": {
@@ -39,7 +39,7 @@
    "url": "https://www.youtube.com/channel/UCbXZOJeuTomghxLMa10x8rw",
    "lang": "ar",
    "subs": 1230000,
-   "median": 49166.0,
+   "median": 49241.5,
    "n": 18
   },
   "UCV7-yd_N-G__iD7FiMYB6Ig": {
@@ -63,7 +63,7 @@
    "url": "https://www.youtube.com/channel/UCT6Y5JJPKe_JDMivpKgVXew",
    "lang": "en",
    "subs": 1530000,
-   "median": 1705572.5,
+   "median": 1705574.0,
    "n": 20
   }
  },
@@ -88,12 +88,12 @@
    "age_d": 30.5,
    "sec": 20,
    "short": true,
-   "views": 15457070,
+   "views": 15461977,
    "comments": 155,
-   "x": 1039.97,
-   "x_same_format": 1220.99,
+   "x": 1040.26,
+   "x_same_format": 1221.37,
    "channel": "Towards Eternity",
-   "channel_median": 14863.0,
+   "channel_median": 14863.5,
    "hook": null
   },
   {
@@ -101,15 +101,15 @@
    "url": "https://www.youtube.com/watch?v=SqWbc9NB8kg",
    "title": "I Searched the Bible for Prophet Muhammad! - The Forgotten Jesus | Ep. 4",
    "published": "2026-11-17",
-   "age_d": 37.4,
+   "age_d": 37.5,
    "sec": 1850,
    "short": false,
-   "views": 1027727,
+   "views": 1027921,
    "comments": 1822,
-   "x": 69.15,
+   "x": 69.16,
    "x_same_format": null,
    "channel": "Towards Eternity",
-   "channel_median": 14863.0,
+   "channel_median": 14863.5,
    "hook": null
   },
   {
@@ -152,7 +152,7 @@
    "age_d": 1513.4,
    "sec": 733,
    "short": false,
-   "views": 27005,
+   "views": 27007,
    "comments": 62,
    "x": 15.02,
    "x_same_format": 2.53,
@@ -170,12 +170,12 @@
    "age_d": 19.4,
    "sec": 1271,
    "short": false,
-   "views": 911845,
-   "comments": 967,
-   "x": 61.35,
+   "views": 912691,
+   "comments": 968,
+   "x": 61.4,
    "x_same_format": null,
    "channel": "Towards Eternity",
-   "channel_median": 14863.0
+   "channel_median": 14863.5
   },
   {
    "id": "7cvjzoJ33eE",
@@ -185,12 +185,12 @@
    "age_d": 26.4,
    "sec": 469,
    "short": false,
-   "views": 560162,
+   "views": 560295,
    "comments": 450,
-   "x": 37.69,
+   "x": 37.7,
    "x_same_format": null,
    "channel": "Towards Eternity",
-   "channel_median": 14863.0
+   "channel_median": 14863.5
   },
   {
    "id": "TXARkw0Xdrs",
@@ -200,12 +200,12 @@
    "age_d": 5.4,
    "sec": 1386,
    "short": false,
-   "views": 370051,
-   "comments": 692,
-   "x": 24.9,
+   "views": 370501,
+   "comments": 693,
+   "x": 24.93,
    "x_same_format": null,
    "channel": "Towards Eternity",
-   "channel_median": 14863.0
+   "channel_median": 14863.5
   },
   {
    "id": "VuvkjYrhI1c",
@@ -215,27 +215,27 @@
    "age_d": 26.3,
    "sec": 57,
    "short": true,
-   "views": 285468,
+   "views": 285485,
    "comments": 301,
    "x": 19.21,
    "x_same_format": 22.55,
    "channel": "Towards Eternity",
-   "channel_median": 14863.0
+   "channel_median": 14863.5
   },
   {
    "id": "jpAphcaVJIs",
    "url": "https://www.youtube.com/watch?v=jpAphcaVJIs",
    "title": "13. The Assyrians - Empire of Iron",
    "published": "2021-10-16",
-   "age_d": 1895.3,
+   "age_d": 1895.4,
    "sec": 11125,
    "short": false,
-   "views": 22413138,
+   "views": 22413190,
    "comments": 6832,
    "x": 13.14,
    "x_same_format": 11.2,
    "channel": "Fall of Civilizations",
-   "channel_median": 1705572.5
+   "channel_median": 1705574.0
   },
   {
    "id": "yI7eRzNAkL0",
@@ -260,12 +260,12 @@
    "age_d": 968.3,
    "sec": 14293,
    "short": false,
-   "views": 15230180,
+   "views": 15230254,
    "comments": 5996,
    "x": 8.93,
    "x_same_format": 7.61,
    "channel": "Fall of Civilizations",
-   "channel_median": 1705572.5
+   "channel_median": 1705574.0
   },
   {
    "id": "aqYhMxyrl3g",
@@ -275,12 +275,12 @@
    "age_d": 16.3,
    "sec": 1008,
    "short": false,
-   "views": 424060,
+   "views": 424484,
    "comments": 531,
-   "x": 8.63,
-   "x_same_format": 8.63,
+   "x": 8.62,
+   "x_same_format": 8.62,
    "channel": "أسطُر",
-   "channel_median": 49166.0
+   "channel_median": 49241.5
   },
   {
    "id": "mpc0qYXjFfE",
@@ -317,15 +317,15 @@
    "url": "https://www.youtube.com/watch?v=6dbdVhVSat8",
    "title": "17. Carthage - Empire of the Phoenicians",
    "published": "2023-06-18",
-   "age_d": 1285.2,
+   "age_d": 1285.3,
    "sec": 13144,
    "short": false,
-   "views": 12846215,
+   "views": 12846284,
    "comments": 3954,
    "x": 7.53,
    "x_same_format": 6.42,
    "channel": "Fall of Civilizations",
-   "channel_median": 1705572.5
+   "channel_median": 1705574.0
   },
   {
    "id": "0S6OiiRvAZk",
@@ -335,7 +335,7 @@
    "age_d": 18.4,
    "sec": 3428,
    "short": false,
-   "views": 457382,
+   "views": 457673,
    "comments": 281,
    "x": 7.35,
    "x_same_format": 1.6,
@@ -350,7 +350,7 @@
    "age_d": 14.4,
    "sec": 1183,
    "short": false,
-   "views": 414137,
+   "views": 414257,
    "comments": 528,
    "x": 6.65,
    "x_same_format": 1.45,
@@ -362,30 +362,30 @@
    "url": "https://www.youtube.com/watch?v=h3I72BVA9BQ",
    "title": "Don't Just Guess!",
    "published": "2026-12-12",
-   "age_d": 12.5,
+   "age_d": 12.6,
    "sec": 12,
    "short": true,
    "views": 42018,
    "comments": 28,
    "x": 6.23,
-   "x_same_format": 6.16,
+   "x_same_format": 6.15,
    "channel": "FreeQuranEducation",
-   "channel_median": 6740
+   "channel_median": 6745
   },
   {
    "id": "coI2qw9aiG4",
    "url": "https://www.youtube.com/watch?v=coI2qw9aiG4",
    "title": "I'm Best Muslim - Forgotten Sunnah #4 - Not All Heroes Wear Capes",
    "published": "2026-12-18",
-   "age_d": 6.5,
+   "age_d": 6.6,
    "sec": 375,
    "short": false,
-   "views": 38525,
+   "views": 38584,
    "comments": 24,
    "x": 5.72,
    "x_same_format": null,
    "channel": "FreeQuranEducation",
-   "channel_median": 6740
+   "channel_median": 6745
   },
   {
    "id": "uFOj7KOjXEk",
@@ -395,7 +395,7 @@
    "age_d": 9.4,
    "sec": 1127,
    "short": false,
-   "views": 334276,
+   "views": 334458,
    "comments": 353,
    "x": 5.37,
    "x_same_format": 1.17,
@@ -410,9 +410,9 @@
    "age_d": 4.4,
    "sec": 3797,
    "short": false,
-   "views": 310081,
-   "comments": 371,
-   "x": 4.98,
+   "views": 311224,
+   "comments": 372,
+   "x": 5.0,
    "x_same_format": 1.09,
    "channel": "Kings and Generals",
    "channel_median": 62250
@@ -430,7 +430,7 @@
    "x": 4.83,
    "x_same_format": 4.12,
    "channel": "Fall of Civilizations",
-   "channel_median": 1705572.5
+   "channel_median": 1705574.0
   },
   {
    "id": "NyuLoq9Dr_A",
