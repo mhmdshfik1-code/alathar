@@ -68,7 +68,8 @@ def run(plat):
         if dry: print('DRY facebook', k); return 0
         import meta
         if 'facebook' in meta.paused(): print('facebook: متوقف مؤقتاً (pause.json)'); return 0
-        url = meta.fb_reel(mp4, caption_v2(ep), cover=cov if cov.exists() else None)
+        # 24/12: غلاف cover_v2 طلع مكسّر (بقع حمرا وصفرا) → من غير غلاف، وفيسبوك ياخد فريم من الفيديو.
+        url = meta.fb_reel(mp4, caption_v2(ep), cover=None)
         st['facebook'][k] = {'url': url, 'at': now.astimezone(KW).isoformat(timespec='minutes')}
     STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1)); print(plat, k, st[plat][k]['url'])
     return 0
