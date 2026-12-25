@@ -12,6 +12,7 @@ dur={}
 for p in dd['posts']:
     if p.get('duration'): dur[p['cid']]=iso(p['duration'])
 def strip(s): return re.sub(r'[\u064B-\u0652\u0670]','',s or '')
+variants={v['file'] for f in glob.glob('batch/archive/*/plan.json') for v in json.load(open(f)).get('variants_done') or []}  # نسخ «النجاح يتعاد»
 rows=[]
 for r in d['ranked']:
     m=meta_of(r['cid']); e=json.load(open(m['file']))
@@ -20,9 +21,10 @@ for r in d['ranked']:
     rows.append(dict(cid=r['cid'],score=r['score'],hook=hook,last=last,history='history' in kinds,
       count=bool(re.search(r'ثلاث|ستة|ست |سبع|أربع|خمس|اثن|واحد|خطة',hook)),
       q='؟' in hook, rewaya=hook.find('رواية تاريخية')>=0,
-      ling=bool(re.search(r'في معنى|هو شدة',last)),
+      ling=bool(re.search(r'معنى|أي[: ،]|أي |جمع |القصبة|هوامها|أصل الخلة|أولاد العلات|هي معقد',re.split('والدرس|والعبرة',last)[0])),
       action=bool(re.search(r'هذا الأسبوع|اليوم|في وقتها|فلا تؤجل|أصلح|تواضع|تعلم|صل ',last)),
-      isnad=bool(re.search(r' عن [^ ]+ أن|نقل عبد',last)),
+      isnad=bool(re.search(r'نقل \S+( \S+)? عن|وعن قتادة',last)), other='رواية' in last, mathal='مثل' in hook, part=bool(e.get('part')),
+      variant=(r['cid'] in variants),
       dur=dur.get(r['cid']), fb=pub['facebook'].get(r['cid'],{}).get('at'), yt=pub['youtube'].get(r['cid'],{}).get('at')))
 json.dump(rows,open('/tmp/success_rows.json','w'),ensure_ascii=False,indent=1)
 def tab(name,f):
@@ -35,5 +37,11 @@ tab('هوك بيعلن «رواية تاريخية»',lambda x:x['rewaya'])
 tab('هوك بينتهي بسؤال «؟»',lambda x:x['q'])
 tab('سطر الشرح تعريف لغوي لكلمة',lambda x:x['ling'])
 tab('ختام فيه فعل صغير محدد',lambda x:x['action'])
+tab('شرح فيه نقل عن ناقل («نقل فلان عن فلان»)',lambda x:x['isnad'])
+tab('شرح بيذكر رواية تانية للحديث',lambda x:x['other'])
+tab('هوك فيه مَثَل نبوي',lambda x:x['mathal'])
+tab('جزء من سلسلة «جزء 1/2»',lambda x:x['part'])
+tab('نسخة من طابور «النجاح يتعاد»',lambda x:x['variant'])
+tab('نزل فيسبوك 06:00–08:59 الكويت',lambda x:6<=int((x['fb'] or 'T00')[11:13])<9)
 tab('نزل فيسبوك 12:00–17:59 الكويت',lambda x:12<=int((x['fb'] or 'T00')[11:13])<18)
 for x in rows: print(x['cid'],round(x['score'],2),x['count'],x['history'],x['q'],x['ling'],x['action'],x['dur'],x['fb'],x['yt'],x['hook'][:50])
