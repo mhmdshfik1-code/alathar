@@ -1,24 +1,24 @@
 {
  "from": "2026-12-16",
  "to": "2026-12-30",
- "snapshots": 39,
+ "snapshots": 40,
  "youtube": {
-  "reels": 48,
+  "reels": 51,
   "followers": [
    21,
    26
   ],
-  "followers_per_10_reels": 1.04,
-  "median_views_72h_plus": 8.0,
+  "followers_per_10_reels": 0.98,
+  "median_views_72h_plus": 7.5,
   "comments": 0
  },
  "facebook": {
-  "reels": 47,
+  "reels": 51,
   "followers": [
    50,
-   82
+   84
   ],
-  "followers_per_10_reels": 6.81,
+  "followers_per_10_reels": 6.67,
   "median_views_72h_plus": 217,
   "comments": null
  }
