@@ -1,19 +1,19 @@
 {
  "date": "2026-12-25",
- "taken_utc": "2026-12-25T07:11:26Z",
+ "taken_utc": "2026-12-25T12:18:43Z",
  "window_utc": [
-  "2026-12-11T07:11",
-  "2026-12-22T07:11"
+  "2026-12-11T12:18",
+  "2026-12-22T12:18"
  ],
  "days_publishing": 27,
  "baseline_only": false,
  "avg_views": 238.0,
  "median_views": 225,
- "n_posts": 119,
+ "n_posts": 121,
  "n_failed": 9,
- "n_content_scored": 50,
+ "n_content_scored": 51,
  "n_ranked": 35,
- "n_excluded_small": 16,
+ "n_excluded_small": 17,
  "small_posts": [
   "R-2026-12-15-4@facebook=0",
   "R-2026-12-16-2@facebook=16",
@@ -30,11 +30,12 @@
   "L-S1-E04@youtube=1",
   "R-2026-12-21-1@youtube=0",
   "R-2026-12-20-5@youtube=0",
-  "R-2026-12-22-2@youtube=2"
+  "R-2026-12-22-2@youtube=2",
+  "R-2026-12-22-5@youtube=1"
  ],
  "platform_avg_views": {
-  "facebook": 217.5,
-  "youtube": 24.4
+  "facebook": 217.9,
+  "youtube": 24.0
  },
  "pool": "facebook+youtube",
  "outside_pool": [
@@ -49,6 +50,7 @@
   "R-2026-12-20-5",
   "R-2026-12-22-2",
   "R-2026-12-22-5",
+  "R-2026-12-23-2",
   "L-S2-E03",
   "L-S5-E01",
   "R-2026-12-15-4",
@@ -68,13 +70,13 @@
  "interactions_total": {
   "shares": 3,
   "comments": 0,
-  "likes": 202
+  "likes": 204
  },
  "platforms": {
   "facebook": {
-   "posts": 49,
-   "with_views": 49,
-   "views": 10656,
+   "posts": 50,
+   "with_views": 50,
+   "views": 10893,
    "zero": 1,
    "not_public": 0
   },
@@ -86,9 +88,9 @@
    "not_public": 0
   },
   "youtube": {
-   "posts": 52,
-   "with_views": 52,
-   "views": 1268,
+   "posts": 53,
+   "with_views": 53,
+   "views": 1270,
    "zero": 8,
    "not_public": 0
   }
@@ -206,7 +208,7 @@
     "facebook",
     "youtube"
    ],
-   "views": 216,
+   "views": 217,
    "shares": 1,
    "saves": 0,
    "comments": 0,
@@ -222,9 +224,9 @@
     "saves@youtube",
     "shares@youtube"
    ],
-   "base": 20.833333333333332,
+   "base": 20.737327188940093,
    "completion_w": null,
-   "score": 20.833333333333332,
+   "score": 20.737327188940093,
    "small": false,
    "rank": 3,
    "meta": {
@@ -385,8 +387,8 @@
   {
    "rank": 3,
    "cid": "R-2026-12-15-5",
-   "score": 20.833333333333332,
-   "views": 216,
+   "score": 20.737327188940093,
+   "views": 217,
    "shares": 1,
    "comments": 0,
    "likes": 3,
