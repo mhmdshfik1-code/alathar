@@ -8,9 +8,6 @@ on:
   workflow_dispatch:
     inputs:
       job: { type: choice, options: [all, scout, analyst], default: all, description: الشغلانة }
-  push:
-    branches: ['claude/**']
-    paths: ['v3/RUN']
 permissions:
   contents: write
 concurrency: { group: v3-team, cancel-in-progress: false }
