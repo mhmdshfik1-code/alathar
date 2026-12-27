@@ -208,12 +208,19 @@ IG_REELS_PAUSED = True
 # 🔒 قرار محمد 2026-12-24 (الفريق v3، §16): يوتيوب شورت واحد في اليوم لمدة 14 يوم = أحسن واحد بدرجة المراجع (≥ 8.5).
 # الطويل وباقي المنصات زي ما هم. الرجوع للكمية القديمة = تفضّي القايمة: YT_ONE_A_DAY = []
 YT_ONE_A_DAY = [('2026-12-30', '2027-01-13')]  # [من، لحد) بتوقيت الكويت
+# 🔒 قرار محمد 2026-12-27 (كارت): فيسبوك ريلين في اليوم لحد ميعاد إعادة الأحاديث (22/1)، علشان البنك يكفي.
+# الرجوع للكمية القديمة = تفضّي القايمة: FB_TWO_A_DAY = []
+FB_TWO_A_DAY, FB_TWO_GAP = [('2026-12-30', '2027-01-22')], dt.timedelta(hours=9)  # [من، لحد) بتوقيت الكويت
 # ريلز المونتاج الجديد ("engine": "v3") ماتنزلش قبل ما تجربة v2 تخلص، علشان المقارنة ماتبوظش
 V3_START = dt.datetime(2026, 12, 30, tzinfo=KW)
 
 
+def in_window(now, windows):
+    return any(a <= now.astimezone(KW).strftime('%Y-%m-%d') < b for a, b in windows)
+
+
 def yt_best_only(now):
-    return any(a <= now.astimezone(KW).strftime('%Y-%m-%d') < b for a, b in YT_ONE_A_DAY)
+    return in_window(now, YT_ONE_A_DAY)
 
 
 def pick_best(left, ready, done, part_of):
@@ -229,6 +236,8 @@ def pick_best(left, ready, done, part_of):
 def limits(plat, now):
     if plat == 'youtube' and yt_best_only(now):
         return 1, MIN_GAP
+    if plat == 'facebook' and in_window(now, FB_TWO_A_DAY):
+        return 2, FB_TWO_GAP
     if plat == 'instagram' and IG_REELS_PAUSED:
         return 0, IG_MIN_GAP
     if plat == 'instagram' and now < IG_SLOW_UNTIL:

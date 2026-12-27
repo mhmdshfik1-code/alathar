@@ -40,6 +40,13 @@ assert run('2026-12-30', one)[0] == []                                    # وا
 assert run('2026-12-31', one)[0] == ['R-2026-12-28-4']
 two = {'youtube': {k: {'at': '2026-12-30T06:00+03:00'} for k in ('R-2026-12-28-5', 'R-2026-12-28-4')}}
 assert run('2026-12-31', two)[0] == []                                    # مفيش 8.5 = مفيش نشر
+fb = lambda *at: {'facebook': {f'R-2026-12-2{5 + n}-1': {'at': t + '+03:00'} for n, t in enumerate(at)}}
+assert len(run('2026-12-29', fb('2026-12-29T09:00'))[1]) == 2                       # قبل 30/12: 5 في اليوم زي ما هي
+assert len(run('2026-12-30', fb('2026-12-30T01:00'))[1]) == 2                       # التاني بعد 9 ساعات
+assert len(run('2026-12-30', fb('2026-12-30T06:00'))[1]) == 1
+assert len(run('2026-12-30', fb('2026-12-30T00:10', '2026-12-30T00:40'))[1]) == 2   # الحد 2
+assert P.limits('facebook', dt.datetime.fromisoformat('2027-01-21T23:00+03:00'))[0] == 2
+assert P.limits('facebook', dt.datetime.fromisoformat('2027-01-22T00:10+03:00'))[0] == 5
 P.YT_ONE_A_DAY = []
 assert run('2026-12-30', {})[0] == ['R-2026-12-25-1']                    # سطر واحد يرجّع القديم
 print('ok')
