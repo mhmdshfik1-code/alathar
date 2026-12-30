@@ -15,7 +15,11 @@ from score import score as score_v2, TASHKEEL, MIN  # noqa: E402
 
 ASK = re.compile(r'(احفظ|انشر|أرسل|ارسل|شارك|تابع|علق|اكتب|اشترك|التعليقات)')
 IDEAL = {'first_word_at': 0.8, 'duration': 55, 'silence_share': 0.2, 'text_holds': [1.2], 'silent_tail': 0.9, 'cover': {'text_ratio': 10}}
-LIMITS = {'first_word_at': 1.0, 'silent_tail': 1.5}  # تصليح الأسبوع 25/12: مش بيتعوّض بدرجات تانية
+# حدود مابتتعوّضش بدرجات تانية. 25/12: أول كلمة والذيل. 30/12: الصوت من أول فريم، والصمت تلت الريل بالكتير (R-V3-P1 كان عدّى بـ 8.5 ونصه صمت)
+LIMITS = {'first_word_at': 1.0, 'silent_tail': 1.5, 'voice_start': 0.4, 'silence_share': 0.35}
+MIN_FRAME_TEXT = 0.01  # أول فريم لازم يبقى فيه كلام كبير مقري، مش شاشة سودا
+MAX_HOOK = 10          # كلمات أول جملة
+CPS = 18               # سرعة الحديث المكتوب في صمت (v2/production/cinema_v2.py READ_CPS_V3)
 SAME_OPENING = 5  # سياسة يوتيوب عن المحتوى المكرر: 5 ورا بعض مايبقوش بنفس الافتتاح
 STOP = {'في', 'من', 'على', 'عن', 'الى', 'يا', 'لا', 'ما', 'هل', 'ثم', 'او', 'هو', 'هي'}
 
@@ -60,9 +64,24 @@ def score(ep, metrics, timeline=None):
     pk.update(got=pk['of'] if tr >= 7 else 0, note=f'تباين الكتابة {tr}')
     tot = round(sum(x['got'] for g in r['detail'].values() for x in g.values()), 2)
     bad = paperwork(ep)
-    bad += [f'{k} = {metrics[k]} ث (الحد {v})' for k, v in LIMITS.items() if (metrics.get(k) or 0) > v]
+    bad += [f'{k} = {metrics[k]} (الحد {v})' for k, v in LIMITS.items() if (metrics.get(k) or 0) > v]
+    if metrics.get('first_frame_text', 1) < MIN_FRAME_TEXT:
+        bad.append('أول فريم من غير كلام مقري')
+    n = len(re.split(r'(?<=[.؟!])\s', (ep.get('hook') or '').strip())[0].split())
+    if n > MAX_HOOK:
+        bad.append(f'أول جملة في الهوك {n} كلمة (الحد {MAX_HOOK})')
     lost = {k: x['note'] or '-' for g in r['detail'].values() for k, x in g.items() if x['got'] < x['of']}
     return {'id': ep['id'], 'score': tot, 'pass': tot >= MIN and not bad, 'min': MIN, 'reject': bad, 'lost': lost}
+
+
+def silence_estimate(ep):
+    """تقدير نسبة الصمت قبل الرندر على أسوأ حالة (الحديث مكتوب في صمت). السرد 0.075 ث للحرف المشكول من ريلز 28/12."""
+    load = lambda f: json.loads((ROOT / 'bank' / f).read_text(encoding='utf-8'))
+    bank = {h['id']: h for h in load('hadith.json') + load('history.json')['items']}
+    segs = ep.get('segments', [])
+    quiet = sum(len(bank[s['id']]['text']) / CPS + 1.6 for s in segs if s.get('type') in ('hadith', 'history')) + 2
+    talk = sum(len(s.get('text', '')) for s in segs if s.get('type') == 'narration') * 0.075 + 4
+    return round(quiet / (quiet + talk), 2)
 
 
 def opening(ep):
@@ -91,7 +110,7 @@ def main():
     for ep in eps:
         k = ep['id']
         if a.text:
-            r = score(ep, IDEAL)
+            r = score(ep, {**IDEAL, 'silence_share': max(0.2, silence_estimate(ep))})
         elif k not in qa:
             continue  # مااترندرش
         else:

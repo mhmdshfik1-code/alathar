@@ -305,6 +305,12 @@ def media_checks(ep, out, folder, subs, pron, by_id, hist, metrics):  # noqa: C9
     # أول كلمة
     first_voice = sil[0][1] if sil and sil[0][0] <= 0.05 else 0.0
     metrics['first_word_at'] = round(first_voice, 1)
+    if ep.get('engine') == 'v3':  # §16: الهوك من أول فريم. القياس اللي فوق مابيشوفش سكوت أقل من ثانية
+        head = ff(mp4, '-t', '3', '-vn', '-af', 'silencedetect=noise=-40dB:d=0.1')
+        s0, e0 = re.search(r'silence_start: (-?[\d.]+)', head), re.search(r'silence_end: ([\d.]+)', head)
+        metrics['voice_start'] = round(float(e0.group(1)), 2) if s0 and e0 and float(s0.group(1)) <= 0.05 else 0.0
+        px = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(mp4), '-frames:v', '1', '-vf', 'scale=270:-1', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True).stdout
+        metrics['first_frame_text'] = round(sum(v > 150 for v in px) / max(1, len(px)), 4)  # نسبة الكلام الفاتح في أول فريم
     if fmt == 'reel' and first_voice > 3.0:
         add(out, 'warn', 'E1', f'أول كلمة بتتقال عند الثانية {first_voice:.1f} — الريل بيتحكم عليه في أول 3 ثواني (البسملة + العنوان صامتين)')
     tl = folder / f"{ep['id']}.timeline.json"
