@@ -16,6 +16,8 @@
            الذيل الصامت في الآخر، الكادر الواقف، الشاشة السودا، نسبة الصمت.
   الترجمة: موجودة، مفيش سطر بيلمع أقل من 0.7 ثانية، سرعة القراية.
   الكافر والكابشن: المقاس، الإضاءة، الحجم، إفصاح الذكاء الاصطناعي، التخريج، تاريخ التحقق، اللينك، حد الحروف، دعوة المتابعة.
+  الريل النهائي (2026-12-31): نتيجة ci/final_check.py: جملة ناقصة (R1)، رقم مختلف (R2)، نص الحديث مش زي البنك (R3)،
+           نص متغطي أو برّه الكادر (R4)، مش مقري في الفريمات (R5)، مش داخل من اليمين (R6)، والأداة ماشتغلتش (R0، تحذير بس).
   دعوة المتابعة (2026-12-18): في آخر كل ريل بعد «والله أعلم» (F1) وفي الكابشن (C5).
 """
 import argparse, json, pathlib, re, statistics, subprocess, sys
@@ -433,6 +435,11 @@ def review(ep, folder, by_id, hist, text_only=False):
         pron = voice_checks(ep, out, folder, {'narr': narr_subs})
         media_checks(ep, out, folder, srt, pron, by_id, hist, metrics)
         subtitle_checks(ep, out, srt, metrics)
+        fin = folder / f"{ep['id']}.final.json"  # فحص الريل النهائي بعد المونتاج (ci/final_check.py، 2026-12-31)
+        if fin.exists():
+            fr = json.loads(fin.read_text(encoding='utf-8')); out += fr['notes']; metrics['final'] = fr.get('frames')
+        elif ep['format'] == 'reel':
+            add(out, 'warn', 'R0', 'فحص الريل النهائي ماتعملش (رندر قبل 31/12 أو الفحص وقع)')
         cover_checks(ep, out, folder, metrics)
     elif not text_only:
         carousel_checks(ep, out, folder)
@@ -451,7 +458,7 @@ def main():
         for p in sorted(d.glob('*.json')):
             files.setdefault(p.name, p)
     for p in files.values():
-        if p.name in ('review.json', 'plan.json', 'ledger.json') or p.name.startswith(('qa', 'timing')) or p.name.endswith('.pron.json'):
+        if p.name in ('review.json', 'plan.json', 'ledger.json') or p.name.startswith(('qa', 'timing')) or p.name.endswith(('.pron.json', '.final.json')):
             continue
         ep = json.loads(p.read_text(encoding='utf-8'))
         if not isinstance(ep, dict) or ep.get('format') not in ('reel', 'long', 'carousel', 'question'):

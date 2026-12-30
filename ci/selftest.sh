@@ -33,4 +33,5 @@ echo "== الفريق v3 (§16): خطة يوتيوب + المراجع المست
 python3 v3/tests/test_publish_v3.py
 python3 v3/reviewer/score_v3.py v3/pilot --text >/dev/null
 ! python3 v3/reviewer/score_v3.py v3/pilot/rejected --text >/dev/null || { echo '⛔ المراجع عدّى ريل نصه صمت'; exit 1; }
+echo "== فحص الريل النهائي (7.1)"; python3 ci/tests/test_final_check.py
 echo "كله سليم"

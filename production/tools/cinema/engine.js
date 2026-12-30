@@ -73,4 +73,16 @@ window.frame=function(t){const d=cfg.dur;const z=1+.06*ease(t/d)*(cfg.zoom??1);X
  document.querySelectorAll('.fade').forEach(e=>{e.style.opacity=ease((t-(+e.dataset.at||0))/.8).toFixed(3);});
  // fade للمشهد كله
  const fi=cfg.fin??.35,fo=cfg.fout??.35;const f=Math.min(fi>0?ease(t/fi):1,fo>0?ease((d-t)/fo):1);document.getElementById('cut').style.opacity=((1-f)*(cfg.black?1:.82)).toFixed(3);};
+// كل نص ظاهر في آخر كل جزء من المشهد: مكانه بالبكسل، ومتغطي بنص تاني ولا لأ، وأول كلمة في يمين السطر ولا لأ
+window.layout=function(){const d=cfg.dur,bad=new Set(),text=[];const times=[...document.querySelectorAll('.capg')].map(g=>Math.min(+(g.dataset.r||g.dataset.b),d)-.05);if(!times.length)times.push(d-.05);
+ for(const t of times){window.frame(Math.max(0,t));const bl=new Map();const tw=document.createTreeWalker(document.getElementById('ov'),NodeFilter.SHOW_TEXT);
+  while(tw.nextNode()){const n=tw.currentNode;if(!n.data.trim())continue;let vis=1;for(let e=n.parentElement;e&&e.id!=='ov';e=e.parentElement){const c=getComputedStyle(e);if(c.display==='none')vis=0;vis*=+c.opacity;}if(vis<.1)continue;
+   const box=n.parentElement.closest('div');if(!bl.has(box))bl.set(box,[]);const r=document.createRange();r.selectNodeContents(n);const fs=parseFloat(getComputedStyle(n.parentElement).fontSize);
+   for(const q of r.getClientRects())if(q.width>1){const m=(q.top+q.bottom)/2;bl.get(box).push({l:q.left,r:q.right,t:m-fs*.45,b:m+fs*.45,s:n.data.trim()});}}
+  const L=[...bl.entries()].map(([el,rs])=>({el,rs,s:el.textContent.replace(/\s+/g,' ').trim()}));
+  for(const {el,rs,s} of L){if(!text.includes(s))text.push(s);const q=s.slice(0,40);
+   if(rs.some(r=>r.l<8||r.r>W-8||r.t<8||r.b>H-8))bad.add('نص برّه الكادر: «'+q+'»');
+   const w=[...el.querySelectorAll('.w')].map(x=>x.getBoundingClientRect());if(getComputedStyle(el).direction!=='rtl'||w.some((x,i)=>i&&Math.abs(x.top-w[i-1].top)<5&&x.left>w[i-1].left))bad.add('الكلام مش مترتب من اليمين: «'+q+'»');}
+  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(L[i].rs.some(a=>L[j].rs.some(b=>Math.min(a.r,b.r)-Math.max(a.l,b.l)>4&&Math.min(a.b,b.b)-Math.max(a.t,b.t)>.25*Math.min(a.b-a.t,b.b-b.t))))bad.add('نص متغطي: «'+L[i].s.slice(0,30)+'» مع «'+L[j].s.slice(0,30)+'»');}
+ return {bad:[...bad],text};};
 })();
