@@ -8,7 +8,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import design as D
 import bank_voice as BV
-from voice import synth, duration
+from voice import synth, clean, duration
 from pron_check import check_audio
 from arabic_norm import spoken
 from render import chunks, split_hadith, BANK, HIST
@@ -134,6 +134,7 @@ class Cine:
             tot = sum(len(x) for x in sents); acc = 0; bounds = [0.0]
             for x in sents: acc += len(x); bounds.append(d * acc / tot)
         bounds = [round(x * FPS) / FPS for x in bounds]
+        wav = self.clean(wav)  # بعد الفحص وحساب الوقفات؛ المدة ما بتتغيرش
         scenes = s.get('scenes') or []
         for i, sent in enumerate(sents):  # مشهد واحد متصل لكل جملة، والترجمة بتتغير جواه
             a, b = bounds[i], bounds[i + 1]; last = i == len(sents) - 1
@@ -147,6 +148,11 @@ class Cine:
             opening = self.opening() if i == 0 else ''
             self.clip(name, (b - a) + (0.35 if last else 0), opening + ov_caption_multi(f, groups, s.get('hl', ())), piece, None,
                       fin=0 if opening else .2 if i == 0 else .15, fout=.25 if last else .15, adelay=0, **kw)
+
+    def clean(self, wav):
+        """تنقية صوت الراوي (voice.clean) بعد فحص النطق. ماتتنادهاش على تلاوة."""
+        self.nc = getattr(self, 'nc', 0) + 1
+        return clean(wav, str(self.tmp / f'clean{self.nc}.wav'))
 
     def tighten(self, wav, d):
         """بيتغيّر في مونتاج v3 (v2/production/cinema_v2.py): تقصير الوقفات. هنا الصوت زي ما هو."""
@@ -199,6 +205,7 @@ class Cine:
             elif c: wav, d, rep = None, 0, c[1]
             else: wav, d, rep = self.tts_checked(txt)
             self.pron[s['id']] = rep
+            if rep['decision'] == 'audio': wav = self.clean(wav)
             parts = split_hadith(h['text'], 300 if f == 'reel' else 420); tot = sum(len(p) for p in parts); t0 = 0.0
             for k, p in enumerate(parts):
                 lab = f'{k+1}/{len(parts)}' if len(parts) > 1 else ''
@@ -222,6 +229,7 @@ class Cine:
                 rd, tm = silent_timing(len(r['text']), len(r['text'].split())); wav, d = None, rd - 1.2
                 n = len(r['text'].split())
                 self.reveal.append({'at': round(self.t, 2), 'dur': round(rd, 2), 'hold': round(rd - (tm['t0'] + (tm['t1'] - tm['t0']) * (n - 1) / max(1, n) + tm['stagger']), 2)})
+            if wav: wav = self.clean(wav)
             inner = (f'<div class="panel" style="padding:44px 50px"><div class="tag" style="font-size:30px;margin-bottom:24px">رواية تاريخية — مش حديث</div>'
                      f'<div id="tx" class="hadith" style="font-size:{D._hfont(r["text"], "reel" if f=="reel" else "long")}px">{wspan(r["text"])}</div>'
                      f'<div class="sand" style="font-size:28px;margin-top:22px">{e(r["book"])} · ج{e(str(r["juz"]))} ص{e(str(r["page"]))}</div></div>')
@@ -243,7 +251,7 @@ class Cine:
                      '<div class="rule fade" data-at="1" style="width:420px;margin:30px 0"></div>'
                      f'<div class="sand fade" data-at="1.3" style="font-size:30px;line-height:1.8">{"<br>".join(e(x) for x in src)}</div>'
                      '<div class="fade" data-at="1.8" style="font-size:30px;margin-top:22px;color:#efe6d2">التخريج الكامل في الوصف</div>')
-            self.clip('dawn_dunes', max(5.0, d + 3.5) if self.fmt == 'long' else max(4.0, d + 2.2), ov_center(f, inner), wav, 'وَاللَّهُ أَعْلَمُ', t0=.2, t1=1.0)
+            self.clip('dawn_dunes', max(5.0, d + 3.5) if self.fmt == 'long' else max(4.0, d + 2.2), ov_center(f, inner), self.clean(wav), 'وَاللَّهُ أَعْلَمُ', t0=.2, t1=1.0)
         else:
             raise SystemExit(f'نوع مقطع مش معروف: {typ}')
 
@@ -274,7 +282,7 @@ class Cine:
         cut = 0.15 + d if at < d else at  # سطرين الترجمة مايدخلوش في بعض
         self.srt.append((t + 0.15, t + min(cut, 0.15 + d + 0.3), 'وَاللَّهُ أَعْلَمُ'))
         self.srt.append((t + cut, t + dur - 0.05 if silent else t + dur - 0.15, shown))
-        self.clip('dawn_dunes', dur, ov_center(f, inner), audio, None, t0=.05, t1=.5)
+        self.clip('dawn_dunes', dur, ov_center(f, inner), self.clean(audio), None, t0=.05, t1=.5)
         self.follow = {'text': shown, 'voiced': bool(rep['pass']), 'at': round(t + at, 2)}
 
     def build(self):
