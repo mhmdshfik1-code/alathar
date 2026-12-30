@@ -116,6 +116,7 @@ class Cine:
         f = self.fmt; text = s['text']
         wav, d, rep = self.tts_checked(text); self.pron[f'narration_{len(self.clips)}'] = {'text': text, **rep}
         if not rep['pass']: print('⚠️ نطق السرد فيه فرق:', text[:40], rep.get('letter_diffs') or rep.get('diac_diffs'))
+        wav, d = self.tighten(wav, d)
         sents = [x.strip() for x in re.split(r'(?<=[.!?؟…])\s+', text) if x.strip()]
         # وقفات آخر الجمل من الصوت نفسه
         r = subprocess.run(['ffmpeg', '-i', wav, '-af', 'silencedetect=noise=-38dB:d=0.18', '-f', 'null', '-'], capture_output=True, text=True).stderr
@@ -143,8 +144,17 @@ class Cine:
             sh('ffmpeg', '-y', '-i', wav, '-ss', f'{a:.4f}', '-t', f'{b - a:.4f}', piece)
             sc = scenes[i] if i < len(scenes) else self.next_scene(); name, kw = self.scene_kw(sc)
             for ga, gb, x in groups: self.srt.append((self.t + ga, self.t + min(gb, b - a), x))
-            self.clip(name, (b - a) + (0.35 if last else 0), ov_caption_multi(f, groups, s.get('hl', ())), piece, None,
-                      fin=.2 if i == 0 else .15, fout=.25 if last else .15, adelay=0, **kw)
+            opening = self.opening() if i == 0 else ''
+            self.clip(name, (b - a) + (0.35 if last else 0), opening + ov_caption_multi(f, groups, s.get('hl', ())), piece, None,
+                      fin=0 if opening else .2 if i == 0 else .15, fout=.25 if last else .15, adelay=0, **kw)
+
+    def tighten(self, wav, d):
+        """بيتغيّر في مونتاج v3 (v2/production/cinema_v2.py): تقصير الوقفات. هنا الصوت زي ما هو."""
+        return wav, d
+
+    def opening(self):
+        """بيتغيّر في مونتاج v3: أول فريم في الريل. هنا مفيش."""
+        return ''
 
     def tts_checked(self, text, tries=3):
         """Piper بيطلع نطق مختلف شوية كل مرة، فبنجرب لحد 3 مرات وناخد أول نسخة تعدّي الفحص."""
