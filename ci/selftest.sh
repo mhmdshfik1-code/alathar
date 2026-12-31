@@ -10,6 +10,11 @@ echo "== قايمة الكلمات الممنوعة"
 python3 rules/check_script.py rules/tests/clean.txt
 python3 rules/check_script.py rules/tests/false_positives.txt
 if python3 rules/check_script.py rules/tests/dirty.txt >/dev/null; then echo "dirty.txt عدّى! الفحص بايظ"; exit 1; fi
+echo "== الصوت المعتمد بس (7)"
+python3 -I -c "
+import json; c = json.load(open('production/tools/voice_config.json'))
+assert c['engine'] == 'piper' and c['clean'] == 'soft' and c['piper']['model'].endswith('/kareem.onnx') and c['piper']['sha256'].startswith('9e95cab07b67'), 'الصوت اتغيّر من غير اعتماد محمد'
+print('ok')"
 echo "== المراجعات التلاتة على أمثلة"
 T=$(mktemp -d); cp -r ci/fixtures/. "$T"/
 python3 ci/reviews.py "$T/good" >/dev/null
@@ -30,7 +35,7 @@ echo "== مراجع الجودة الدائم (النص)"
 python3 ci/qa.py "$T/good" --text >/dev/null
 if python3 ci/qa.py "$T/bad" --text >/dev/null; then echo "الحلقة الغلط عدّت مراجع الجودة! المراجع بايظ"; exit 1; fi
 echo "== الفريق v3 (§16): خطة يوتيوب + المراجع المستقل"
-python3 v3/tests/test_publish_v3.py
+python3 v3/tests/test_publish_v3.py; python3 v3/tests/test_readings.py
 python3 v3/reviewer/score_v3.py v3/pilot --text >/dev/null
 ! python3 v3/reviewer/score_v3.py v3/pilot/rejected --text >/dev/null || { echo '⛔ المراجع عدّى ريل نصه صمت'; exit 1; }
 echo "== فحص الريل النهائي (7.1)"; python3 ci/tests/test_final_check.py

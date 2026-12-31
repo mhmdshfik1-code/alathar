@@ -1,0 +1,35 @@
+# قراية كل ريل بعد ساعة و24 و72 ساعة (ARCHITECTURE §16). قراية بس، ومابينشرش حاجة، وليه concurrency لوحده علشان مايعطلش النشر ولا الرندر.
+# بيشتغل بعد كل نشر، ولو فيه ريل لسه نازل بيستنى لحد ما يكمّل ساعة. الأرقام على فرع القياس: v2/measure/readings.json
+name: قرايات الريلز
+on:
+  workflow_run:
+    workflows: ['الستوريز + النشر في مواعيده']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: v3-readings, cancel-in-progress: false }
+env:
+  DATA_BRANCH: claude/project-thread-ppa23u
+jobs:
+  read:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.head_branch == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    env:
+      ATHAR_VAULT_KEY: ${{ secrets.ATHAR_VAULT_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with: { ref: claude/project-thread-ppa23u, path: _data }
+      - name: القراية
+        run: set -o pipefail; python3 v3/analyst/readings.py collect _data/v2/measure/readings.json --wait | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: حفظ على فرع القياس
+        working-directory: _data
+        run: |
+          [ -f v2/measure/readings.json ] || exit 0
+          ! grep -qE 'EAA[A-Za-z0-9]{20}|access_token|ya29\.' v2/measure/readings.json || { echo 'token-like text found, not committing'; exit 1; }
+          git config user.name athar-bot; git config user.email athar-bot@users.noreply.github.com
+          git add v2/measure/readings.json; git commit -qm "قرايات الريلز $(date -u +%FT%H:%MZ)" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q origin "$DATA_BRANCH" && git push -q origin HEAD:"$DATA_BRANCH" && exit 0; sleep 5; done
+          exit 1

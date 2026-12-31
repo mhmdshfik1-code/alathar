@@ -1,13 +1,27 @@
 """مولّد صوت الراوي لـ«الأثر». صمت تام تحت الصوت، مفيش أي موسيقى.
-الاستخدام: python3 voice.py "نص مشكول" out.wav [--engine piper|edge]
-المحرك الافتراضي بيتحدد من voice_config.json (اختيار محمد)."""
-import json, math, os, re, subprocess, sys, tempfile, pathlib, asyncio
+الاستخدام: python3 voice.py "نص مشكول" out.wav
+🔒 قاعدة الصوت (ARCHITECTURE 7): الصوت المعتمد «كريم» بس، بالبصمة اللي في voice_config.json. أي موديل أو محرك تاني = الرندر يقف،
+ومفيش رجوع أوتوماتيك لصوت أضعف. صوت جديد يدخل بس بعد ما محمد يعتمده بالسمع."""
+import hashlib, json, math, os, re, subprocess, sys, tempfile, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 CFG = json.loads((HERE / 'voice_config.json').read_text())
 sys.path.insert(0, str(HERE))
 from arabic_norm import spoken, for_tts
 
+_ok = False
+
+def _approved():
+    """الموديل لازم يكون هو نفسه اللي محمد اعتمده (بصمة sha256)، مش أي ملف بنفس الاسم."""
+    global _ok
+    if _ok: return
+    if CFG['engine'] != 'piper': raise RuntimeError(f"محرك صوت مش معتمد: {CFG['engine']}")
+    for ext, key in (('', 'sha256'), ('.json', 'sha256_json')):  # الـ json فيه إعدادات الإلقاء نفسها
+        h = hashlib.sha256(pathlib.Path(CFG['piper']['model'] + ext).read_bytes()).hexdigest()
+        if h != CFG['piper'][key]: raise RuntimeError(f'موديل الصوت مش هو المعتمد (kareem.onnx{ext} sha256 {h[:12]}…)، الرندر يقف')
+    _ok = True
+
 def _piper(text, out):
+    _approved()
     c = CFG['piper']
     for k in range(3):  # piper بيقع أحياناً من غير سبب واضح؛ نعيد ونطبع الخطأ لو فضل
         r = subprocess.run(['piper', '-m', c['model'], '-f', out, '--length-scale', str(c['length_scale']),
@@ -17,20 +31,10 @@ def _piper(text, out):
         print('piper failed', r.returncode, r.stderr.decode(errors='ignore')[-600:], file=sys.stderr)
     raise RuntimeError('piper failed 3x')
 
-def _edge(text, out):
-    import edge_tts
-    c = CFG['edge']
-    async def go():
-        kw = {'proxy': os.environ.get('HTTPS_PROXY')} if os.environ.get('HTTPS_PROXY') else {}
-        await edge_tts.Communicate(text, c['voice'], rate=c['rate'], pitch=c['pitch'], **kw).save(out + '.mp3')
-    asyncio.run(go())
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out + '.mp3', out], check=True); os.remove(out + '.mp3')
-
-def synth(text, out, engine=None):
+def synth(text, out):
     """بيولّد wav نضيف 48kHz mono، معاير على -16 LUFS، ومن غير أي صوت تاني."""
-    engine = engine or CFG['engine']
     raw = tempfile.mktemp(suffix='.wav')
-    {'piper': _piper, 'edge': _edge}[engine](for_tts(text), raw)  # أحكام الوقف قبل الصوت
+    _piper(for_tts(text), raw)  # أحكام الوقف قبل الصوت
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=7',
                     '-ar', '48000', '-ac', '1', out], check=True, cwd=tempfile.gettempdir())
     os.remove(raw)
@@ -42,7 +46,7 @@ CLEAN = {'soft': "entry(0,0);entry(120,0);entry(280,-1.5);entry(500,-1.5);entry(
 def clean(wav, out):
     """تنقية «كريم» (🔒 اختيار محمد بودنه 2026-12-30: «بعد ١»): بتشيل الكتمة وتظبط العلو على -16 LUFS، والمدة زي ما هي بالعيّنة.
     بتتنفذ بعد فحص النطق مش قبله: موديل التشكيل بيرفض أحاديث سليمة لو سمعها بعد التنقية. ممنوعة على التلاوات.
-    لو ffmpeg وقع، الصوت الأصلي (المفحوص) هو اللي يمشي مع تحذير."""
+    لو التنقية وقعت، الحلقة تقف واللي بعدها ينزل: مفيش رجوع للصوت المكتوم."""
     prof = CFG.get('clean')
     if not prof: return wav
     pre = ("aresample=48000,highpass=f=70,firequalizer=gain_entry='" + CLEAN[prof] + "':accuracy=20:zero_phase=on,deesser=i=0.35:m=0.5:f=0.5,"
@@ -55,8 +59,7 @@ def clean(wav, out):
            f'apad,atrim=0:{duration(wav):.6f}', '-ar', '48000', '-ac', '1', '-c:a', 'pcm_s16le', out)
         return out
     except (subprocess.CalledProcessError, IndexError, KeyError, ValueError) as e:
-        print('⚠️ تنقية الصوت وقعت، ماشيين بالصوت الأصلي:', (getattr(e, 'stderr', '') or str(e))[-400:], file=sys.stderr)
-        return wav
+        raise RuntimeError('تنقية الصوت وقعت: ' + (getattr(e, 'stderr', '') or str(e))[-400:]) from e
 
 def duration(path):
     r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
@@ -65,5 +68,4 @@ def duration(path):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    eng = a[a.index('--engine') + 1] if '--engine' in a else None
-    print(synth(a[0], a[1], eng), round(duration(a[1]), 2), 's')
+    print(synth(a[0], a[1]), round(duration(a[1]), 2), 's')
