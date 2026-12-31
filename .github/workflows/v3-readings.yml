@@ -3,8 +3,10 @@
 name: قرايات الريلز
 on:
   workflow_run:
-    workflows: ['الستوريز + النشر في مواعيده']
+    workflows: ['الستوريز \+ النشر في مواعيده']   # الـ + لازم \ قبلها: الأسامي هنا pattern
     types: [completed]
+  schedule:
+    - cron: '52 */3 * * *'   # احتياطي لو التشغيل بعد النشر فات
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,7 +15,7 @@ env:
   DATA_BRANCH: claude/project-thread-ppa23u
 jobs:
   read:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.head_branch == github.event.repository.default_branch
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 85
     env:
