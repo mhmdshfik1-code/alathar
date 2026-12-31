@@ -10,6 +10,11 @@ echo "== قايمة الكلمات الممنوعة"
 python3 rules/check_script.py rules/tests/clean.txt
 python3 rules/check_script.py rules/tests/false_positives.txt
 if python3 rules/check_script.py rules/tests/dirty.txt >/dev/null; then echo "dirty.txt عدّى! الفحص بايظ"; exit 1; fi
+echo "== الصوت المعتمد بس (7)"
+python3 -I -c "
+import json; c = json.load(open('production/tools/voice_config.json'))
+assert c['engine'] == 'piper' and c['clean'] == 'soft' and c['piper']['model'].endswith('/kareem.onnx') and c['piper']['sha256'].startswith('9e95cab07b67'), 'الصوت اتغيّر من غير اعتماد محمد'
+print('ok')"
 echo "== المراجعات التلاتة على أمثلة"
 T=$(mktemp -d); cp -r ci/fixtures/. "$T"/
 python3 ci/reviews.py "$T/good" >/dev/null
