@@ -9,6 +9,7 @@
 import json, glob, sys, pathlib, random, statistics as S, datetime as dt
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 a = sys.argv[1:]; start = a[a.index('--start') + 1] if '--start' in a else '2026-12-16'
+end = a[a.index('--end') + 1] if '--end' in a else '9999-12-31'
 snaps = []
 for f in sorted(glob.glob(str(ROOT / 'v2/measure/snapshots/*.json'))):
     d = json.loads(pathlib.Path(f).read_text()); snaps.append((dt.datetime.fromisoformat(d['taken_utc'].replace('Z', '+00:00')), d))
@@ -49,12 +50,12 @@ def boot_ratio(x, y, n=4000, seed=7):
     out.sort(); return out[int(.05 * n)], out[int(.95 * n)]
 
 
-rows = []; md = [f'# A/B v1 × v2 — من {start}', '', f'لقطات القياس: {len(snaps)}', '']
+rows = []; md = [f'# A/B v1 × v2 — من {start} لـ {end}', '', f'لقطات القياس: {len(snaps)}', '']
 for plat in ('youtube', 'facebook'):
     s = series(plat); v1, v2 = {}, {}
     for k, pts in s.items():
         pub = pts[0][2]
-        if pub.date().isoformat() < start: continue
+        if pub.date().isoformat() < start or pub.date().isoformat() > end: continue
         (v2 if k.startswith('V2-') else v1)[k] = pts
     res = {}
     for h in (24, 72):
