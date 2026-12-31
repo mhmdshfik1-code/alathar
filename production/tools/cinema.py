@@ -3,7 +3,7 @@
 الاستخدام: python3 cinema.py episode.json out_dir/   (نفس ملف الحلقة بتاع render.py)
 المشاهد: night_desert, dawn_dunes, hourglass, geometric, manuscript, ruins, stars
 في السرد: "scenes": ["night_desert", ...] مشهد لكل جملة (اختياري)، و"hl": ["كلمة"] كلمات بالذهبي."""
-import json, os, re, sys, html, pathlib, subprocess, tempfile, shutil
+import hashlib, json, os, re, sys, html, pathlib, subprocess, tempfile, shutil
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import design as D
@@ -82,6 +82,7 @@ class Cine:
         self.clips, self.srt, self.t, self.k = [], [], 0.0, 0
         self.used_h, self.used_r, self.used_a, self.pron = [], [], [], {}
         self.credits = []; self.wavs = []; self.timeline = []; self.reveal = []; self.follow = None
+        self.layout, self.screen = [], []
 
     def clip(self, scene, dur, overlay, audio=None, caption=None, adelay=150, **kw):
         dur = round(dur * FPS) / FPS  # المدة على شبكة الفريمات علشان الصوت والصورة مايفلتوش
@@ -89,6 +90,9 @@ class Cine:
                                     'overlay': overlay, 'fps': FPS, **kw}
         cj = self.tmp / f'k{i}.json'; cj.write_text(json.dumps(cfg, ensure_ascii=False))
         vid = self.tmp / f'v{i}.mp4'; sh('node', str(HERE / 'cinema' / 'rec.js'), str(cj), str(vid))
+        lay = pathlib.Path(f'{vid}.layout.json')  # المكتوب ومكانه (ci/final_check.py)
+        if lay.exists():
+            y = json.loads(lay.read_text()); self.layout += y['bad']; self.screen += [{'at': round(self.t, 2), 'text': x} for x in y['text']]
         # الصوت بيتبني كـ WAV بالعيّنة (من غير AAC بين المقاطع = مفيش تقطيع ولا فراغات عند القص)
         wav = self.tmp / f'c{i:04d}.wav'
         a = ['-i', audio] if audio else ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=mono']
@@ -164,9 +168,16 @@ class Cine:
 
     def tts_checked(self, text, tries=3):
         """Piper بيطلع نطق مختلف شوية كل مرة، فبنجرب لحد 3 مرات وناخد أول نسخة تعدّي الفحص."""
+        # إعادة رندر بعد فحص الريل النهائي: الفقرات السليمة بترجع بنفس صوتها، والفقرة اللي فيها غلط بس بتتولد تاني كاملة (نَفَس واحد، مش متقطع)
+        keep = os.environ.get('ATHAR_VOICE_KEEP'); key = pathlib.Path(keep) / hashlib.sha1(text.encode()).hexdigest() if keep else None
+        if key and key.with_suffix('.json').exists():
+            wav = str(self.tmp / f'keep_{key.name}.wav'); shutil.copy(key.with_suffix('.wav'), wav)
+            return wav, duration(wav), json.loads(key.with_suffix('.json').read_text())
         for k in range(tries):
             wav, d = self.tts(text); rep = check_audio(wav, text); rep['attempts'] = k + 1
             if rep['pass']: break
+        if key:
+            key.parent.mkdir(parents=True, exist_ok=True); shutil.copy(wav, key.with_suffix('.wav')); key.with_suffix('.json').write_text(json.dumps(rep, ensure_ascii=False))
         return wav, d, rep
 
     def sub_split(self, text, dur, lead=0.0):
@@ -287,10 +298,10 @@ class Cine:
 
     def build(self):
         for s in self.ep['segments']:  # الخط الزمني لكل مقطع (لمراجع الجودة ci/qa.py)
-            t0 = self.t; self.reveal = []; self.seg(s)
+            t0 = self.t; self.reveal = []; self.layout, self.screen = [], []; self.seg(s)
             self.timeline.append({'type': s['type'], 'id': s.get('id'), 'start': round(t0, 2), 'end': round(self.t, 2),
                                   'voiced': (self.pron.get(s.get('id')) or {}).get('decision') == 'audio' if s['type'] in ('hadith', 'history') else None,
-                                  'silent_text': self.reveal or None})
+                                  'silent_text': self.reveal or None, 'layout': self.layout, 'screen': self.screen})
         lst = self.tmp / 'list.txt'; lst.write_text(''.join(f"file '{c}'\n" for c in self.clips))
         name = self.ep['id']; mp4 = self.out / f'{name}.mp4'
         vcat = self.tmp / 'v.mp4'; acat = self.tmp / 'a.wav'; al = self.tmp / 'al.txt'

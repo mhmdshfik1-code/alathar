@@ -3,7 +3,7 @@
 الاستخدام: python3 ci/render_batch.py batch/<الأسبوع>/ out/ [--only reel,carousel,long] [--limit N]
 الحلقة الطويلة: فيديو 16:9 + SRT + PDF التخريجات + تامبنيل. الريل: فيديو 9:16 + SRT + PDF. الكاروسيل: 7 شرايح + كابشن.
 """
-import argparse, json, pathlib, subprocess, sys, time
+import argparse, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TOOLS = ROOT / 'production' / 'tools'
@@ -57,6 +57,36 @@ def main():
             raise SystemExit('ولا حلقة اترندرت')
 
 
+REDO = 2  # أقصى عدد إعادات لريل فيه جملة ناقصة أو رقم مختلف
+
+
+def render_reel(tool, ep, p, out):
+    """🔒 2026-12-31: رندر الريل ثم فحص الـ mp4 النهائي (ci/final_check.py). لو جملة ناقصة أو رقم مختلف، الفقرة دي بس بتتولد تاني.
+    لو الفحص نفسه وقع أو أداته ماركبتش: الريل بيكمّل بفحوصات qa.py العادية."""
+    keep = pathlib.Path(tempfile.mkdtemp(prefix='athar_keep_')); total = 0
+    paras = [s['text'] for s in ep['segments'] if s['type'] == 'narration']
+    os.environ['ATHAR_VOICE_KEEP'] = str(keep)
+    try:
+        for k in range(REDO + 1):
+            total += run(tool, p.resolve(), out.resolve()); t = time.time()
+            try:
+                code = subprocess.run([sys.executable, str(ROOT / 'ci' / 'final_check.py'), str(out.resolve()), str(p.resolve())], timeout=900).returncode
+            except subprocess.TimeoutExpired:
+                code = 1
+            total += time.time() - t
+            if code != 3 or k == REDO:
+                if code not in (0, 3):
+                    (out / f"{ep['id']}.final.json").unlink(missing_ok=True); print(f"⚠️ {ep['id']}: فحص الريل النهائي وقع، مكملين بالفحص العادي", flush=True)
+                break
+            for n in json.loads((out / f"{ep['id']}.final.json").read_text(encoding='utf-8'))['redo']:
+                for f in keep.glob(hashlib.sha1(paras[n].encode()).hexdigest() + '.*'):
+                    f.unlink()
+            print(f"🔁 {ep['id']}: إعادة توليد الفقرة اللي فيها الغلط ({k + 1}/{REDO})", flush=True)
+    finally:
+        os.environ.pop('ATHAR_VOICE_KEEP', None); shutil.rmtree(keep, ignore_errors=True)
+    return round(total, 1)
+
+
 def render_one(ep, fmt, p, out, timing):
         if fmt == 'question':
             timing[ep['id']] = run(TOOLS / 'cine_still.py', 'question', p.resolve(), out.resolve())
@@ -64,7 +94,8 @@ def render_one(ep, fmt, p, out, timing):
             timing[ep['id']] = run(TOOLS / 'cine_still.py', 'carousel', p.resolve(), out.resolve())
         else:
             v3 = fmt == 'reel' and ep.get('engine') == 'v3'
-            timing[ep['id']] = run(ENGINE_V3 / 'cinema_v2.py' if v3 else TOOLS / 'cinema.py', p.resolve(), out.resolve())
+            tool = ENGINE_V3 / 'cinema_v2.py' if v3 else TOOLS / 'cinema.py'
+            timing[ep['id']] = render_reel(tool, ep, p, out) if fmt == 'reel' else run(tool, p.resolve(), out.resolve())
             if fmt == 'reel':  # 🔒 كافر احترافي لكل ريل (طلب محمد 2026-11-29)
                 run(TOOLS / 'cine_still.py', 'cover', p.resolve(), out.resolve())
                 if v3:
