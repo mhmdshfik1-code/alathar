@@ -1,15 +1,13 @@
 {
  "engine": "piper",
- "_note": "اختيار محمد بيتسجل هنا. piper = كريم (مفتوح المصدر)، edge = حامد (ترخيص تجاري مش مضمون).",
+ "_note": "🔒 الصوت المعتمد: كريم (piper) بس. أي صوت جديد: عينة لمحمد مرة واحدة بعد الفحص، ومايدخلش هنا قبل ما يعتمده بالسمع (ARCHITECTURE 7).",
  "piper": {
   "model": "/mnt/project-files/production/models/kareem.onnx",
   "length_scale": 0.92,
-  "sentence_silence": 0.3
- },
- "edge": {
-  "voice": "ar-SA-HamedNeural",
-  "rate": "-12%",
-  "pitch": "-6Hz"
+  "sentence_silence": 0.3,
+  "sha256": "9e95cab07b679da603bba17c4dec7ab3111320571964ee95c0379603c086491e",
+  "sha256_json": "ea6d9b9d9076dbdb6bf5c98c6a141ef154959d2359709b37855727964e7d6c4d",
+  "_sha": "كريم اتدرّب من جديد عند المصدر 2026-12-09 (صوت مختلف محمد ماسمعوش)، فالتحميل متثبّت على نسخة 7e394cb اللي اعتمدها"
  },
  "_speed": "2026-11-26: محمد قال الصوت بطيء، فاتسرّع من 1.1 لـ 0.92 (أسرع ~20٪)",
  "clean": "soft",
