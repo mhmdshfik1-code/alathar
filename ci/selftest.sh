@@ -34,6 +34,7 @@ print('ok')"
 echo "== مراجع الجودة الدائم (النص)"
 python3 ci/qa.py "$T/good" --text >/dev/null
 if python3 ci/qa.py "$T/bad" --text >/dev/null; then echo "الحلقة الغلط عدّت مراجع الجودة! المراجع بايظ"; exit 1; fi
+python3 ci/tests/test_caption_question.py
 echo "== الفريق v3 (§16): خطة يوتيوب + المراجع المستقل"
 python3 v3/tests/test_publish_v3.py; python3 v3/tests/test_readings.py
 python3 v3/reviewer/score_v3.py v3/pilot --text >/dev/null
