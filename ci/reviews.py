@@ -84,7 +84,7 @@ def walk_keys(o):
 
 def shown_v3(ep):
     """نصوص مسؤول الواجهة (الفريق v3، §16) اللي بتظهر للناس: لازم تعدّي نفس المراجعات."""
-    return [ep.get(k) or '' for k in ('hook', 'yt_title', 'yt_title_alt', 'cover_text')] + list(ep.get('search_lines') or [])
+    return [ep.get(k) or '' for k in ('hook', 'yt_title', 'yt_title_alt', 'cover_text', 'caption_question')] + list(ep.get('search_lines') or [])
 
 
 def episode_script(ep, by_id, hist):
@@ -147,6 +147,8 @@ def review(ep, bank, by_id, hist, rules):
     narr_all = '\n'.join([narr, ep.get('title', ''), ep.get('caption', ''), *shown_v3(ep)])
     r['hadith'] += [f'السرد: {e}' for e in match_check(bank, narr_all)]
     # ===== 2) العقيدة والضوابط =====
+    from caption import question_errors
+    r['aqeedah'] += question_errors(ep)
     types = [s.get('type') for s in segs]
     if not types or types[0] != 'bismillah':
         r['aqeedah'].append('أول مقطع لازم يكون البسملة (بند 6)')
