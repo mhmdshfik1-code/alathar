@@ -172,7 +172,11 @@ EXTRA17 = [('bukhari', 1681, n, n, s, nm) for n, s, nm in   # 2026-12-24 علا�
            [(115, 'S6', S6N), (1126, 'S6', S6N), (1593, 'S4', S4N), (3027, 'S3', S3N), (5590, 'S1', S1N), (5231, 'S1', S1N), (2476, 'S4', S4N)]]
 EXTRA17 += [('muslim', 711, n, n, s, nm) for n, s, nm in
             [(706, 'S6', S6N), (1381, 'S1', S1N), (1822, 'S3', S3N), (1918, 'S3', S3N), (2083, 'S6', S6N), (2857, 'S1', S1N), (144, 'S6', S6N), (1924, 'S4', S4N)]]
+EXTRA18 = [('muslim', 711, n, n, s, nm) for n, s, nm in   # 2027-01-01 قصير للريلز (200 حرف أو أقل)
+           [(1610, 'S5', S5N), (2547, 'S5', S5N), (2566, 'S5', S5N), (2568, 'S5', S5N), (2572, 'S5', S5N), (2598, 'S5', S5N)]]
+EXTRA18 += [('bukhari', 1681, 6058, 6058, 'S5', S5N), ('bukhari', 1681, 6407, 6407, 'S5', S5N)]
 if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[2] == 'extra18': RANGES[:] = EXTRA18
     if len(sys.argv) > 2 and sys.argv[2] == 'extra17': RANGES[:] = EXTRA17
     if len(sys.argv) > 2 and sys.argv[2] == 'extra15': RANGES[:] = EXTRA15
     if len(sys.argv) > 2 and sys.argv[2] == 'extra16': RANGES[:] = EXTRA16
