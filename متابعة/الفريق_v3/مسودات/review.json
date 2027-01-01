@@ -1,0 +1,17 @@
+{
+ "bank_size": 328,
+ "bank_bad": [],
+ "episodes": {
+  "L-S7-E02.json": {
+   "hadith": [],
+   "aqeedah": [],
+   "legal": [],
+   "warnings": [],
+   "pass": true
+  }
+ },
+ "swaps": [],
+ "stopped": [],
+ "reserve_left": 0,
+ "pass": true
+}
