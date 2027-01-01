@@ -1,5 +1,25 @@
 {
  "from": "2026-12-30",
  "to": "2027-01-13",
- "snapshots": 0
+ "snapshots": 9,
+ "youtube": {
+  "reels": 2,
+  "followers": [
+   27,
+   28
+  ],
+  "followers_per_10_reels": 5.0,
+  "median_views_72h_plus": null,
+  "comments": 0
+ },
+ "facebook": {
+  "reels": 5,
+  "followers": [
+   101,
+   103
+  ],
+  "followers_per_10_reels": 4.0,
+  "median_views_72h_plus": null,
+  "comments": null
+ }
 }
