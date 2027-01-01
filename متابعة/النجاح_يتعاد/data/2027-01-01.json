@@ -1,8 +1,8 @@
 {
- "taken_utc": "2027-01-01T07:11:13Z",
+ "taken_utc": "2027-01-01T13:43:31Z",
  "window_utc": [
-  "2026-12-18T07:11",
-  "2026-12-29T07:11"
+  "2026-12-18T13:43",
+  "2026-12-29T13:43"
  ],
  "errors": {
   "yt_analytics": "403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 613260325875 before or it is disabled. Enable it by visit"
@@ -24,7 +24,7 @@
   "ig_account": {
    "id": "17841420275131161",
    "followers_count": 1,
-   "media_count": 55,
+   "media_count": 56,
    "username": "qanatalathar"
   },
   "fb_page": {
@@ -35,49 +35,6 @@
   }
  },
  "posts": [
-  {
-   "platform": "facebook",
-   "cid": "R-2026-12-18-1",
-   "url": "https://www.facebook.com/reel/1011704572014370",
-   "at_utc": "2026-12-18T09:37",
-   "m": {
-    "views": 217,
-    "likes": 3,
-    "comments": 0,
-    "shares": 0
-   },
-   "kind": "reel",
-   "length_s": 63.6,
-   "privacy": "EVERYONE",
-   "published": true,
-   "ins_err": "Meta GET 1011704572014370/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions"
-  },
-  {
-   "platform": "facebook",
-   "cid": "C-2026-12-18",
-   "url": "https://www.facebook.com/122095985463569627/posts/122113066461569627",
-   "at_utc": "2026-12-18T12:36",
-   "m": {},
-   "kind": "post",
-   "err": "Meta GET 1496126846915323_122113066461569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/login-permissions#manage-pages and https:\\/\\/devel"
-  },
-  {
-   "platform": "facebook",
-   "cid": "R-2026-12-18-2",
-   "url": "https://www.facebook.com/reel/1023543597494225",
-   "at_utc": "2026-12-18T12:38",
-   "m": {
-    "views": 237,
-    "likes": 4,
-    "comments": 0,
-    "shares": 1
-   },
-   "kind": "reel",
-   "length_s": 65.966,
-   "privacy": "EVERYONE",
-   "published": true,
-   "ins_err": "Meta GET 1023543597494225/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions"
-  },
   {
    "platform": "facebook",
    "cid": "R-2026-12-18-3",
@@ -247,7 +204,7 @@
    "at_utc": "2026-12-20T12:37",
    "m": {},
    "kind": "post",
-   "err": "Meta GET 1496126846915323_122113949625569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/login-permissions#manage-pages and https:\\/\\/devel"
+   "err": "Meta GET 1496126846915323_122113949625569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.fa"
   },
   {
    "platform": "facebook",
@@ -665,7 +622,7 @@
    "url": "https://www.facebook.com/reel/1176742115255106",
    "at_utc": "2026-12-25T06:37",
    "m": {
-    "views": 2,
+    "views": 3,
     "likes": 0,
     "comments": 0,
     "shares": 0
@@ -794,7 +751,7 @@
    "at_utc": "2026-12-26T15:37",
    "m": {},
    "kind": "post",
-   "err": "Meta GET 1496126846915323_122116426467569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/login-permissions#manage-pages and https:\\/\\/devel"
+   "err": "Meta GET 1496126846915323_122116426467569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.fa"
   },
   {
    "platform": "facebook",
@@ -870,7 +827,7 @@
    "url": "https://www.facebook.com/reel/1143421631856114",
    "at_utc": "2026-12-27T09:37",
    "m": {
-    "views": 215,
+    "views": 216,
     "likes": 3,
     "comments": 0,
     "shares": 0
@@ -888,7 +845,7 @@
    "at_utc": "2026-12-27T12:37",
    "m": {},
    "kind": "post",
-   "err": "Meta GET 1496126846915323_122116761903569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/login-permissions#manage-pages and https:\\/\\/devel"
+   "err": "Meta GET 1496126846915323_122116761903569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.fa"
   },
   {
    "platform": "facebook",
@@ -896,7 +853,7 @@
    "url": "https://www.facebook.com/reel/1190657213926981",
    "at_utc": "2026-12-27T12:38",
    "m": {
-    "views": 268,
+    "views": 269,
     "likes": 0,
     "comments": 0,
     "shares": 0
@@ -1007,7 +964,7 @@
    "url": "https://www.facebook.com/reel/1167559815865954",
    "at_utc": "2026-12-28T21:37",
    "m": {
-    "views": 275,
+    "views": 276,
     "likes": 0,
     "comments": 0,
     "shares": 0
@@ -1053,17 +1010,30 @@
    "ins_err": "Meta GET 2004877014219596/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions"
   },
   {
-   "platform": "instagram",
-   "cid": "C-2026-12-18",
-   "url": "https://www.instagram.com/p/DhFxTsUnAPW/",
-   "at_utc": "2026-12-18T12:37",
-   "kind": "feed",
+   "platform": "facebook",
+   "cid": "C-2026-12-29",
+   "url": "https://www.facebook.com/122095985463569627/posts/122117566527569627",
+   "at_utc": "2026-12-29T12:37",
+   "m": {},
+   "kind": "post",
+   "err": "Meta GET 1496126846915323_122117566527569627: 400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.fa"
+  },
+  {
+   "platform": "facebook",
+   "cid": "R-2026-12-30-4",
+   "url": "https://www.facebook.com/reel/1562894183575494",
+   "at_utc": "2026-12-29T12:40",
    "m": {
-    "views": null,
-    "likes": 0,
-    "comments": 0
+    "views": 206,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0
    },
-   "ins_err": "Meta GET 18116440997628706/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
+   "kind": "reel",
+   "length_s": 66.033,
+   "privacy": "EVERYONE",
+   "published": true,
+   "ins_err": "Meta GET 1562894183575494/video_insights: 403 {\"error\":{\"message\":\"(#200) read_insights permission missing (https:\\/\\/developers.facebook.com\\/docs\\/permissions"
   },
   {
    "platform": "instagram",
@@ -1196,34 +1166,17 @@
    "ins_err": "Meta GET 18134995186854911/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
   },
   {
-   "platform": "youtube",
-   "cid": "R-2026-12-17-5",
-   "url": "https://youtu.be/H7uRBm0UfSE",
-   "at_utc": "2026-12-18T09:37",
-   "kind": "short",
-   "privacy": "public",
-   "upload": "processed",
-   "duration": "PT1M6S",
+   "platform": "instagram",
+   "cid": "C-2026-12-29",
+   "url": "https://www.instagram.com/p/DhiGIBIHyj1/",
+   "at_utc": "2026-12-29T12:38",
+   "kind": "feed",
    "m": {
-    "views": 11,
-    "likes": 1,
+    "views": null,
+    "likes": 0,
     "comments": 0
-   }
-  },
-  {
-   "platform": "youtube",
-   "cid": "R-2026-12-18-1",
-   "url": "https://youtu.be/WD7UBEdtjY0",
-   "at_utc": "2026-12-18T12:38",
-   "kind": "short",
-   "privacy": "public",
-   "upload": "processed",
-   "duration": "PT1M4S",
-   "m": {
-    "views": 6,
-    "likes": 1,
-    "comments": 0
-   }
+   },
+   "ins_err": "Meta GET 18450792850147659/insights: 400 {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbt"
   },
   {
    "platform": "youtube",
@@ -2076,6 +2029,21 @@
    "duration": "PT1M3S",
    "m": {
     "views": 4,
+    "likes": 2,
+    "comments": 0
+   }
+  },
+  {
+   "platform": "youtube",
+   "cid": "R-2026-12-29-5",
+   "url": "https://youtu.be/ZmymDDSHKDA",
+   "at_utc": "2026-12-29T12:38",
+   "kind": "short",
+   "privacy": "public",
+   "upload": "processed",
+   "duration": "PT1M2S",
+   "m": {
+    "views": 151,
     "likes": 2,
     "comments": 0
    }

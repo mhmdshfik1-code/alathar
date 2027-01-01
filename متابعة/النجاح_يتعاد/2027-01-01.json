@@ -1,60 +1,74 @@
 {
  "date": "2027-01-01",
- "taken_utc": "2027-01-01T07:11:13Z",
+ "taken_utc": "2027-01-01T13:43:31Z",
  "window_utc": [
-  "2026-12-18T07:11",
-  "2026-12-29T07:11"
+  "2026-12-18T13:43",
+  "2026-12-29T13:43"
  ],
  "days_publishing": 34,
  "baseline_only": false,
- "avg_views": 214.2,
+ "avg_views": 215.7,
  "median_views": 227,
- "n_posts": 135,
+ "n_posts": 133,
  "n_failed": 11,
- "n_content_scored": 59,
- "n_ranked": 37,
- "n_excluded_small": 17,
+ "n_content_scored": 58,
+ "n_ranked": 29,
+ "n_excluded_small": 24,
  "small_posts": [
   "R-2026-12-23-1@facebook=2",
-  "R-2026-12-27-2@facebook=2",
+  "R-2026-12-27-2@facebook=3",
   "R-2026-12-18-3@youtube=0",
   "R-2026-12-21-1@youtube=0",
   "R-2026-12-20-5@youtube=0",
+  "R-2026-12-22-2@youtube=2",
   "R-2026-12-22-5@youtube=1",
   "R-2026-12-23-2@youtube=1",
   "L-S5-E02@youtube=1",
+  "R-2026-12-23-5@youtube=2",
   "R-2026-12-24-2@youtube=0",
+  "RSV-R01@youtube=2",
+  "RSV-R02@youtube=2",
   "R-2026-12-25-1@youtube=1",
+  "R-2026-12-26-2@youtube=2",
   "R-2026-12-27-1@youtube=1",
   "R-2026-12-28-2@youtube=0",
+  "R-2026-12-29-2@youtube=2",
   "R-2026-12-30-2@youtube=0",
   "R-2026-12-30-3@youtube=1",
+  "R-2026-12-26-5@youtube=2",
   "R-2026-12-27-4@youtube=0",
   "R-2026-12-28-4@youtube=1",
   "R-2026-12-28-5@youtube=1"
  ],
  "platform_avg_views": {
-  "facebook": 212.7,
-  "youtube": 19.7
+  "facebook": 212.1,
+  "youtube": 22.4
  },
  "pool": "facebook+youtube",
  "outside_pool": [
   "R-2026-12-18-3",
   "R-2026-12-21-1",
   "R-2026-12-20-5",
+  "R-2026-12-22-2",
   "R-2026-12-22-5",
   "R-2026-12-23-2",
+  "R-2026-12-23-5",
   "R-2026-12-24-2",
+  "RSV-R01",
+  "RSV-R02",
   "R-2026-12-25-1",
+  "R-2026-12-26-2",
   "R-2026-12-27-1",
   "R-2026-12-28-2",
+  "R-2026-12-29-2",
   "R-2026-12-30-2",
   "R-2026-12-30-3",
+  "R-2026-12-26-5",
   "R-2026-12-27-4",
   "R-2026-12-28-4",
   "R-2026-12-28-5",
-  "R-2026-12-29-5",
-  "R-2026-12-17-5",
+  "R-2026-12-30-4",
+  "R-2026-12-18-2",
   "L-S1-E04",
   "L-S2-E04",
   "R-2026-12-23-1",
@@ -63,7 +77,6 @@
   "L-S2-E05"
  ],
  "no_views": [
-  "C-2026-12-18",
   "C-2026-12-19",
   "C-2026-12-20",
   "C-2026-12-21",
@@ -73,18 +86,19 @@
   "C-2026-12-26",
   "C-2026-12-27",
   "C-2026-12-28",
+  "C-2026-12-29",
   "RSV-C01"
  ],
  "interactions_total": {
-  "shares": 2,
+  "shares": 1,
   "comments": 0,
-  "likes": 193
+  "likes": 187
  },
  "platforms": {
   "facebook": {
-   "posts": 54,
-   "with_views": 54,
-   "views": 11485,
+   "posts": 53,
+   "with_views": 53,
+   "views": 11241,
    "zero": 0,
    "not_public": 0
   },
@@ -96,9 +110,9 @@
    "not_public": 0
   },
   "youtube": {
-   "posts": 59,
-   "with_views": 59,
-   "views": 1165,
+   "posts": 58,
+   "with_views": 58,
+   "views": 1299,
    "zero": 7,
    "not_public": 0
   }
@@ -123,7 +137,7 @@
   "ig_account": {
    "id": "17841420275131161",
    "followers_count": 1,
-   "media_count": 55,
+   "media_count": 56,
    "username": "qanatalathar"
   },
   "fb_page": {
@@ -276,7 +290,7 @@
    "completion_w": null,
    "score": 0.0,
    "small": false,
-   "rank": 37,
+   "rank": 29,
    "meta": {
     "file": "batch/archive/batch-2026-W51-44/R-2026-12-19-5.json",
     "title": "أَهْوَنُ عَلَى اللَّهِ",
@@ -314,7 +328,7 @@
    "completion_w": null,
    "score": 0.0,
    "small": false,
-   "rank": 36,
+   "rank": 28,
    "meta": {
     "file": "batch/archive/batch-2026-W52-45/R-2026-12-29-1.json",
     "title": "الْأَوَّلُ فَالْأَوَّلُ",
@@ -332,7 +346,7 @@
     "facebook",
     "youtube"
    ],
-   "views": 279,
+   "views": 280,
    "shares": 0,
    "saves": 0,
    "comments": 0,
@@ -352,7 +366,7 @@
    "completion_w": null,
    "score": 0.0,
    "small": false,
-   "rank": 35,
+   "rank": 27,
    "meta": {
     "file": "batch/archive/batch-2026-W52-45/R-2026-12-31-2.json",
     "title": "مِائَةُ سَنَةٍ فِي ظِلٍّ",
@@ -407,19 +421,6 @@
   },
   {
    "rank": 4,
-   "cid": "R-2026-12-18-2",
-   "score": 20.32520325203252,
-   "views": 246,
-   "shares": 1,
-   "comments": 0,
-   "likes": 4,
-   "platforms": [
-    "facebook",
-    "youtube"
-   ]
-  },
-  {
-   "rank": 5,
    "cid": "R-2026-12-20-2",
    "score": 20.161290322580644,
    "views": 248,
@@ -432,20 +433,7 @@
    ]
   },
   {
-   "rank": 6,
-   "cid": "R-2026-12-26-5",
-   "score": 19.32367149758454,
-   "views": 207,
-   "shares": 0,
-   "comments": 0,
-   "likes": 8,
-   "platforms": [
-    "facebook",
-    "youtube"
-   ]
-  },
-  {
-   "rank": 7,
+   "rank": 5,
    "cid": "R-2026-12-19-2",
    "score": 19.305019305019304,
    "views": 259,
@@ -458,7 +446,7 @@
    ]
   },
   {
-   "rank": 8,
+   "rank": 6,
    "cid": "R-2026-12-21-2",
    "score": 17.17557251908397,
    "views": 262,
@@ -471,7 +459,7 @@
    ]
   },
   {
-   "rank": 9,
+   "rank": 7,
    "cid": "R-2026-12-26-1",
    "score": 14.760147601476014,
    "views": 271,
@@ -484,7 +472,7 @@
    ]
   },
   {
-   "rank": 10,
+   "rank": 8,
    "cid": "R-2026-12-21-5",
    "score": 13.953488372093023,
    "views": 215,
@@ -497,7 +485,7 @@
    ]
   },
   {
-   "rank": 11,
+   "rank": 9,
    "cid": "R-2026-12-20-1",
    "score": 12.681159420289855,
    "views": 276,
@@ -510,7 +498,7 @@
    ]
   },
   {
-   "rank": 12,
+   "rank": 10,
    "cid": "R-2026-12-30-1",
    "score": 10.869565217391305,
    "views": 230,
@@ -523,7 +511,7 @@
    ]
   },
   {
-   "rank": 13,
+   "rank": 11,
    "cid": "R-2026-12-27-3",
    "score": 10.822510822510822,
    "views": 231,
@@ -536,7 +524,7 @@
    ]
   },
   {
-   "rank": 14,
+   "rank": 12,
    "cid": "R-2026-12-18-4",
    "score": 9.363295880149813,
    "views": 267,
@@ -549,20 +537,7 @@
    ]
   },
   {
-   "rank": 15,
-   "cid": "R-2026-12-18-1",
-   "score": 8.968609865470851,
-   "views": 223,
-   "shares": 0,
-   "comments": 0,
-   "likes": 4,
-   "platforms": [
-    "facebook",
-    "youtube"
-   ]
-  },
-  {
-   "rank": 16,
+   "rank": 13,
    "cid": "R-2026-12-25-2",
    "score": 8.865248226950355,
    "views": 564,
@@ -575,7 +550,7 @@
    ]
   },
   {
-   "rank": 17,
+   "rank": 14,
    "cid": "R-2026-12-22-1",
    "score": 8.130081300813009,
    "views": 246,
@@ -588,10 +563,10 @@
    ]
   },
   {
-   "rank": 18,
+   "rank": 15,
    "cid": "R-2026-12-31-1",
-   "score": 6.8493150684931505,
-   "views": 219,
+   "score": 6.8181818181818175,
+   "views": 220,
    "shares": 0,
    "comments": 0,
    "likes": 3,
@@ -601,7 +576,7 @@
    ]
   },
   {
-   "rank": 19,
+   "rank": 16,
    "cid": "R-2026-12-27-5",
    "score": 6.607929515418502,
    "views": 227,
@@ -614,7 +589,7 @@
    ]
   },
   {
-   "rank": 20,
+   "rank": 17,
    "cid": "R-2026-12-20-4",
    "score": 6.578947368421052,
    "views": 228,
@@ -627,7 +602,7 @@
    ]
   },
   {
-   "rank": 21,
+   "rank": 18,
    "cid": "R-2026-12-19-4",
    "score": 6.550218340611353,
    "views": 229,
@@ -640,7 +615,7 @@
    ]
   },
   {
-   "rank": 22,
+   "rank": 19,
    "cid": "R-2026-12-28-1",
    "score": 6.329113924050633,
    "views": 237,
@@ -653,7 +628,7 @@
    ]
   },
   {
-   "rank": 23,
+   "rank": 20,
    "cid": "R-2026-12-26-3",
    "score": 6.048387096774193,
    "views": 248,
@@ -666,20 +641,7 @@
    ]
   },
   {
-   "rank": 24,
-   "cid": "RSV-R02",
-   "score": 4.784688995215311,
-   "views": 209,
-   "shares": 0,
-   "comments": 0,
-   "likes": 2,
-   "platforms": [
-    "facebook",
-    "youtube"
-   ]
-  },
-  {
-   "rank": 25,
+   "rank": 21,
    "cid": "R-2026-12-29-3",
    "score": 4.716981132075471,
    "views": 212,
@@ -692,7 +654,7 @@
    ]
   },
   {
-   "rank": 26,
+   "rank": 22,
    "cid": "R-2026-12-26-4",
    "score": 4.62962962962963,
    "views": 216,
@@ -705,20 +667,7 @@
    ]
   },
   {
-   "rank": 27,
-   "cid": "RSV-R01",
-   "score": 4.524886877828055,
-   "views": 221,
-   "shares": 0,
-   "comments": 0,
-   "likes": 2,
-   "platforms": [
-    "facebook",
-    "youtube"
-   ]
-  },
-  {
-   "rank": 28,
+   "rank": 23,
    "cid": "R-2026-12-23-4",
    "score": 4.504504504504505,
    "views": 222,
@@ -731,33 +680,20 @@
    ]
   },
   {
-   "rank": 29,
-   "cid": "R-2026-12-22-2",
-   "score": 4.291845493562231,
-   "views": 233,
+   "rank": 24,
+   "cid": "R-2026-12-29-5",
+   "score": 4.0983606557377055,
+   "views": 366,
    "shares": 0,
    "comments": 0,
-   "likes": 2,
+   "likes": 3,
    "platforms": [
     "facebook",
     "youtube"
    ]
   },
   {
-   "rank": 30,
-   "cid": "R-2026-12-26-2",
-   "score": 3.8167938931297707,
-   "views": 262,
-   "shares": 0,
-   "comments": 0,
-   "likes": 2,
-   "platforms": [
-    "facebook",
-    "youtube"
-   ]
-  },
-  {
-   "rank": 31,
+   "rank": 25,
    "cid": "R-2026-12-22-4",
    "score": 2.403846153846154,
    "views": 208,
@@ -770,33 +706,7 @@
    ]
   },
   {
-   "rank": 32,
-   "cid": "R-2026-12-29-2",
-   "score": 2.314814814814815,
-   "views": 216,
-   "shares": 0,
-   "comments": 0,
-   "likes": 1,
-   "platforms": [
-    "facebook",
-    "youtube"
-   ]
-  },
-  {
-   "rank": 33,
-   "cid": "R-2026-12-23-5",
-   "score": 2.2727272727272725,
-   "views": 220,
-   "shares": 0,
-   "comments": 0,
-   "likes": 1,
-   "platforms": [
-    "facebook",
-    "youtube"
-   ]
-  },
-  {
-   "rank": 34,
+   "rank": 26,
    "cid": "R-2026-12-28-3",
    "score": 2.2026431718061676,
    "views": 227,
@@ -809,10 +719,10 @@
    ]
   },
   {
-   "rank": 35,
+   "rank": 27,
    "cid": "R-2026-12-31-2",
    "score": 0.0,
-   "views": 279,
+   "views": 280,
    "shares": 0,
    "comments": 0,
    "likes": 0,
@@ -822,7 +732,7 @@
    ]
   },
   {
-   "rank": 36,
+   "rank": 28,
    "cid": "R-2026-12-29-1",
    "score": 0.0,
    "views": 228,
@@ -835,7 +745,7 @@
    ]
   },
   {
-   "rank": 37,
+   "rank": 29,
    "cid": "R-2026-12-19-5",
    "score": 0.0,
    "views": 225,
